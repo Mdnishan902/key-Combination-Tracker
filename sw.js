@@ -1,4 +1,4 @@
-const CACHE_NAME = 'custodian-key-tracker-v2';
+const CACHE_NAME = 'custodian-key-tracker-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,6 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
-  // Network-first for HTML so GitHub Pages updates appear immediately on installed phones
   if (event.request.mode === 'navigate' || reqUrl.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(event.request).then(response => {

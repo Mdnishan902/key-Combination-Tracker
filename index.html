@@ -34,6 +34,9 @@
       --blue-bg: #eff6ff;
       --blue-text: #1d4ed8;
       --blue-border: #bfdbfe;
+      --purple-bg: #faf5ff;
+      --purple-text: #7e22ce;
+      --purple-border: #e9d5ff;
       --radius: 14px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
@@ -63,12 +66,7 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
       padding-top: env(safe-area-inset-top);
     }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 16px;
-      width: 100%;
-    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 16px; width: 100%; }
     .header-top {
       display: flex;
       flex-wrap: wrap;
@@ -132,13 +130,7 @@
     }
     .install-btn:hover { background: #fbbf24; }
 
-    .nav-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      scrollbar-width: none;
-    }
+    .nav-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       display: inline-flex;
@@ -224,7 +216,7 @@
     .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 
     .dash-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-    @media (min-width: 1024px) { .dash-grid { grid-template-columns: 2fr 1fr; } }
+    @media (min-width: 1100px) { .dash-grid { grid-template-columns: 1.9fr 1fr; } }
 
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
     @media (min-width: 900px) { .form-grid { grid-template-columns: 7fr 5fr; } }
@@ -275,6 +267,14 @@
     .muted { color: #94a3b8; font-style: italic; font-weight: 400; }
     .small { font-size: 11.5px; color: var(--text-muted); }
 
+    .holder-cell { display: flex; flex-direction: column; gap: 2px; }
+    .holder-name { font-weight: 700; color: var(--text); font-size: 13px; }
+    .holder-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); flex-wrap: wrap; }
+    .mini-days { font-weight: 700; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; }
+    .mini-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .mini-soon { background: var(--inc-bg); color: var(--inc-text); }
+    .mini-warn { background: #ffe4e6; color: var(--warn-text); }
+
     .pill {
       display: inline-flex;
       align-items: center;
@@ -290,22 +290,36 @@
     .pill-warn { background: #ffe4e6; color: var(--warn-text); border-color: var(--warn-border); }
     .pill-inc { background: var(--inc-bg); color: var(--inc-text); border-color: var(--inc-border); }
     .pill-none { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .pill-slot1 { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); border-radius: 7px; }
+    .pill-slot2 { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-border); border-radius: 7px; }
+    .zone-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .zone-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+      white-space: nowrap;
+    }
+    .zone-tag.s2 { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-border); }
+    .zone-tag.overdue { background: #ffe4e6; color: var(--warn-text); border-color: var(--warn-border); }
+
     .count-chip {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 26px;
-      height: 24px;
+      min-width: 24px;
+      height: 22px;
       padding: 0 6px;
       border-radius: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
     }
-    .count-key { background: var(--blue-bg); color: var(--blue-text); border: 1px solid var(--blue-border); }
-    .days-badge { font-weight: 700; }
-    .days-ok { color: var(--ok-text); }
-    .days-soon { color: var(--inc-text); }
-    .days-warn { color: var(--warn-text); }
 
     .btn {
       display: inline-flex;
@@ -335,7 +349,7 @@
     .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 7px; }
 
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .field label, .field-label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
     .input-row { display: flex; gap: 8px; }
     .input-row > input { flex: 1; min-width: 0; }
     .two-col { display: grid; grid-template-columns: 1fr; gap: 12px; }
@@ -353,6 +367,24 @@
     }
     input:focus, select:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1); }
 
+    .slot-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+    }
+    .choice-btn.active-s1 { border: 2px solid #2563eb; background: var(--blue-bg); color: #1e40af; font-weight: 700; }
+    .choice-btn.active-s2 { border: 2px solid #9333ea; background: var(--purple-bg); color: #6b21a8; font-weight: 700; }
+
     .preview-box {
       border-radius: 10px;
       padding: 11px 13px;
@@ -367,7 +399,7 @@
     .preview-warn { background: var(--warn-bg); border-color: var(--warn-border); color: #9f1239; }
     .preview-inc { background: var(--inc-bg); border-color: var(--inc-border); color: #92400e; }
 
-    .snapshot-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 13px; }
+    .snapshot-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 13px; gap: 8px; }
     .snapshot-head { border-bottom: 1px solid var(--border); padding-bottom: 9px; margin-bottom: 4px; font-weight: 700; }
 
     .dark-card { background: var(--navy); color: #e2e8f0; border-radius: var(--radius); padding: 16px 18px; }
@@ -376,7 +408,7 @@
 
     .filter-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
     @media (min-width: 640px) { .filter-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .filter-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+    @media (min-width: 1024px) { .filter-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; } }
 
     .edit-row { display: flex; align-items: center; gap: 8px; }
     .edit-tag { width: 58px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
@@ -467,7 +499,7 @@
           </div>
           <div>
             <h1>কাস্টোডিয়ান কী ট্র্যাকার</h1>
-            <p>ছয় জোনের লাইভ ড্যাশবোর্ড • ৯০ দিনের রোটেশন অ্যালার্টসহ</p>
+            <p>প্রতিটি জোনে ২ জন কাস্টোডিয়ান • ৯০ দিনের রোটেশন অ্যালার্টসহ</p>
           </div>
         </div>
         <div class="header-actions">
@@ -487,19 +519,19 @@
   </header>
 
   <main class="container">
-    <!-- 90-Day Overdue Warning Banner -->
+    <!-- Dynamic Warning Banner (Overdue / Same Person) -->
     <div id="warning-banner" class="warning-banner hidden">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-      <div><strong>চাবি পরিবর্তন করুন (৯০ দিন পূর্ণ):</strong> <span id="warning-banner-text"></span></div>
+      <div><strong>সতর্কতা:</strong> <span id="warning-banner-text"></span></div>
     </div>
 
     <!-- TAB 1: DASHBOARD -->
     <section id="tab-dashboard" class="stack">
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-label">মোট জোন</div>
-          <div id="kpi-total" class="kpi-val tabular">6</div>
-          <div class="kpi-sub">প্রতিটি জোনে ১টি চাবি ট্র্যাক</div>
+          <div class="kpi-label">মোট চাবির দায়িত্ব</div>
+          <div id="kpi-total" class="kpi-val tabular">12</div>
+          <div class="kpi-sub">৬ জোন × ২ জন কাস্টোডিয়ান</div>
         </div>
         <div class="kpi ok">
           <div class="kpi-label">স্বাভাবিক (&lt; ৭৫ দিন)</div>
@@ -514,14 +546,14 @@
         <div class="kpi warn">
           <div class="kpi-label">মেয়াদ শেষ (৯০+ দিন)</div>
           <div id="kpi-overdue" class="kpi-val tabular">0</div>
-          <div class="kpi-sub">অবিলম্বে চাবি হাতবদল করুন</div>
+          <div class="kpi-sub">অবিলম্বে চাবি পরিবর্তন করুন</div>
         </div>
       </div>
 
       <div id="empty-state-bar" class="empty-bar hidden">
         <div>
           <strong>এখনও কোনো চাবির এন্ট্রি যোগ করা হয়নি।</strong>
-          <p>প্রথম দিন প্রতিটি জোনের বর্তমান চাবি হোল্ডার ও তারিখ (মোট ৬টি) যোগ করুন অথবা নমুনা ডেটা লোড করে ৯০ দিনের অ্যালার্ট দেখুন।</p>
+          <p>প্রতিটি জোনের ২ জন কাস্টোডিয়ানের জন্য মোট ১২টি এন্ট্রি যোগ করুন অথবা নমুনা ডেটা লোড করে ড্যাশবোর্ডটি দেখুন।</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" id="btn-load-sample" class="btn">নমুনা ডেটা লোড করুন</button>
@@ -533,20 +565,19 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <h2>ছয় জোনের চাবির বর্তমান অবস্থা</h2>
-              <p>৯০ দিন বা তার বেশি হলে স্বয়ংক্রিয়ভাবে সতর্কতা দেখাবে</p>
+              <h2>ছয় জোনের চাবির অবস্থা (প্রতি জোনে ২ জন)</h2>
+              <p>৯০ দিন পূর্ণ হলে বা একই ব্যক্তি ২টি চাবি ধরলে অ্যালার্ট দেখাবে</p>
             </div>
             <button type="button" id="btn-quick-entry" class="btn btn-primary btn-sm">+ নতুন হাতবদল</button>
           </div>
           <div class="table-wrap">
-            <table style="min-width: 640px;">
+            <table style="min-width: 680px;">
               <thead>
                 <tr>
                   <th>Zone</th>
-                  <th>চাবি কার কাছে</th>
-                  <th>কবে থেকে</th>
-                  <th class="center">কত দিন হয়েছে</th>
-                  <th>অবস্থা (৯০ দিন নিয়ম)</th>
+                  <th>কাস্টোডিয়ান ১</th>
+                  <th>কাস্টোডিয়ান ২</th>
+                  <th>অবস্থা</th>
                   <th class="right">হাতবদল</th>
                 </tr>
               </thead>
@@ -558,8 +589,8 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <h2>কাস্টোডিয়ান সারাংশ</h2>
-              <p>কার কাছে কয়টা জোনের চাবি আছে</p>
+              <h2>কে কোন জোনের চাবি ক্যারি করছে</h2>
+              <p>কাস্টোডিয়ান অনুযায়ী তালিকা (১২ জন)</p>
             </div>
             <span class="pill" style="background:#f1f5f9; color:#475569; border-color:#e2e8f0;">১২ জন</span>
           </div>
@@ -568,13 +599,14 @@
               <thead>
                 <tr>
                   <th>Custodian</th>
-                  <th class="center">কয়টা জোনের চাবি</th>
+                  <th>কোন জোন</th>
+                  <th class="center">মোট</th>
                 </tr>
               </thead>
               <tbody id="custodians-table-body"></tbody>
               <tfoot>
                 <tr>
-                  <td>মোট বরাদ্দকৃত চাবি</td>
+                  <td colspan="2">মোট বরাদ্দকৃত চাবি</td>
                   <td id="cust-total-keys" class="center tabular">0</td>
                 </tr>
               </tfoot>
@@ -589,7 +621,7 @@
       <div class="form-grid">
         <div class="card card-pad">
           <h2 style="font-size:16px; font-weight:700; margin-bottom:4px;">চাবি হাতবদল এন্ট্রি ফর্ম</h2>
-          <p class="small" style="margin-bottom:16px;">প্রতিবার চাবি হাতবদল হলে নিচের ফর্ম পূরণ করুন। নতুন হোল্ডার দেওয়ার সাথে সাথে ৯০ দিনের হিসাব নতুন করে শুরু হবে।</p>
+          <p class="small" style="margin-bottom:16px;">জোন এবং কাস্টোডিয়ান ১ বা ২ সিলেক্ট করে নতুন নাম দিন।</p>
 
           <form id="handover-form">
             <div class="field">
@@ -600,9 +632,19 @@
               </div>
             </div>
 
-            <div class="field">
-              <label for="f-zone">জোন (Zone)</label>
-              <select id="f-zone" required></select>
+            <div class="two-col field">
+              <div>
+                <label for="f-zone">জোন (Zone)</label>
+                <select id="f-zone" required></select>
+              </div>
+              <div>
+                <span class="field-label">কোন কাস্টোডিয়ান</span>
+                <div class="slot-toggle">
+                  <button type="button" data-slot-choice="Key 1" class="choice-btn">কাস্টোডিয়ান ১</button>
+                  <button type="button" data-slot-choice="Key 2" class="choice-btn">কাস্টোডিয়ান ২</button>
+                </div>
+                <input type="hidden" id="f-slot" value="Key 1" />
+              </div>
             </div>
 
             <div class="two-col field">
@@ -640,12 +682,12 @@
           </div>
 
           <div class="dark-card">
-            <h3>৯০ দিনের নিয়ম</h3>
+            <h3>৯০ দিন ও ডুয়াল কাস্টোডিয়ান নিয়ম</h3>
             <ul>
-              <li>কোনো কাস্টোডিয়ান একটি জোনের চাবি একটানা ৯০ দিনের বেশি রাখতে পারবেন না।</li>
-              <li>৭৫ দিন পার হলে ড্যাশবোর্ডে হলুদ সতর্কতা (শীঘ্রই বদলাতে হবে) দেখাবে।</li>
-              <li>৯০ দিন পূর্ণ হলে লাল রঙের অ্যালার্ট দেখাবে: <strong>“চাবি পরিবর্তন করুন”</strong>।</li>
-              <li>নতুন কাস্টোডিয়ানের নামে হাতবদল এন্ট্রি দিলেই দিন গণনা আবার ০ থেকে শুরু হবে।</li>
+              <li>প্রতিটি জোনে ২ জন আলাদা কাস্টোডিয়ান পাশাপাশি দেখানো হবে।</li>
+              <li>একই জোনের দুই চাবি একই ব্যক্তির কাছে গেলে লাল WARNING আসবে।</li>
+              <li>কোনো কাস্টোডিয়ান ৭৫ দিন রাখলে হলুদ, আর <strong>৯০ দিন পূর্ণ</strong> হলে লাল অ্যালার্ট দেখাবে: <strong>“চাবি পরিবর্তন করুন”</strong>।</li>
+              <li>নতুন কাস্টোডিয়ানের নামে হাতবদল দিলেই ওই চাবির দিন গণনা আবার ০ থেকে শুরু হবে।</li>
             </ul>
           </div>
         </div>
@@ -674,17 +716,23 @@
         <div class="filter-grid">
           <input type="text" id="filter-search" placeholder="নোট বা নাম খুঁজুন..." />
           <select id="filter-zone"></select>
+          <select id="filter-slot">
+            <option value="all">সব এন্ট্রি</option>
+            <option value="Key 1">কাস্টোডিয়ান ১</option>
+            <option value="Key 2">কাস্টোডিয়ান ২</option>
+          </select>
           <select id="filter-custodian"></select>
           <button type="button" id="btn-toggle-order" class="btn"><span id="order-label">নতুন এন্ট্রি আগে</span></button>
         </div>
 
         <div class="table-wrap" style="border:1px solid var(--border); border-radius:10px;">
-          <table style="min-width: 640px;">
+          <table style="min-width: 720px;">
             <thead>
               <tr>
                 <th style="width:44px;">#</th>
                 <th>Date and Time</th>
                 <th>Zone</th>
+                <th>কাস্টোডিয়ান</th>
                 <th>নতুন হোল্ডার</th>
                 <th>আগের হোল্ডার</th>
                 <th>Note</th>
@@ -724,16 +772,16 @@
           <h2 style="font-size:15px; font-weight:700; margin-bottom:12px;">ব্যবহারের নিয়ম</h2>
           <ol class="rule-list">
             <li><span class="rule-num">১</span><span>এই পাতায় Zone 1-6 আর Custodian 1-12 এর জায়গায় আসল নাম লিখুন।</span></li>
-            <li><span class="rule-num">২</span><span>প্রথম দিন প্রতিটি জোনের বর্তমান চাবি হোল্ডার ও তারিখ ফর্ম দিয়ে যোগ করুন (মোট ৬টি)।</span></li>
-            <li><span class="rule-num">৩</span><span>প্রতিবার চাবি হাতবদল হলে ফর্ম পূরণ করুন—নতুন সারিটি লগের নিচে যুক্ত হবে।</span></li>
-            <li><span class="rule-num">৪</span><span>তারিখ-সময়ের ঘরে “এখনকার সময়” বাটনে ক্লিক করে দ্রুত বর্তমান তারিখ ও সময় বসানো যাবে।</span></li>
-            <li><span class="rule-num amber">৫</span><span><strong>৯০ দিন নিয়ম:</strong> ৭৫ দিন হলে হলুদ সতর্কতা এবং ৯০ দিন পূর্ণ হলে ড্যাশবোর্ডে লাল সতর্কতা দেখাবে যাতে চাবি পরিবর্তন করা হয়।</span></li>
+            <li><span class="rule-num">২</span><span>প্রতিটি জোনে ২ জন কাস্টোডিয়ান পাশাপাশি থাকবেন (মোট ১২টি দায়িত্ব)।</span></li>
+            <li><span class="rule-num">৩</span><span>প্রতিবার চাবি হাতবদল হলে ফর্মে জোন ও কাস্টোডিয়ান ১ বা ২ সিলেক্ট করে নতুন নাম দিন।</span></li>
+            <li><span class="rule-num">৪</span><span>ড্যাশবোর্ডের ডানপাশে <strong>“কে কোন জোনের চাবি ক্যারি করছে”</strong> অংশে প্রতিটি কাস্টোডিয়ানের অধীনস্থ জোন দেখা যাবে।</span></li>
+            <li><span class="rule-num amber">৫</span><span><strong>৯০ দিন নিয়ম:</strong> ৭৫ দিন হলে হলুদ সতর্কতা এবং ৯০ দিন পূর্ণ হলে লাল অ্যালার্ট দেখাবে যাতে চাবি পরিবর্তন করা হয়।</span></li>
             <li><span class="rule-num">৬</span><span>পুরনো এন্ট্রি মুছবেন না। ভুল হলে নতুন এন্ট্রি দিয়ে সংশোধন করুন।</span></li>
           </ol>
 
           <div class="install-card">
             <strong>GitHub-এ আপডেট করার পর ফোনে না এলে:</strong><br />
-            অ্যাপটি একবার বন্ধ করে ইন্টারনেটসহ আবার খুলুন (১–২ বার রিফ্রেশ করুন)—নতুন ভার্সন (`v2`) নিজে থেকেই ডাউনলোড হয়ে যাবে এবং আপনার আগের চাবির ডেটা অক্ষত থাকবে।
+            GitHub-এ নতুন `index.html` ও `sw.js` আপলোড করে অ্যাপটি বন্ধ করে ইন্টারনেটসহ আবার খুলুন (১–২ বার রিফ্রেশ করুন)—নতুন ভার্সন (`v3`) নিজে থেকেই চালু হবে এবং আপনার আগের চাবির ডেটা অক্ষত থাকবে।
           </div>
         </div>
       </div>
@@ -793,9 +841,16 @@
       let logOrderNewestFirst = true;
       let deferredInstallPrompt = null;
 
+      function normalizeSlot(entry) {
+        if (entry.item === 'Key 2') return 'Key 2';
+        if (entry.item === 'Key 1' || entry.item === 'Key' || !entry.item) return 'Key 1';
+        return null; // ignore legacy Combination entries
+      }
+
       function getKeyLogs() {
-        // Ignore any legacy Combination entries saved in v1 while preserving Key history
-        return state.logs.filter(entry => !entry.item || entry.item === 'Key');
+        return state.logs
+          .map(entry => ({ ...entry, slot: normalizeSlot(entry) }))
+          .filter(entry => entry.slot === 'Key 1' || entry.slot === 'Key 2');
       }
 
       function getZoneName(zoneId) {
@@ -807,6 +862,10 @@
         if (!custId || custId === '__none__') return '—';
         const c = state.custodians.find(item => item.id === custId);
         return c ? c.name : custId;
+      }
+
+      function slotLabelBn(slot) {
+        return slot === 'Key 2' ? 'কাস্টোডিয়ান ২' : 'কাস্টোডিয়ান ১';
       }
 
       function formatLocalInputDatetime(date) {
@@ -830,8 +889,14 @@
         if (!isoStr) return null;
         const start = new Date(isoStr);
         if (Number.isNaN(start.getTime())) return null;
-        const diff = Date.now() - start.getTime();
-        return Math.max(0, Math.floor(diff / MS_PER_DAY));
+        return Math.max(0, Math.floor((Date.now() - start.getTime()) / MS_PER_DAY));
+      }
+
+      function getSlotStatus(days) {
+        if (days === null) return 'NONE';
+        if (days >= MAX_DAYS) return 'OVERDUE';
+        if (days >= WARN_DAYS) return 'SOON';
+        return 'OK';
       }
 
       function escapeHtml(str) {
@@ -846,7 +911,14 @@
       function computeZoneStatuses() {
         const map = {};
         state.zones.forEach(z => {
-          map[z.id] = { zoneId: z.id, zoneName: z.name, keyHolderId: null, keySince: '', daysHeld: null, status: 'NONE' };
+          map[z.id] = {
+            zoneId: z.id,
+            zoneName: z.name,
+            k1HolderId: null, k1Since: '', k1Days: null, k1Status: 'NONE',
+            k2HolderId: null, k2Since: '', k2Days: null, k2Status: 'NONE',
+            samePerson: false,
+            zoneStatus: 'NONE'
+          };
         });
 
         const keyLogs = getKeyLogs();
@@ -854,36 +926,44 @@
           const entry = keyLogs[i];
           const row = map[entry.zoneId];
           if (!row) continue;
-          row.keyHolderId = entry.newHolderId;
-          row.keySince = entry.datetime;
+          if (entry.slot === 'Key 1') {
+            row.k1HolderId = entry.newHolderId;
+            row.k1Since = entry.datetime;
+          } else {
+            row.k2HolderId = entry.newHolderId;
+            row.k2Since = entry.datetime;
+          }
         }
 
         return state.zones.map(z => {
-          const row = map[z.id];
-          if (!row.keyHolderId) {
-            row.status = 'NONE';
-            row.daysHeld = null;
-          } else {
-            row.daysHeld = calcDaysHeld(row.keySince);
-            if (row.daysHeld !== null && row.daysHeld >= MAX_DAYS) {
-              row.status = 'OVERDUE';
-            } else if (row.daysHeld !== null && row.daysHeld >= WARN_DAYS) {
-              row.status = 'SOON';
-            } else {
-              row.status = 'OK';
-            }
-          }
-          return row;
+          const r = map[z.id];
+          r.k1Days = r.k1HolderId ? calcDaysHeld(r.k1Since) : null;
+          r.k2Days = r.k2HolderId ? calcDaysHeld(r.k2Since) : null;
+          r.k1Status = getSlotStatus(r.k1Days);
+          r.k2Status = getSlotStatus(r.k2Days);
+          r.samePerson = Boolean(r.k1HolderId && r.k2HolderId && r.k1HolderId === r.k2HolderId);
+
+          if (r.k1Status === 'OVERDUE' || r.k2Status === 'OVERDUE') r.zoneStatus = 'OVERDUE';
+          else if (r.samePerson) r.zoneStatus = 'SAME';
+          else if (r.k1Status === 'SOON' || r.k2Status === 'SOON') r.zoneStatus = 'SOON';
+          else if (!r.k1HolderId || !r.k2HolderId) r.zoneStatus = 'INCOMPLETE';
+          else r.zoneStatus = 'OK';
+          return r;
         });
       }
 
-      function computeCustodianCounts(zoneStatuses) {
-        const counts = {};
-        state.custodians.forEach(c => { counts[c.id] = { id: c.id, name: c.name, keys: 0 }; });
+      function computeCustodianAssignments(zoneStatuses) {
+        const map = {};
+        state.custodians.forEach(c => { map[c.id] = { id: c.id, name: c.name, assigned: [] }; });
         zoneStatuses.forEach(zs => {
-          if (zs.keyHolderId && counts[zs.keyHolderId]) counts[zs.keyHolderId].keys += 1;
+          if (zs.k1HolderId && map[zs.k1HolderId]) {
+            map[zs.k1HolderId].assigned.push({ zoneName: zs.zoneName, slot: 'Key 1', overdue: zs.k1Status === 'OVERDUE' });
+          }
+          if (zs.k2HolderId && map[zs.k2HolderId]) {
+            map[zs.k2HolderId].assigned.push({ zoneName: zs.zoneName, slot: 'Key 2', overdue: zs.k2Status === 'OVERDUE' });
+          }
         });
-        return state.custodians.map(c => counts[c.id]);
+        return state.custodians.map(c => map[c.id]);
       }
 
       function showToast(msg, type) {
@@ -907,30 +987,59 @@
 
       function renderAll() {
         const zoneStatuses = computeZoneStatuses();
-        const custCounts = computeCustodianCounts(zoneStatuses);
+        const assignments = computeCustodianAssignments(zoneStatuses);
         document.getElementById('nav-log-count').textContent = getKeyLogs().length;
-        renderDashboard(zoneStatuses, custCounts);
+        renderDashboard(zoneStatuses, assignments);
         populateDropdowns();
         renderEntrySnapshotAndPreview();
         renderLogTable();
         renderListsEditor();
       }
 
-      function renderDashboard(zoneStatuses, custCounts) {
-        const okCount = zoneStatuses.filter(z => z.status === 'OK').length;
-        const soonCount = zoneStatuses.filter(z => z.status === 'SOON').length;
-        const overdueZones = zoneStatuses.filter(z => z.status === 'OVERDUE');
+      function renderSlotCell(holderId, since, days, status) {
+        if (!holderId) return '<span class="muted">No entry</span>';
+        const dCls = status === 'OVERDUE' ? 'mini-warn' : status === 'SOON' ? 'mini-soon' : 'mini-ok';
+        const dTxt = status === 'OVERDUE' ? `${days} দিন (মেয়াদ শেষ)` : `${days} দিন`;
+        return `
+          <div class="holder-cell">
+            <span class="holder-name">${escapeHtml(getCustodianName(holderId))}</span>
+            <div class="holder-meta">
+              <span class="tabular">${escapeHtml(formatDisplayDateTime(since))}</span>
+              <span class="mini-days ${dCls} tabular">${dTxt}</span>
+            </div>
+          </div>
+        `;
+      }
 
-        document.getElementById('kpi-total').textContent = state.zones.length;
-        document.getElementById('kpi-ok').textContent = okCount;
-        document.getElementById('kpi-soon').textContent = soonCount;
-        document.getElementById('kpi-overdue').textContent = overdueZones.length;
+      function renderDashboard(zoneStatuses, assignments) {
+        let okSlots = 0, soonSlots = 0, overdueSlots = 0;
+        const alertItems = [];
+
+        zoneStatuses.forEach(z => {
+          [
+            { slot: 'কাস্টোডিয়ান ১', holder: z.k1HolderId, days: z.k1Days, st: z.k1Status },
+            { slot: 'কাস্টোডিয়ান ২', holder: z.k2HolderId, days: z.k2Days, st: z.k2Status }
+          ].forEach(s => {
+            if (s.st === 'OK') okSlots++;
+            else if (s.st === 'SOON') soonSlots++;
+            else if (s.st === 'OVERDUE') {
+              overdueSlots++;
+              alertItems.push(`${z.zoneName} (${s.slot}: ${getCustodianName(s.holder)}, ${s.days} দিন)`);
+            }
+          });
+          if (z.samePerson) {
+            alertItems.push(`${z.zoneName}-এ একই ব্যক্তি (${getCustodianName(z.k1HolderId)}) দুইটি চাবি রেখেছেন`);
+          }
+        });
+
+        document.getElementById('kpi-total').textContent = state.zones.length * 2;
+        document.getElementById('kpi-ok').textContent = okSlots;
+        document.getElementById('kpi-soon').textContent = soonSlots;
+        document.getElementById('kpi-overdue').textContent = overdueSlots;
 
         const banner = document.getElementById('warning-banner');
-        if (overdueZones.length > 0) {
-          document.getElementById('warning-banner-text').textContent =
-            overdueZones.map(z => `${z.zoneName} — ${getCustodianName(z.keyHolderId)} (${z.daysHeld} দিন)`).join(', ') +
-            ' । ৯০ দিনের বেশি চাবি রাখা যাবে না, দ্রুত নতুন কাস্টোডিয়ানকে হাতবদল করুন।';
+        if (alertItems.length > 0) {
+          document.getElementById('warning-banner-text').textContent = alertItems.join(' • ') + ' — দ্রুত চাবি পরিবর্তন করুন।';
           banner.classList.remove('hidden');
         } else {
           banner.classList.add('hidden');
@@ -940,32 +1049,26 @@
 
         const tbody = document.getElementById('zones-table-body');
         tbody.innerHTML = zoneStatuses.map(z => {
-          const keyName = z.keyHolderId ? escapeHtml(getCustodianName(z.keyHolderId)) : '<span class="muted">No entry</span>';
-          const keyDate = z.keySince ? escapeHtml(formatDisplayDateTime(z.keySince)) : '<span class="muted">—</span>';
-
-          let daysCell = '<span class="muted">—</span>';
           let badge = '<span class="pill pill-none">এন্ট্রি বাকি</span>';
           let rowCls = '';
-
-          if (z.status === 'OK') {
-            daysCell = `<span class="days-badge days-ok tabular">${z.daysHeld} দিন</span>`;
-            badge = `<span class="pill pill-ok">OK • বাকি ${MAX_DAYS - z.daysHeld} দিন</span>`;
-          } else if (z.status === 'SOON') {
-            rowCls = 'row-soon';
-            daysCell = `<span class="days-badge days-soon tabular">${z.daysHeld} দিন</span>`;
-            badge = `<span class="pill pill-inc">শীঘ্রই বদলান • বাকি ${MAX_DAYS - z.daysHeld} দিন</span>`;
-          } else if (z.status === 'OVERDUE') {
+          if (z.zoneStatus === 'OVERDUE') {
             rowCls = 'row-warn';
-            daysCell = `<span class="days-badge days-warn tabular">${z.daysHeld} দিন</span>`;
-            badge = `<span class="pill pill-warn">⚠ ৯০ দিন পূর্ণ — চাবি পরিবর্তন করুন</span>`;
+            badge = '<span class="pill pill-warn">⚠ ৯০ দিন পূর্ণ</span>';
+          } else if (z.zoneStatus === 'SAME') {
+            rowCls = 'row-warn';
+            badge = '<span class="pill pill-warn">⚠ একই ব্যক্তি</span>';
+          } else if (z.zoneStatus === 'SOON') {
+            rowCls = 'row-soon';
+            badge = '<span class="pill pill-inc">শীঘ্রই বদলান</span>';
+          } else if (z.zoneStatus === 'OK') {
+            badge = '<span class="pill pill-ok">OK</span>';
           }
 
           return `
             <tr class="${rowCls}">
               <td class="nowrap"><strong>${escapeHtml(z.zoneName)}</strong></td>
-              <td class="nowrap">${keyName}</td>
-              <td class="small nowrap tabular">${keyDate}</td>
-              <td class="center nowrap">${daysCell}</td>
+              <td>${renderSlotCell(z.k1HolderId, z.k1Since, z.k1Days, z.k1Status)}</td>
+              <td>${renderSlotCell(z.k2HolderId, z.k2Since, z.k2Days, z.k2Status)}</td>
               <td class="nowrap">${badge}</td>
               <td class="right nowrap"><button type="button" class="btn btn-sm quick-handover-btn" data-quick-zone="${escapeHtml(z.zoneId)}">হাতবদল</button></td>
             </tr>
@@ -981,10 +1084,20 @@
         });
 
         let totalKeys = 0;
-        document.getElementById('custodians-table-body').innerHTML = custCounts.map(c => {
-          totalKeys += c.keys;
-          const k = c.keys > 0 ? `<span class="count-chip count-key tabular">${c.keys}</span>` : `<span class="small tabular">0</span>`;
-          return `<tr><td class="nowrap" style="${c.keys ? 'font-weight:700;' : 'color:#64748b;'}">${escapeHtml(c.name)}</td><td class="center">${k}</td></tr>`;
+        document.getElementById('custodians-table-body').innerHTML = assignments.map(c => {
+          const n = c.assigned.length;
+          totalKeys += n;
+          const tags = n > 0
+            ? `<div class="zone-tags">${c.assigned.map(a => `<span class="zone-tag ${a.overdue ? 'overdue' : a.slot === 'Key 2' ? 's2' : ''}">${escapeHtml(a.zoneName)}</span>`).join('')}</div>`
+            : '<span class="muted small">নেই</span>';
+          const countEl = n > 0 ? `<span class="count-chip tabular">${n}</span>` : `<span class="small tabular">0</span>`;
+          return `
+            <tr>
+              <td class="nowrap" style="${n ? 'font-weight:700;' : 'color:#64748b;'}">${escapeHtml(c.name)}</td>
+              <td>${tags}</td>
+              <td class="center">${countEl}</td>
+            </tr>
+          `;
         }).join('');
         document.getElementById('cust-total-keys').textContent = totalKeys;
       }
@@ -1019,59 +1132,73 @@
 
       function syncPrevHolderFromCurrent() {
         const zoneId = document.getElementById('f-zone').value;
+        const slot = document.getElementById('f-slot').value;
         const zs = computeZoneStatuses().find(z => z.zoneId === zoneId);
         if (!zs) return;
-        document.getElementById('f-prev-holder').value = zs.keyHolderId || '__none__';
-        document.getElementById('prev-auto-badge').textContent = zs.keyHolderId ? 'স্বয়ংক্রিয়' : 'প্রথম এন্ট্রি';
+        const cur = slot === 'Key 2' ? zs.k2HolderId : zs.k1HolderId;
+        document.getElementById('f-prev-holder').value = cur || '__none__';
+        document.getElementById('prev-auto-badge').textContent = cur ? 'স্বয়ংক্রিয়' : 'প্রথম এন্ট্রি';
       }
 
       function renderEntrySnapshotAndPreview() {
+        const slot = document.getElementById('f-slot').value;
+        document.querySelectorAll('.choice-btn').forEach(btn => {
+          const val = btn.getAttribute('data-slot-choice');
+          btn.className = 'choice-btn' + (val === slot ? (val === 'Key 1' ? ' active-s1' : ' active-s2') : '');
+        });
+
         const zoneId = document.getElementById('f-zone').value;
         const newHolderId = document.getElementById('f-new-holder').value;
         const dtVal = document.getElementById('f-datetime').value;
         const zs = computeZoneStatuses().find(z => z.zoneId === zoneId);
         if (!zs) return;
 
-        let pillCls = 'pill-none', pillText = 'এন্ট্রি বাকি';
-        if (zs.status === 'OK') { pillCls = 'pill-ok'; pillText = 'OK'; }
-        else if (zs.status === 'SOON') { pillCls = 'pill-inc'; pillText = 'শীঘ্রই বদলান'; }
-        else if (zs.status === 'OVERDUE') { pillCls = 'pill-warn'; pillText = '৯০+ দিন পূর্ণ'; }
-
         document.getElementById('form-zone-snapshot').innerHTML = `
           <div class="snapshot-row snapshot-head">
             <span>${escapeHtml(zs.zoneName)}</span>
-            <span class="pill ${pillCls}">${pillText}</span>
+            <span class="pill ${zs.zoneStatus === 'OK' ? 'pill-ok' : (zs.zoneStatus === 'OVERDUE' || zs.zoneStatus === 'SAME') ? 'pill-warn' : 'pill-inc'}">
+              ${zs.zoneStatus === 'OVERDUE' ? '৯০+ দিন পূর্ণ' : zs.zoneStatus === 'SAME' ? 'একই ব্যক্তি' : zs.zoneStatus === 'SOON' ? 'শীঘ্রই বদলান' : zs.zoneStatus === 'OK' ? 'OK' : 'এন্ট্রি বাকি'}
+            </span>
           </div>
-          <div class="snapshot-row"><span class="small">বর্তমান চাবি হোল্ডার:</span><strong>${zs.keyHolderId ? escapeHtml(getCustodianName(zs.keyHolderId)) : '<span class="muted">No entry</span>'}</strong></div>
-          <div class="snapshot-row"><span class="small">কত দিন ধরে আছে:</span><strong class="tabular">${zs.daysHeld !== null ? zs.daysHeld + ' দিন' : '—'}</strong></div>
+          <div class="snapshot-row">
+            <span class="small">কাস্টোডিয়ান ১:</span>
+            <strong>${zs.k1HolderId ? escapeHtml(getCustodianName(zs.k1HolderId)) + ' (' + zs.k1Days + ' দিন)' : '<span class="muted">No entry</span>'}</strong>
+          </div>
+          <div class="snapshot-row">
+            <span class="small">কাস্টোডিয়ান ২:</span>
+            <strong>${zs.k2HolderId ? escapeHtml(getCustodianName(zs.k2HolderId)) + ' (' + zs.k2Days + ' দিন)' : '<span class="muted">No entry</span>'}</strong>
+          </div>
         `;
 
-        const preview = document.getElementById('entry-preview-box');
+        const otherHolderId = slot === 'Key 1' ? zs.k2HolderId : zs.k1HolderId;
         const newDays = calcDaysHeld(dtVal);
-        if (zs.keyHolderId && newHolderId === zs.keyHolderId && zs.status === 'OVERDUE') {
+        const preview = document.getElementById('entry-preview-box');
+        if (otherHolderId && otherHolderId === newHolderId) {
           preview.className = 'preview-box preview-warn';
-          preview.innerHTML = `<span>সতর্কতা! <strong>${escapeHtml(getCustodianName(newHolderId))}</strong> এর কাছেই চাবিটি পুনরায় দেওয়া হচ্ছে। ৯০ দিনের নিয়ম অনুযায়ী অন্য একজন কাস্টোডিয়ান নির্বাচন করা ভালো।</span>`;
+          preview.innerHTML = `<span>সতর্কতা! <strong>${escapeHtml(getCustodianName(newHolderId))}</strong> ইতিমধ্যেই ${escapeHtml(zs.zoneName)} এর অন্য চাবিটি ধরে আছেন। দুই চাবি দুইজন আলাদা কাস্টোডিয়ানের কাছে রাখুন।</span>`;
         } else if (newDays !== null && newDays >= MAX_DAYS) {
           preview.className = 'preview-box preview-warn';
-          preview.innerHTML = `<span>নির্বাচিত তারিখ অনুযায়ী এই চাবিটি ইতিমধ্যে <strong>${newDays} দিন</strong> পুরনো (সংরক্ষণের পর ড্যাশবোর্ডে লাল সতর্কতা দেখাবে)।</span>`;
+          preview.innerHTML = `<span>নির্বাচিত তারিখ অনুযায়ী এই চাবিটি ইতিমধ্যে <strong>${newDays} দিন</strong> পুরনো (ড্যাশবোর্ডে লাল সতর্কতা দেখাবে)।</span>`;
         } else {
           preview.className = 'preview-box preview-ok';
-          preview.innerHTML = `<span>সংরক্ষণের পর <strong>${escapeHtml(zs.zoneName)}</strong> এর চাবি <strong>${escapeHtml(getCustodianName(newHolderId))}</strong> এর নামে থাকবে এবং ৯০ দিনের হিসাব আপডেট হবে।</span>`;
+          preview.innerHTML = `<span>সংরক্ষণের পর <strong>${escapeHtml(zs.zoneName)}</strong> এর <strong>${slotLabelBn(slot)}</strong> থাকবে <strong>${escapeHtml(getCustodianName(newHolderId))}</strong> এর কাছে।</span>`;
         }
       }
 
       function renderLogTable() {
         const search = document.getElementById('filter-search').value.trim().toLowerCase();
         const fltZ = document.getElementById('filter-zone').value;
+        const fltS = document.getElementById('filter-slot').value;
         const fltC = document.getElementById('filter-custodian').value;
 
         const keyLogs = getKeyLogs();
         const indexed = keyLogs.map((entry, idx) => ({ entry, rowNum: idx + 1 }));
         const filtered = indexed.filter(({ entry }) => {
           if (fltZ !== 'all' && entry.zoneId !== fltZ) return false;
+          if (fltS !== 'all' && entry.slot !== fltS) return false;
           if (fltC !== 'all' && entry.newHolderId !== fltC && entry.prevHolderId !== fltC) return false;
           if (search) {
-            const text = [getZoneName(entry.zoneId), getCustodianName(entry.newHolderId), getCustodianName(entry.prevHolderId), entry.note || ''].join(' ').toLowerCase();
+            const text = [getZoneName(entry.zoneId), slotLabelBn(entry.slot), getCustodianName(entry.newHolderId), getCustodianName(entry.prevHolderId), entry.note || ''].join(' ').toLowerCase();
             if (!text.includes(search)) return false;
           }
           return true;
@@ -1080,16 +1207,17 @@
         const ordered = logOrderNewestFirst ? filtered.slice().reverse() : filtered;
         const tbody = document.getElementById('log-table-body');
         if (ordered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="center small" style="padding:28px 12px;">${keyLogs.length === 0 ? 'এখনও কোনো লগ এন্ট্রি নেই।' : 'ফিল্টারের সাথে মিলে এমন কোনো এন্ট্রি নেই।'}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="7" class="center small" style="padding:28px 12px;">${keyLogs.length === 0 ? 'এখনও কোনো লগ এন্ট্রি নেই।' : 'ফিল্টারের সাথে মিলে এমন কোনো এন্ট্রি নেই।'}</td></tr>`;
         } else {
           tbody.innerHTML = ordered.map(({ entry, rowNum }) => `
             <tr>
               <td class="small tabular">${rowNum}</td>
               <td class="small nowrap tabular">${escapeHtml(formatDisplayDateTime(entry.datetime))}</td>
               <td class="nowrap"><strong>${escapeHtml(getZoneName(entry.zoneId))}</strong></td>
+              <td class="nowrap"><span class="pill ${entry.slot === 'Key 2' ? 'pill-slot2' : 'pill-slot1'}">${slotLabelBn(entry.slot)}</span></td>
               <td class="nowrap">${escapeHtml(getCustodianName(entry.newHolderId))}</td>
               <td class="nowrap small">${escapeHtml(getCustodianName(entry.prevHolderId))}</td>
-              <td class="small" style="max-width:260px; word-break:break-word;">${entry.note ? escapeHtml(entry.note) : '—'}</td>
+              <td class="small" style="max-width:240px; word-break:break-word;">${entry.note ? escapeHtml(entry.note) : '—'}</td>
             </tr>
           `).join('');
         }
@@ -1109,25 +1237,32 @@
         const now = Date.now();
         const tsDaysAgo = d => formatLocalInputDatetime(new Date(now - d * MS_PER_DAY));
         state.logs = [
-          { id: 's1', datetime: tsDaysAgo(18), zoneId: 'z1', item: 'Key', newHolderId: 'c1', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
-          { id: 's2', datetime: tsDaysAgo(42), zoneId: 'z2', item: 'Key', newHolderId: 'c2', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
-          { id: 's3', datetime: tsDaysAgo(95), zoneId: 'z3', item: 'Key', newHolderId: 'c3', prevHolderId: '__none__', note: '৯০ দিন পার হয়েছে (উদাহরণ)' },
-          { id: 's4', datetime: tsDaysAgo(82), zoneId: 'z4', item: 'Key', newHolderId: 'c4', prevHolderId: '__none__', note: 'শীঘ্রই বদলাতে হবে (উদাহরণ)' },
-          { id: 's5', datetime: tsDaysAgo(10), zoneId: 'z5', item: 'Key', newHolderId: 'c5', prevHolderId: '__none__', note: 'নতুন হাতবদল' },
-          { id: 's6', datetime: tsDaysAgo(5), zoneId: 'z6', item: 'Key', newHolderId: 'c6', prevHolderId: '__none__', note: 'নতুন হাতবদল' }
+          { id: 's1', datetime: tsDaysAgo(18), zoneId: 'z1', item: 'Key 1', newHolderId: 'c1', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's2', datetime: tsDaysAgo(20), zoneId: 'z1', item: 'Key 2', newHolderId: 'c2', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's3', datetime: tsDaysAgo(35), zoneId: 'z2', item: 'Key 1', newHolderId: 'c3', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's4', datetime: tsDaysAgo(40), zoneId: 'z2', item: 'Key 2', newHolderId: 'c4', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's5', datetime: tsDaysAgo(95), zoneId: 'z3', item: 'Key 1', newHolderId: 'c5', prevHolderId: '__none__', note: '৯০ দিন পার হয়েছে (উদাহরণ)' },
+          { id: 's6', datetime: tsDaysAgo(22), zoneId: 'z3', item: 'Key 2', newHolderId: 'c6', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's7', datetime: tsDaysAgo(82), zoneId: 'z4', item: 'Key 1', newHolderId: 'c7', prevHolderId: '__none__', note: 'শীঘ্রই বদলাতে হবে (উদাহরণ)' },
+          { id: 's8', datetime: tsDaysAgo(15), zoneId: 'z4', item: 'Key 2', newHolderId: 'c8', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's9', datetime: tsDaysAgo(12), zoneId: 'z5', item: 'Key 1', newHolderId: 'c9', prevHolderId: '__none__', note: 'নতুন হাতবদল' },
+          { id: 's10', datetime: tsDaysAgo(14), zoneId: 'z5', item: 'Key 2', newHolderId: 'c10', prevHolderId: '__none__', note: 'নতুন হাতবদল' },
+          { id: 's11', datetime: tsDaysAgo(5), zoneId: 'z6', item: 'Key 1', newHolderId: 'c11', prevHolderId: '__none__', note: 'নতুন হাতবদল' },
+          { id: 's12', datetime: tsDaysAgo(8), zoneId: 'z6', item: 'Key 2', newHolderId: 'c12', prevHolderId: '__none__', note: 'নতুন হাতবদল' }
         ];
         saveState();
         renderAll();
         syncPrevHolderFromCurrent();
-        showToast('নমুনা ডেটা লোড হয়েছে (Zone 3-এ ৯০+ দিনের অ্যালার্টসহ)', 'warning');
+        showToast('নমুনা ডেটা লোড হয়েছে (৬ জোন × ২ জন = ১২ জন)', 'warning');
       }
 
       function exportCsv() {
-        const headers = ['Date and Time', 'Zone', 'নতুন হোল্ডার', 'আগের হোল্ডার', 'Note'];
+        const headers = ['Date and Time', 'Zone', 'কাস্টোডিয়ান (১/২)', 'নতুন হোল্ডার', 'আগের হোল্ডার', 'Note'];
         const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
         const rows = getKeyLogs().map(e => [
           formatDisplayDateTime(e.datetime),
           getZoneName(e.zoneId),
+          slotLabelBn(e.slot),
           getCustodianName(e.newHolderId),
           e.prevHolderId === '__none__' ? '' : getCustodianName(e.prevHolderId),
           e.note || ''
@@ -1167,6 +1302,14 @@
         renderEntrySnapshotAndPreview();
       });
 
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('f-slot').value = btn.getAttribute('data-slot-choice');
+          syncPrevHolderFromCurrent();
+          renderEntrySnapshotAndPreview();
+        });
+      });
+
       document.getElementById('f-zone').addEventListener('change', () => {
         syncPrevHolderFromCurrent();
         renderEntrySnapshotAndPreview();
@@ -1187,7 +1330,7 @@
           id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           datetime: document.getElementById('f-datetime').value || formatLocalInputDatetime(new Date()),
           zoneId: document.getElementById('f-zone').value,
-          item: 'Key',
+          item: document.getElementById('f-slot').value,
           newHolderId: document.getElementById('f-new-holder').value,
           prevHolderId: document.getElementById('f-prev-holder').value || '__none__',
           note: document.getElementById('f-note').value.trim()
@@ -1199,10 +1342,15 @@
         renderAll();
         syncPrevHolderFromCurrent();
         renderEntrySnapshotAndPreview();
-        showToast(`${getZoneName(entry.zoneId)} এর চাবি হাতবদল সংরক্ষিত হয়েছে`);
+        const zs = computeZoneStatuses().find(z => z.zoneId === entry.zoneId);
+        if (zs && zs.samePerson) {
+          showToast(`${zs.zoneName}: সতর্কতা — একই ব্যক্তি দুই চাবি ধরে আছেন!`, 'warning');
+        } else {
+          showToast(`${getZoneName(entry.zoneId)} (${slotLabelBn(entry.item)}) হাতবদল সংরক্ষিত হয়েছে`);
+        }
       });
 
-      ['filter-search', 'filter-zone', 'filter-custodian'].forEach(id => {
+      ['filter-search', 'filter-zone', 'filter-slot', 'filter-custodian'].forEach(id => {
         const el = document.getElementById(id);
         el.addEventListener(id === 'filter-search' ? 'input' : 'change', renderLogTable);
       });
@@ -1270,7 +1418,6 @@
         showToast('সব নাম ডিফল্টে ফিরিয়ে নেওয়া হয়েছে');
       });
 
-      // PWA Install Prompt
       const installBtn = document.getElementById('btn-install-app');
       window.addEventListener('beforeinstallprompt', e => {
         e.preventDefault();
@@ -1289,7 +1436,6 @@
         showToast('অ্যাপটি সফলভাবে ইনস্টল হয়েছে!');
       });
 
-      // Init
       document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
       renderAll();
       syncPrevHolderFromCurrent();
