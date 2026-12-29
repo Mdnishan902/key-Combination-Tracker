@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="কী ট্র্যাকার" />
+  <title>কাস্টোডিয়ান কী ও কম্বিনেশন ট্র্যাকার</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --ok-bg: #ecfdf5;
+      --ok-text: #047857;
+      --ok-border: #a7f3d0;
+      --warn-bg: #fff1f2;
+      --warn-text: #be123c;
+      --warn-border: #fda4af;
+      --inc-bg: #fffbeb;
+      --inc-text: #b45309;
+      --inc-border: #fcd34d;
+      --blue-bg: #eff6ff;
+      --blue-text: #1d4ed8;
+      --blue-border: #bfdbfe;
+      --purple-bg: #faf5ff;
+      --purple-text: #7e22ce;
+      --purple-border: #e9d5ff;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", "Kalpurush", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select { font-family: inherit; font-size: inherit; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .app-header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+      padding-top: env(safe-area-inset-top);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fbbf24;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+    .brand p { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .install-btn:hover { background: #fbbf24; }
+
+    /* Nav tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #cbd5e1;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms, color 150ms;
+    }
+    .tab-btn:hover { background: var(--navy-2); color: #fff; }
+    .tab-btn.active { background: #fff; color: var(--navy); font-weight: 700; }
+    .badge-count {
+      background: #334155;
+      color: #f1f5f9;
+      border-radius: 999px;
+      font-size: 11px;
+      padding: 1px 7px;
+      font-weight: 600;
+    }
+    .tab-btn.active .badge-count { background: #e2e8f0; color: #0f172a; }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 18px 0 36px;
+    }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+
+    /* Banner */
+    .warning-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #881337;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .warning-banner svg { color: #e11d48; flex-shrink: 0; margin-top: 2px; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-pad { padding: 16px 18px; }
+    .card-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-head h2 { font-size: 14.5px; font-weight: 700; }
+    .card-head p { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      box-shadow: var(--shadow);
+    }
+    .kpi.ok { border-color: var(--ok-border); }
+    .kpi.warn { border-color: var(--warn-border); }
+    .kpi.inc { border-color: var(--inc-border); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .kpi.ok .kpi-label, .kpi.ok .kpi-val { color: var(--ok-text); }
+    .kpi.warn .kpi-label, .kpi.warn .kpi-val { color: var(--warn-text); }
+    .kpi.inc .kpi-label, .kpi.inc .kpi-val { color: var(--inc-text); }
+    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 6px; line-height: 1.1; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .dash-grid { grid-template-columns: 2fr 1fr; }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .form-grid { grid-template-columns: 7fr 5fr; }
+    }
+
+    /* Empty helper */
+    .empty-bar {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: #1e1b4b;
+    }
+    .empty-bar p { font-size: 12px; color: #3730a3; margin-top: 2px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    th {
+      background: var(--surface-muted);
+      color: #475569;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+    tr.row-warn { background: #fff1f2; }
+    tr.row-warn:hover { background: #ffe4e6; }
+    tfoot td {
+      background: var(--surface-muted);
+      border-top: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 10px 12px;
+    }
+    .center { text-align: center; }
+    .right { text-align: right; }
+    .nowrap { white-space: nowrap; }
+    .muted { color: #94a3b8; font-style: italic; font-weight: 400; }
+    .small { font-size: 11.5px; color: var(--text-muted); }
+
+    /* Status pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .pill-warn { background: #ffe4e6; color: var(--warn-text); border-color: var(--warn-border); }
+    .pill-inc { background: var(--inc-bg); color: var(--inc-text); border-color: var(--inc-border); }
+    .pill-key { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); border-radius: 7px; }
+    .pill-combo { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-border); border-radius: 7px; }
+    .count-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .count-key { background: var(--blue-bg); color: var(--blue-text); border: 1px solid var(--blue-border); }
+    .count-combo { background: var(--purple-bg); color: var(--purple-text); border: 1px solid var(--purple-border); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      transition: background 140ms, border-color 140ms, color 140ms;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-2); }
+    .btn-indigo { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+    .btn-indigo:hover { background: #4338ca; }
+    .btn-danger { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .btn-danger:hover { background: #ffe4e6; }
+    .btn-danger-solid { background: #e11d48; border-color: #e11d48; color: #fff; }
+    .btn-danger-solid:hover { background: #be123c; }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 7px; }
+
+    /* Forms */
+    .field { margin-bottom: 14px; }
+    .field label, .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .input-row { display: flex; gap: 8px; }
+    .input-row > input { flex: 1; min-width: 0; }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) { .two-col { grid-template-columns: 1fr 1fr; } }
+
+    input[type="text"], input[type="datetime-local"], select {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
+    }
+    .item-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+    }
+    .choice-btn.active-key { border: 2px solid #2563eb; background: var(--blue-bg); color: #1e40af; font-weight: 700; }
+    .choice-btn.active-combo { border: 2px solid #9333ea; background: var(--purple-bg); color: #6b21a8; font-weight: 700; }
+
+    .preview-box {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .preview-ok { background: var(--ok-bg); border-color: var(--ok-border); color: #065f46; }
+    .preview-warn { background: var(--warn-bg); border-color: var(--warn-border); color: #9f1239; }
+    .preview-inc { background: var(--inc-bg); border-color: var(--inc-border); color: #92400e; }
+
+    .hint-note { font-size: 11.5px; color: #b45309; margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+
+    .snapshot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 13px;
+    }
+    .snapshot-head { border-bottom: 1px solid var(--border); padding-bottom: 9px; margin-bottom: 4px; font-weight: 700; }
+
+    .dark-card {
+      background: var(--navy);
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .dark-card h3 { color: #fcd34d; font-size: 13.5px; margin-bottom: 8px; }
+    .dark-card ul { padding-left: 18px; font-size: 12.5px; color: #cbd5e1; display: flex; flex-direction: column; gap: 5px; }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) { .filter-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .filter-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; } }
+
+    .edit-row { display: flex; align-items: center; gap: 8px; }
+    .edit-tag { width: 58px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
+    .rule-list { list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 13px; color: #334155; }
+    .rule-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .rule-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .rule-num.amber { background: #d97706; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 390px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+    .modal-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .modal-box p { font-size: 12.5px; color: #475569; line-height: 1.5; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 320px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    }
+    .toast.warn { background: #d97706; }
+    .toast.err { background: #be123c; }
+    .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .offline-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .install-card {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #78350f;
+      margin-top: 14px;
+      line-height: 1.55;
+    }
+    .install-card strong { color: #92400e; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+          </div>
+          <div>
+            <h1>কাস্টোডিয়ান কী ও কম্বিনেশন ট্র্যাকার</h1>
+            <p>অফলাইন-সক্ষম পার্সোনাল অ্যাপ • ছয় জোনের লাইভ ড্যাশবোর্ড</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="offline-tag">অফলাইনে চলে</span>
+          <span class="sec-pill">আসল কম্বিনেশন লিখবেন না</span>
+          <button type="button" id="btn-install-app" class="install-btn hidden">ইনস্টল করুন</button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="প্রধান মেনু">
+        <button type="button" data-tab="dashboard" class="tab-btn active">ড্যাশবোর্ড</button>
+        <button type="button" data-tab="entry" class="tab-btn">হাতবদল এন্ট্রি</button>
+        <button type="button" data-tab="log" class="tab-btn">পুরো লগ <span id="nav-log-count" class="badge-count tabular">0</span></button>
+        <button type="button" data-tab="lists" class="tab-btn">তালিকা ও নিয়ম</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Warning Banner -->
+    <div id="warning-banner" class="warning-banner hidden">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <div><strong>সতর্কতা (একই ব্যক্তি):</strong> <span id="warning-banner-text"></span></div>
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="stack">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">মোট জোন</div>
+          <div id="kpi-total" class="kpi-val tabular">6</div>
+          <div class="kpi-sub">চাবি ও কম্বিনেশন মিলিয়ে ১২টি</div>
+        </div>
+        <div class="kpi ok">
+          <div class="kpi-label">OK (নিরাপদ)</div>
+          <div id="kpi-ok" class="kpi-val tabular">0</div>
+          <div class="kpi-sub">ভিন্ন ব্যক্তির কাছে রয়েছে</div>
+        </div>
+        <div class="kpi warn">
+          <div class="kpi-label">WARNING (একই ব্যক্তি)</div>
+          <div id="kpi-warning" class="kpi-val tabular">0</div>
+          <div class="kpi-sub">দ্রুত আলাদা করা প্রয়োজন</div>
+        </div>
+        <div class="kpi inc">
+          <div class="kpi-label">Incomplete</div>
+          <div id="kpi-incomplete" class="kpi-val tabular">6</div>
+          <div class="kpi-sub">প্রথম এন্ট্রি বাকি আছে</div>
+        </div>
+      </div>
+
+      <div id="empty-state-bar" class="empty-bar hidden">
+        <div>
+          <strong>এখনও কোনো হাতবদল এন্ট্রি যোগ করা হয়নি।</strong>
+          <p>প্রথম দিন প্রতিটি জোনের চাবি ও কম্বিনেশনের বর্তমান অবস্থা (মোট ১২টি) যোগ করুন অথবা নমুনা ডেটা লোড করে দেখুন।</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btn-load-sample" class="btn">নমুনা ডেটা লোড করুন</button>
+          <button type="button" id="btn-go-entry" class="btn btn-indigo">+ প্রথম এন্ট্রি</button>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>ছয় জোনের বর্তমান অবস্থা</h2>
+              <p>সর্বশেষ লগ এন্ট্রি থেকে স্বয়ংক্রিয়ভাবে হিসাব হয়</p>
+            </div>
+            <button type="button" id="btn-quick-entry" class="btn btn-primary btn-sm">+ নতুন হাতবদল</button>
+          </div>
+          <div class="table-wrap">
+            <table style="min-width: 650px;">
+              <thead>
+                <tr>
+                  <th>Zone</th>
+                  <th>চাবি কার কাছে</th>
+                  <th>কবে থেকে</th>
+                  <th>কম্বিনেশন কার কাছে</th>
+                  <th>কবে থেকে</th>
+                  <th>Check</th>
+                  <th class="right">হাতবদল</th>
+                </tr>
+              </thead>
+              <tbody id="zones-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>কাস্টোডিয়ান সারাংশ</h2>
+              <p>কার কাছে কয়টা জোনের চাবি ও কম্বিনেশন</p>
+            </div>
+            <span class="pill" style="background:#f1f5f9; color:#475569; border-color:#e2e8f0;">১২ জন</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Custodian</th>
+                  <th class="center">চাবি</th>
+                  <th class="center">কম্বিনেশন</th>
+                </tr>
+              </thead>
+              <tbody id="custodians-table-body"></tbody>
+              <tfoot>
+                <tr>
+                  <td>মোট বরাদ্দকৃত</td>
+                  <td id="cust-total-keys" class="center tabular">0</td>
+                  <td id="cust-total-combos" class="center tabular">0</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HANDOVER ENTRY FORM -->
+    <section id="tab-entry" class="hidden">
+      <div class="form-grid">
+        <div class="card card-pad">
+          <h2 style="font-size:16px; font-weight:700; margin-bottom:4px;">হাতবদল এন্ট্রি ফর্ম</h2>
+          <p class="small" style="margin-bottom:16px;">প্রতিবার চাবি বা কম্বিনেশন হাতবদল হলে ফর্মটি পূরণ করুন। এন্ট্রিটি লগের নিচে স্থায়ীভাবে যুক্ত হবে।</p>
+
+          <form id="handover-form">
+            <div class="field">
+              <label for="f-datetime">তারিখ ও সময় (Date and Time)</label>
+              <div class="input-row">
+                <input type="datetime-local" id="f-datetime" required />
+                <button type="button" id="btn-set-now" class="btn">এখনকার সময়</button>
+              </div>
+            </div>
+
+            <div class="two-col field">
+              <div>
+                <label for="f-zone">জোন (Zone)</label>
+                <select id="f-zone" required></select>
+              </div>
+              <div>
+                <span class="field-label">আইটেম (Item)</span>
+                <div class="item-toggle">
+                  <button type="button" data-item-choice="Key" class="choice-btn">চাবি (Key)</button>
+                  <button type="button" data-item-choice="Combination" class="choice-btn">কম্বিনেশন</button>
+                </div>
+                <input type="hidden" id="f-item" value="Key" />
+              </div>
+            </div>
+
+            <div class="two-col field">
+              <div>
+                <label for="f-new-holder">নতুন হোল্ডার (কাকে দেওয়া হলো)</label>
+                <select id="f-new-holder" required></select>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                  <label for="f-prev-holder" style="margin-bottom:0;">আগের হোল্ডার</label>
+                  <span id="prev-auto-badge" style="font-size:11px; color:#64748b;">স্বয়ংক্রিয়</span>
+                </div>
+                <select id="f-prev-holder"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-note">নোট (ঐচ্ছিক)</label>
+              <input type="text" id="f-note" placeholder="যেমন: প্রাথমিক বরাদ্দ / ছুটির কারণে হাতবদল" />
+              <div class="hint-note">নিরাপত্তার স্বার্থে আসল কম্বিনেশন নম্বর নোটে লিখবেন না।</div>
+            </div>
+
+            <div id="entry-preview-box" class="preview-box preview-inc"></div>
+
+            <div class="form-actions">
+              <button type="button" id="btn-reset-form" class="btn">রিসেট</button>
+              <button type="submit" class="btn btn-primary">লগে সংরক্ষণ করুন</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="stack">
+          <div class="card card-pad">
+            <h3 style="font-size:14px; font-weight:700; margin-bottom:8px;">নির্বাচিত জোনের বর্তমান অবস্থা</h3>
+            <div id="form-zone-snapshot"></div>
+          </div>
+
+          <div class="dark-card">
+            <h3>দ্রুত নির্দেশিকা</h3>
+            <ul>
+              <li>প্রথম দিন প্রতিটি জোনের চাবি ও কম্বিনেশনের জন্য আলাদা এন্ট্রি দিন (মোট ১২টি)।</li>
+              <li>আগের হোল্ডার ঘরটি স্বয়ংক্রিয়ভাবে বর্তমান হোল্ডার অনুযায়ী পূরণ হয়।</li>
+              <li>একই জোনের চাবি ও কম্বিনেশন একজনের কাছে গেলে ড্যাশবোর্ডে WARNING দেখাবে।</li>
+              <li>পুরনো এন্ট্রি মোছা যাবে না—ভুল হলে সঠিক তথ্য দিয়ে নতুন এন্ট্রি দিন।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FULL LOG -->
+    <section id="tab-log" class="hidden">
+      <div class="card card-pad">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:16px; font-weight:700;">পুরো হাতবদল লগ</h2>
+            <p class="small">স্থায়ী এপেন্ড-অনলি রেকর্ড — সব ডেটা আপনার ডিভাইসেই অফলাইনে সংরক্ষিত থাকে</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" id="btn-export-csv" class="btn btn-sm">CSV ডাউনলোড</button>
+            <button type="button" id="btn-export-json" class="btn btn-sm">ব্যাকআপ (JSON)</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              রিস্টোর
+              <input type="file" id="input-import-json" accept="application/json" class="hidden" />
+            </label>
+            <button type="button" id="btn-clear-modal" class="btn btn-danger btn-sm">সব মুছুন</button>
+          </div>
+        </div>
+
+        <div class="filter-grid">
+          <input type="text" id="filter-search" placeholder="নোট বা নাম খুঁজুন..." />
+          <select id="filter-zone"></select>
+          <select id="filter-item">
+            <option value="all">সব আইটেম</option>
+            <option value="Key">চাবি (Key)</option>
+            <option value="Combination">কম্বিনেশন</option>
+          </select>
+          <select id="filter-custodian"></select>
+          <button type="button" id="btn-toggle-order" class="btn"><span id="order-label">নতুন এন্ট্রি আগে</span></button>
+        </div>
+
+        <div class="table-wrap" style="border:1px solid var(--border); border-radius:10px;">
+          <table style="min-width: 720px;">
+            <thead>
+              <tr>
+                <th style="width:44px;">#</th>
+                <th>Date and Time</th>
+                <th>Zone</th>
+                <th>Item</th>
+                <th>নতুন হোল্ডার</th>
+                <th>আগের হোল্ডার</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="log-table-body"></tbody>
+          </table>
+        </div>
+        <div id="log-footer-count" class="small" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LISTS & RULES -->
+    <section id="tab-lists" class="hidden">
+      <div class="form-grid">
+        <div class="card card-pad">
+          <h2 style="font-size:16px; font-weight:700; margin-bottom:4px;">Lists — জোন ও কাস্টোডিয়ানের নাম সম্পাদনা</h2>
+          <p class="small" style="margin-bottom:16px;">Zone 1-6 ও Custodian 1-12 এর জায়গায় আসল নাম লিখুন। ড্যাশবোর্ড, ফর্ম ও পুরো লগে নামগুলো স্বয়ংক্রিয়ভাবে আপডেট হবে।</p>
+
+          <form id="lists-form" class="stack">
+            <div>
+              <div class="small" style="font-weight:700; text-transform:uppercase; margin-bottom:8px;">জোন তালিকা (৬টি)</div>
+              <div id="edit-zones-grid" class="two-col"></div>
+            </div>
+            <div>
+              <div class="small" style="font-weight:700; text-transform:uppercase; margin-bottom:8px;">কাস্টোডিয়ান তালিকা (১২ জন)</div>
+              <div id="edit-custodians-grid" class="two-col"></div>
+            </div>
+            <div class="form-actions" style="border-top:1px solid var(--border); padding-top:12px;">
+              <button type="button" id="btn-reset-names" class="btn">ডিফল্ট নামে ফিরুন</button>
+              <button type="submit" class="btn btn-primary">নাম সংরক্ষণ করুন</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card card-pad">
+          <h2 style="font-size:15px; font-weight:700; margin-bottom:12px;">ব্যবহারের নিয়ম</h2>
+          <ol class="rule-list">
+            <li><span class="rule-num">১</span><span>এই পাতায় Zone 1-6 আর Custodian 1-12 এর জায়গায় আসল নাম লিখুন।</span></li>
+            <li><span class="rule-num">২</span><span>প্রথম দিন প্রতিটা জোনের বর্তমান অবস্থা হাতবদল ফর্ম দিয়ে লিখুন: চাবির একটা, কম্বিনেশনের একটা (মোট ১২টা)।</span></li>
+            <li><span class="rule-num">৩</span><span>এরপর প্রতিবার হাতবদল হলে ফর্ম পূরণ করুন—নতুন সারিটি লগের নিচে যুক্ত হবে।</span></li>
+            <li><span class="rule-num">৪</span><span>তারিখ-সময়ের ঘরে “এখনকার সময়” বাটনে ক্লিক করে দ্রুত বর্তমান তারিখ ও সময় বসানো যাবে।</span></li>
+            <li><span class="rule-num">৫</span><span>ড্যাশবোর্ড নিজে থেকে দেখাবে কার কাছে কী আছে। একই জোনের দুটোই একজনের কাছে গেলে <strong style="color:#be123c;">WARNING</strong> আসবে।</span></li>
+            <li><span class="rule-num">৬</span><span>পুরনো এন্ট্রি মুছবেন না, মাঝখানে সারি ঢোকাবেন না। ভুল হলে নতুন এন্ট্রি দিয়ে সংশোধন করুন।</span></li>
+            <li><span class="rule-num amber">৭</span><strong style="color:#92400e;">আসল কম্বিনেশন নম্বর এই অ্যাপে লিখবেন না।</strong></li>
+          </ol>
+
+          <div class="install-card">
+            <strong>মোবাইল/পিসিতে ইনস্টল করার উপায়:</strong><br />
+            • <strong>Android (Chrome):</strong> ব্রাউজার মেনু (⋮) → “Install app” / “Add to Home screen”।<br />
+            • <strong>iPhone (Safari):</strong> Share বাটন → “Add to Home Screen”।<br />
+            • <strong>Computer (Chrome/Edge):</strong> অ্যাড্রেস বারের ডানে “Install” আইকন।<br />
+            ইনস্টল করার পর ইন্টারনেট ছাড়াই অ্যাপটি চলবে।
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clear Confirmation Modal -->
+  <div id="clear-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>সব লগ এন্ট্রি মুছতে চান?</h3>
+      <p>এটি করলে সব হাতবদল লগ মুছে যাবে এবং ছয়টি জোনই আবার “Incomplete” অবস্থায় ফিরে যাবে। প্রয়োজনে আগে CSV বা JSON ব্যাকআপ নিয়ে নিন।</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-cancel-clear" class="btn">বাতিল</button>
+        <button type="button" id="btn-confirm-clear" class="btn btn-danger-solid">হ্যাঁ, মুছে ফেলুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-wrap"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'custodian_key_tracker_pwa_v1';
+
+      function createDefaultState() {
+        return {
+          zones: Array.from({ length: 6 }, (_, i) => ({ id: 'z' + (i + 1), name: 'Zone ' + (i + 1) })),
+          custodians: Array.from({ length: 12 }, (_, i) => ({ id: 'c' + (i + 1), name: 'Custodian ' + (i + 1) })),
+          logs: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.zones) || parsed.zones.length !== 6) return createDefaultState();
+          if (!Array.isArray(parsed.custodians) || parsed.custodians.length !== 12) return createDefaultState();
+          if (!Array.isArray(parsed.logs)) parsed.logs = [];
+          return parsed;
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // ignore storage errors
+        }
+      }
+
+      let state = loadState();
+      let logOrderNewestFirst = true;
+      let deferredInstallPrompt = null;
+
+      function getZoneName(zoneId) {
+        const z = state.zones.find(item => item.id === zoneId);
+        return z ? z.name : zoneId;
+      }
+
+      function getCustodianName(custId) {
+        if (!custId || custId === '__none__') return '—';
+        const c = state.custodians.find(item => item.id === custId);
+        return c ? c.name : custId;
+      }
+
+      function formatLocalInputDatetime(date) {
+        const pad = n => String(n).padStart(2, '0');
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      }
+
+      function formatDisplayDateTime(isoStr) {
+        if (!isoStr) return '';
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return isoStr;
+        const pad = n => String(n).padStart(2, '0');
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        let h = d.getHours();
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${pad(d.getDate())} ${months[d.getMonth()]} ${d.getFullYear()}, ${h}:${pad(d.getMinutes())} ${ampm}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function computeZoneStatuses() {
+        const map = {};
+        state.zones.forEach(z => {
+          map[z.id] = { zoneId: z.id, zoneName: z.name, keyHolderId: null, keySince: '', comboHolderId: null, comboSince: '', status: 'Incomplete' };
+        });
+        for (let i = 0; i < state.logs.length; i++) {
+          const entry = state.logs[i];
+          const row = map[entry.zoneId];
+          if (!row) continue;
+          if (entry.item === 'Key') {
+            row.keyHolderId = entry.newHolderId;
+            row.keySince = entry.datetime;
+          } else if (entry.item === 'Combination') {
+            row.comboHolderId = entry.newHolderId;
+            row.comboSince = entry.datetime;
+          }
+        }
+        return state.zones.map(z => {
+          const row = map[z.id];
+          if (!row.keyHolderId || !row.comboHolderId) row.status = 'Incomplete';
+          else if (row.keyHolderId === row.comboHolderId) row.status = 'WARNING';
+          else row.status = 'OK';
+          return row;
+        });
+      }
+
+      function computeCustodianCounts(zoneStatuses) {
+        const counts = {};
+        state.custodians.forEach(c => { counts[c.id] = { id: c.id, name: c.name, keys: 0, combos: 0 }; });
+        zoneStatuses.forEach(zs => {
+          if (zs.keyHolderId && counts[zs.keyHolderId]) counts[zs.keyHolderId].keys += 1;
+          if (zs.comboHolderId && counts[zs.comboHolderId]) counts[zs.comboHolderId].combos += 1;
+        });
+        return state.custodians.map(c => counts[c.id]);
+      }
+
+      function showToast(msg, type) {
+        const wrap = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'toast' + (type === 'warning' ? ' warn' : type === 'error' ? ' err' : '');
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 2900);
+      }
+
+      function switchTab(tabName) {
+        ['dashboard', 'entry', 'log', 'lists'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        if (tabName === 'entry') renderEntrySnapshotAndPreview();
+      }
+
+      function renderAll() {
+        const zoneStatuses = computeZoneStatuses();
+        const custCounts = computeCustodianCounts(zoneStatuses);
+        document.getElementById('nav-log-count').textContent = state.logs.length;
+        renderDashboard(zoneStatuses, custCounts);
+        populateDropdowns();
+        renderEntrySnapshotAndPreview();
+        renderLogTable();
+        renderListsEditor();
+      }
+
+      function renderDashboard(zoneStatuses, custCounts) {
+        const okCount = zoneStatuses.filter(z => z.status === 'OK').length;
+        const warnZones = zoneStatuses.filter(z => z.status === 'WARNING');
+        const incCount = zoneStatuses.filter(z => z.status === 'Incomplete').length;
+
+        document.getElementById('kpi-total').textContent = state.zones.length;
+        document.getElementById('kpi-ok').textContent = okCount;
+        document.getElementById('kpi-warning').textContent = warnZones.length;
+        document.getElementById('kpi-incomplete').textContent = incCount;
+
+        const banner = document.getElementById('warning-banner');
+        if (warnZones.length > 0) {
+          document.getElementById('warning-banner-text').textContent =
+            warnZones.map(z => `${z.zoneName} (${getCustodianName(z.keyHolderId)})`).join(', ') +
+            ' — একই জোনের চাবি ও কম্বিনেশন একই ব্যক্তির কাছে রয়েছে।';
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+
+        document.getElementById('empty-state-bar').classList.toggle('hidden', state.logs.length > 0);
+
+        const tbody = document.getElementById('zones-table-body');
+        tbody.innerHTML = zoneStatuses.map(z => {
+          const keyName = z.keyHolderId ? escapeHtml(getCustodianName(z.keyHolderId)) : '<span class="muted">No entry</span>';
+          const comboName = z.comboHolderId ? escapeHtml(getCustodianName(z.comboHolderId)) : '<span class="muted">No entry</span>';
+          const keyDate = z.keySince ? escapeHtml(formatDisplayDateTime(z.keySince)) : '<span class="muted">—</span>';
+          const comboDate = z.comboSince ? escapeHtml(formatDisplayDateTime(z.comboSince)) : '<span class="muted">—</span>';
+          const badge = z.status === 'OK'
+            ? '<span class="pill pill-ok">OK</span>'
+            : z.status === 'WARNING'
+              ? '<span class="pill pill-warn">WARNING: same person</span>'
+              : '<span class="pill pill-inc">Incomplete</span>';
+          return `
+            <tr class="${z.status === 'WARNING' ? 'row-warn' : ''}">
+              <td class="nowrap"><strong>${escapeHtml(z.zoneName)}</strong></td>
+              <td class="nowrap">${keyName}</td>
+              <td class="small nowrap tabular">${keyDate}</td>
+              <td class="nowrap">${comboName}</td>
+              <td class="small nowrap tabular">${comboDate}</td>
+              <td class="nowrap">${badge}</td>
+              <td class="right nowrap"><button type="button" class="btn btn-sm quick-handover-btn" data-quick-zone="${escapeHtml(z.zoneId)}">হাতবদল</button></td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('.quick-handover-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('f-zone').value = btn.getAttribute('data-quick-zone');
+            syncPrevHolderFromCurrent();
+            switchTab('entry');
+          });
+        });
+
+        let totalKeys = 0, totalCombos = 0;
+        document.getElementById('custodians-table-body').innerHTML = custCounts.map(c => {
+          totalKeys += c.keys;
+          totalCombos += c.combos;
+          const k = c.keys > 0 ? `<span class="count-chip count-key tabular">${c.keys}</span>` : `<span class="small tabular">0</span>`;
+          const m = c.combos > 0 ? `<span class="count-chip count-combo tabular">${c.combos}</span>` : `<span class="small tabular">0</span>`;
+          return `<tr><td class="nowrap" style="${c.keys || c.combos ? 'font-weight:700;' : 'color:#64748b;'}">${escapeHtml(c.name)}</td><td class="center">${k}</td><td class="center">${m}</td></tr>`;
+        }).join('');
+
+        document.getElementById('cust-total-keys').textContent = totalKeys;
+        document.getElementById('cust-total-combos').textContent = totalCombos;
+      }
+
+      function populateDropdowns() {
+        const fZone = document.getElementById('f-zone');
+        const oldZ = fZone.value || state.zones[0].id;
+        fZone.innerHTML = state.zones.map(z => `<option value="${escapeHtml(z.id)}">${escapeHtml(z.name)}</option>`).join('');
+        fZone.value = state.zones.some(z => z.id === oldZ) ? oldZ : state.zones[0].id;
+
+        const fNew = document.getElementById('f-new-holder');
+        const oldN = fNew.value || state.custodians[0].id;
+        fNew.innerHTML = state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+        fNew.value = state.custodians.some(c => c.id === oldN) ? oldN : state.custodians[0].id;
+
+        const fPrev = document.getElementById('f-prev-holder');
+        const oldP = fPrev.value;
+        fPrev.innerHTML = `<option value="__none__">নেই / প্রথম এন্ট্রি</option>` +
+          state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+        if (oldP === '__none__' || state.custodians.some(c => c.id === oldP)) fPrev.value = oldP;
+
+        const fltZ = document.getElementById('filter-zone');
+        const oldFltZ = fltZ.value || 'all';
+        fltZ.innerHTML = `<option value="all">সব জোন</option>` + state.zones.map(z => `<option value="${escapeHtml(z.id)}">${escapeHtml(z.name)}</option>`).join('');
+        fltZ.value = oldFltZ;
+
+        const fltC = document.getElementById('filter-custodian');
+        const oldFltC = fltC.value || 'all';
+        fltC.innerHTML = `<option value="all">সব কাস্টোডিয়ান</option>` + state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+        fltC.value = oldFltC;
+      }
+
+      function syncPrevHolderFromCurrent() {
+        const zoneId = document.getElementById('f-zone').value;
+        const item = document.getElementById('f-item').value;
+        const zs = computeZoneStatuses().find(z => z.zoneId === zoneId);
+        if (!zs) return;
+        const cur = item === 'Key' ? zs.keyHolderId : zs.comboHolderId;
+        document.getElementById('f-prev-holder').value = cur || '__none__';
+        document.getElementById('prev-auto-badge').textContent = cur ? 'স্বয়ংক্রিয়' : 'প্রথম এন্ট্রি';
+      }
+
+      function renderEntrySnapshotAndPreview() {
+        const item = document.getElementById('f-item').value;
+        document.querySelectorAll('.choice-btn').forEach(btn => {
+          const val = btn.getAttribute('data-item-choice');
+          btn.className = 'choice-btn' + (val === item ? (val === 'Key' ? ' active-key' : ' active-combo') : '');
+        });
+
+        const zoneId = document.getElementById('f-zone').value;
+        const newHolderId = document.getElementById('f-new-holder').value;
+        const zs = computeZoneStatuses().find(z => z.zoneId === zoneId);
+        if (!zs) return;
+
+        document.getElementById('form-zone-snapshot').innerHTML = `
+          <div class="snapshot-row snapshot-head">
+            <span>${escapeHtml(zs.zoneName)}</span>
+            <span class="pill ${zs.status === 'OK' ? 'pill-ok' : zs.status === 'WARNING' ? 'pill-warn' : 'pill-inc'}">${zs.status === 'WARNING' ? 'WARNING: same person' : zs.status}</span>
+          </div>
+          <div class="snapshot-row"><span class="small">বর্তমান চাবি হোল্ডার:</span><strong>${zs.keyHolderId ? escapeHtml(getCustodianName(zs.keyHolderId)) : '<span class="muted">No entry</span>'}</strong></div>
+          <div class="snapshot-row"><span class="small">বর্তমান কম্বিনেশন হোল্ডার:</span><strong>${zs.comboHolderId ? escapeHtml(getCustodianName(zs.comboHolderId)) : '<span class="muted">No entry</span>'}</strong></div>
+        `;
+
+        const nextKey = item === 'Key' ? newHolderId : zs.keyHolderId;
+        const nextCombo = item === 'Combination' ? newHolderId : zs.comboHolderId;
+        const preview = document.getElementById('entry-preview-box');
+        if (!nextKey || !nextCombo) {
+          preview.className = 'preview-box preview-inc';
+          preview.innerHTML = `<span>সংরক্ষণের পর অবস্থা: <strong>Incomplete</strong> (${escapeHtml(zs.zoneName)} এর ${!nextKey ? 'চাবি' : 'কম্বিনেশন'} এর এন্ট্রি বাকি থাকবে)।</span>`;
+        } else if (nextKey === nextCombo) {
+          preview.className = 'preview-box preview-warn';
+          preview.innerHTML = `<span>সতর্কতা! <strong>${escapeHtml(getCustodianName(newHolderId))}</strong> এর কাছে ${escapeHtml(zs.zoneName)} এর চাবি ও কম্বিনেশন দুটোই চলে যাবে (<strong>WARNING: same person</strong>)।</span>`;
+        } else {
+          preview.className = 'preview-box preview-ok';
+          preview.innerHTML = `<span>সংরক্ষণের পর অবস্থা: <strong>OK</strong> (চাবি ও কম্বিনেশন ভিন্ন ব্যক্তির কাছে থাকবে)।</span>`;
+        }
+      }
+
+      function renderLogTable() {
+        const search = document.getElementById('filter-search').value.trim().toLowerCase();
+        const fltZ = document.getElementById('filter-zone').value;
+        const fltI = document.getElementById('filter-item').value;
+        const fltC = document.getElementById('filter-custodian').value;
+
+        const indexed = state.logs.map((entry, idx) => ({ entry, rowNum: idx + 1 }));
+        const filtered = indexed.filter(({ entry }) => {
+          if (fltZ !== 'all' && entry.zoneId !== fltZ) return false;
+          if (fltI !== 'all' && entry.item !== fltI) return false;
+          if (fltC !== 'all' && entry.newHolderId !== fltC && entry.prevHolderId !== fltC) return false;
+          if (search) {
+            const text = [getZoneName(entry.zoneId), entry.item, getCustodianName(entry.newHolderId), getCustodianName(entry.prevHolderId), entry.note || ''].join(' ').toLowerCase();
+            if (!text.includes(search)) return false;
+          }
+          return true;
+        });
+
+        const ordered = logOrderNewestFirst ? filtered.slice().reverse() : filtered;
+        const tbody = document.getElementById('log-table-body');
+        if (ordered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="center small" style="padding:28px 12px;">${state.logs.length === 0 ? 'এখনও কোনো লগ এন্ট্রি নেই।' : 'ফিল্টারের সাথে মিলে এমন কোনো এন্ট্রি নেই।'}</td></tr>`;
+        } else {
+          tbody.innerHTML = ordered.map(({ entry, rowNum }) => `
+            <tr>
+              <td class="small tabular">${rowNum}</td>
+              <td class="small nowrap tabular">${escapeHtml(formatDisplayDateTime(entry.datetime))}</td>
+              <td class="nowrap"><strong>${escapeHtml(getZoneName(entry.zoneId))}</strong></td>
+              <td class="nowrap"><span class="pill ${entry.item === 'Key' ? 'pill-key' : 'pill-combo'}">${entry.item === 'Key' ? 'Key (চাবি)' : 'Combination'}</span></td>
+              <td class="nowrap">${escapeHtml(getCustodianName(entry.newHolderId))}</td>
+              <td class="nowrap small">${escapeHtml(getCustodianName(entry.prevHolderId))}</td>
+              <td class="small" style="max-width:240px; word-break:break-word;">${entry.note ? escapeHtml(entry.note) : '—'}</td>
+            </tr>
+          `).join('');
+        }
+        document.getElementById('log-footer-count').textContent = `দেখানো হচ্ছে ${ordered.length} টি এন্ট্রি (মোট ${state.logs.length} টি)`;
+      }
+
+      function renderListsEditor() {
+        document.getElementById('edit-zones-grid').innerHTML = state.zones.map((z, i) => `
+          <div class="edit-row"><span class="edit-tag">Zone ${i + 1}</span><input type="text" data-zone-edit="${escapeHtml(z.id)}" value="${escapeHtml(z.name)}" required /></div>
+        `).join('');
+        document.getElementById('edit-custodians-grid').innerHTML = state.custodians.map((c, i) => `
+          <div class="edit-row"><span class="edit-tag">Cust. ${i + 1}</span><input type="text" data-cust-edit="${escapeHtml(c.id)}" value="${escapeHtml(c.name)}" required /></div>
+        `).join('');
+      }
+
+      function loadSampleData() {
+        const now = Date.now();
+        const ts = h => formatLocalInputDatetime(new Date(now - h * 3600 * 1000));
+        state.logs = [
+          { id: 's1', datetime: ts(120), zoneId: 'z1', item: 'Key', newHolderId: 'c1', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's2', datetime: ts(120), zoneId: 'z1', item: 'Combination', newHolderId: 'c2', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's3', datetime: ts(96), zoneId: 'z2', item: 'Key', newHolderId: 'c3', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's4', datetime: ts(96), zoneId: 'z2', item: 'Combination', newHolderId: 'c4', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's5', datetime: ts(72), zoneId: 'z3', item: 'Key', newHolderId: 'c5', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's6', datetime: ts(72), zoneId: 'z3', item: 'Combination', newHolderId: 'c6', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's7', datetime: ts(48), zoneId: 'z4', item: 'Key', newHolderId: 'c7', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's8', datetime: ts(48), zoneId: 'z4', item: 'Combination', newHolderId: 'c8', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's9', datetime: ts(36), zoneId: 'z5', item: 'Key', newHolderId: 'c9', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's10', datetime: ts(36), zoneId: 'z5', item: 'Combination', newHolderId: 'c10', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's11', datetime: ts(24), zoneId: 'z6', item: 'Key', newHolderId: 'c11', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's12', datetime: ts(24), zoneId: 'z6', item: 'Combination', newHolderId: 'c12', prevHolderId: '__none__', note: 'প্রাথমিক বরাদ্দ' },
+          { id: 's13', datetime: ts(2), zoneId: 'z3', item: 'Combination', newHolderId: 'c5', prevHolderId: 'c6', note: 'সাময়িক হাতবদল (WARNING উদাহরণ)' }
+        ];
+        saveState();
+        renderAll();
+        syncPrevHolderFromCurrent();
+        showToast('নমুনা ডেটা লোড হয়েছে (Zone 3-এ WARNING উদাহরণসহ)', 'warning');
+      }
+
+      function exportCsv() {
+        const headers = ['Date and Time', 'Zone', 'Item', 'নতুন হোল্ডার', 'আগের হোল্ডার', 'Note'];
+        const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const rows = state.logs.map(e => [
+          formatDisplayDateTime(e.datetime),
+          getZoneName(e.zoneId),
+          e.item,
+          getCustodianName(e.newHolderId),
+          e.prevHolderId === '__none__' ? '' : getCustodianName(e.prevHolderId),
+          e.note || ''
+        ].map(esc).join(','));
+        const blob = new Blob(['\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Custodian_Key_Log.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('CSV ফাইল ডাউনলোড হয়েছে');
+      }
+
+      function exportJson() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Custodian_Key_Tracker_Backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('JSON ব্যাকআপ ডাউনলোড হয়েছে');
+      }
+
+      // Wire events
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
+      document.getElementById('btn-load-sample').addEventListener('click', loadSampleData);
+      document.getElementById('btn-go-entry').addEventListener('click', () => switchTab('entry'));
+      document.getElementById('btn-quick-entry').addEventListener('click', () => switchTab('entry'));
+      document.getElementById('btn-set-now').addEventListener('click', () => {
+        document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
+      });
+
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('f-item').value = btn.getAttribute('data-item-choice');
+          syncPrevHolderFromCurrent();
+          renderEntrySnapshotAndPreview();
+        });
+      });
+
+      document.getElementById('f-zone').addEventListener('change', () => {
+        syncPrevHolderFromCurrent();
+        renderEntrySnapshotAndPreview();
+      });
+      document.getElementById('f-new-holder').addEventListener('change', renderEntrySnapshotAndPreview);
+      document.getElementById('btn-reset-form').addEventListener('click', () => {
+        document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
+        document.getElementById('f-note').value = '';
+        syncPrevHolderFromCurrent();
+        renderEntrySnapshotAndPreview();
+      });
+
+      document.getElementById('handover-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const entry = {
+          id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          datetime: document.getElementById('f-datetime').value || formatLocalInputDatetime(new Date()),
+          zoneId: document.getElementById('f-zone').value,
+          item: document.getElementById('f-item').value,
+          newHolderId: document.getElementById('f-new-holder').value,
+          prevHolderId: document.getElementById('f-prev-holder').value || '__none__',
+          note: document.getElementById('f-note').value.trim()
+        };
+        state.logs.push(entry);
+        saveState();
+        document.getElementById('f-note').value = '';
+        document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
+        renderAll();
+        syncPrevHolderFromCurrent();
+        renderEntrySnapshotAndPreview();
+        const zs = computeZoneStatuses().find(z => z.zoneId === entry.zoneId);
+        if (zs && zs.status === 'WARNING') {
+          showToast(`${zs.zoneName}: WARNING — একই ব্যক্তির কাছে চাবি ও কম্বিনেশন!`, 'warning');
+        } else {
+          showToast(`${getZoneName(entry.zoneId)} এর হাতবদল সংরক্ষিত হয়েছে`);
+        }
+      });
+
+      ['filter-search', 'filter-zone', 'filter-item', 'filter-custodian'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener(id === 'filter-search' ? 'input' : 'change', renderLogTable);
+      });
+      document.getElementById('btn-toggle-order').addEventListener('click', () => {
+        logOrderNewestFirst = !logOrderNewestFirst;
+        document.getElementById('order-label').textContent = logOrderNewestFirst ? 'নতুন এন্ট্রি আগে' : 'পুরনো এন্ট্রি আগে';
+        renderLogTable();
+      });
+
+      document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+      document.getElementById('btn-export-json').addEventListener('click', exportJson);
+      document.getElementById('input-import-json').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed.zones) || !Array.isArray(parsed.custodians) || !Array.isArray(parsed.logs)) throw new Error('bad');
+            state = parsed;
+            saveState();
+            renderAll();
+            syncPrevHolderFromCurrent();
+            showToast('ব্যাকআপ রিস্টোর হয়েছে');
+          } catch (err) {
+            showToast('ভুল JSON ফাইল — রিস্টোর করা যায়নি', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      const clearModal = document.getElementById('clear-modal');
+      document.getElementById('btn-clear-modal').addEventListener('click', () => clearModal.classList.remove('hidden'));
+      document.getElementById('btn-cancel-clear').addEventListener('click', () => clearModal.classList.add('hidden'));
+      clearModal.addEventListener('click', e => { if (e.target === clearModal) clearModal.classList.add('hidden'); });
+      document.getElementById('btn-confirm-clear').addEventListener('click', () => {
+        state.logs = [];
+        saveState();
+        clearModal.classList.add('hidden');
+        renderAll();
+        syncPrevHolderFromCurrent();
+        showToast('সব লগ এন্ট্রি মুছে ফেলা হয়েছে');
+      });
+
+      document.getElementById('lists-form').addEventListener('submit', e => {
+        e.preventDefault();
+        state.zones.forEach(z => {
+          const inp = document.querySelector(`[data-zone-edit="${z.id}"]`);
+          if (inp && inp.value.trim()) z.name = inp.value.trim();
+        });
+        state.custodians.forEach(c => {
+          const inp = document.querySelector(`[data-cust-edit="${c.id}"]`);
+          if (inp && inp.value.trim()) c.name = inp.value.trim();
+        });
+        saveState();
+        renderAll();
+        showToast('জোন ও কাস্টোডিয়ানের নাম সংরক্ষিত হয়েছে');
+      });
+      document.getElementById('btn-reset-names').addEventListener('click', () => {
+        state.zones.forEach((z, i) => { z.name = 'Zone ' + (i + 1); });
+        state.custodians.forEach((c, i) => { c.name = 'Custodian ' + (i + 1); });
+        saveState();
+        renderAll();
+        showToast('সব নাম ডিফল্টে ফিরিয়ে নেওয়া হয়েছে');
+      });
+
+      // PWA Install Prompt
+      const installBtn = document.getElementById('btn-install-app');
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        installBtn.classList.remove('hidden');
+      });
+      installBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch (e) {}
+        deferredInstallPrompt = null;
+        installBtn.classList.add('hidden');
+      });
+      window.addEventListener('appinstalled', () => {
+        installBtn.classList.add('hidden');
+        showToast('অ্যাপটি সফলভাবে ইনস্টল হয়েছে!');
+      });
+
+      // Init
+      document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
+      renderAll();
+      syncPrevHolderFromCurrent();
+      switchTab('dashboard');
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
