@@ -1,4 +1,4 @@
-const CACHE_NAME = 'custodian-key-tracker-v1';
+const CACHE_NAME = 'custodian-key-tracker-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -23,6 +23,20 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  // Network-first for HTML so GitHub Pages updates appear immediately on installed phones
+  if (event.request.mode === 'navigate' || reqUrl.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(event.request).then(response => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+        }
+        return response;
+      }).catch(() => caches.match(event.request).then(c => c || caches.match('./index.html')))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then(cached => {
       return cached || fetch(event.request).then(response => {
