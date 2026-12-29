@@ -132,6 +132,31 @@
     }
     .lock-btn.unlocked { background: rgba(16, 185, 129, 0.28); border-color: rgba(110, 231, 183, 0.55); color: #ecfdf5; }
     .lock-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.35);
+      color: #e2e8f0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sync-pill.live { background: rgba(16, 185, 129, 0.28); border-color: rgba(110, 231, 183, 0.55); color: #ecfdf5; }
+    .sync-pill.err { background: rgba(225, 29, 72, 0.35); border-color: rgba(253, 164, 175, 0.6); color: #ffe4e6; }
+    .sync-card {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+    }
+    .sync-card h3 { font-size: 14px; font-weight: 700; color: #0c4a6e; margin-bottom: 4px; }
+    .sync-card p { font-size: 12px; color: #0369a1; margin-bottom: 10px; line-height: 1.5; }
 
     .install-btn {
       display: inline-flex;
@@ -598,6 +623,7 @@
             <button type="button" data-lang="bn" class="lang-btn active">বাংলা</button>
             <button type="button" data-lang="en" class="lang-btn">EN</button>
           </div>
+          <button type="button" id="btn-sync-pill" class="sync-pill hidden" title="Sync now">⟳ অফলাইন</button>
           <button type="button" id="btn-lock-toggle" class="lock-btn">🔒 লক করা</button>
           <button type="button" id="btn-install-app" class="install-btn hidden">ইনস্টল</button>
         </div>
@@ -848,6 +874,20 @@
 
           <div class="install-card" id="t-update-card"></div>
 
+          <div class="sync-card">
+            <h3 id="t-sync-title">অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)</h3>
+            <p id="t-sync-sub">ফ্রি Firebase Realtime Database URL নিচে পেস্ট করে সেভ করলেই এক ডিভাইসে এন্ট্রি দিলে অন্য সব ডিভাইসে অটোমেটিক আপডেট হবে।</p>
+            <form id="sync-config-form" class="stack" style="gap:8px;">
+              <input type="text" id="sync-url-input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-sync-save">সিংক চালু / সেভ</button>
+                <button type="button" class="btn btn-sm" id="btn-sync-now">এখনই সিংক</button>
+                <button type="button" class="btn btn-danger btn-sm" id="btn-sync-disconnect">বিচ্ছিন্ন</button>
+              </div>
+              <div id="sync-status-msg" class="small" style="font-weight:600; color:#0c4a6e;"></div>
+            </form>
+          </div>
+
           <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
             <h3 style="font-size:14px; font-weight:700; margin-bottom:6px;" id="t-pw-title">পাসওয়ার্ড পরিবর্তন (সুরক্ষা)</h3>
             <p class="small" style="margin-bottom:10px;" id="t-pw-sub">কোনো পরিবর্তন করতে পাসওয়ার্ড লাগবে। ডিফল্ট পাসওয়ার্ড: <strong>1234</strong></p>
@@ -898,6 +938,10 @@
       const STORAGE_KEY = 'custodian_key_tracker_pwa_v1';
       const PASS_STORAGE_KEY = 'custodian_key_tracker_pass_v1';
       const LANG_KEY = 'custodian_key_tracker_lang_v1';
+      const SYNC_URL_KEY = 'custodian_key_tracker_sync_url_v1';
+      let syncUrl = (() => { try { return localStorage.getItem(SYNC_URL_KEY) || ''; } catch (e) { return ''; } })();
+      let syncTimer = null;
+      let isSyncing = false;
       const MAX_DAYS = 90;
       const WARN_DAYS = 75;
       const MS_PER_DAY = 1000 * 60 * 60 * 24;
@@ -1005,7 +1049,7 @@
             '৯০ দিন নিয়ম: ৭৫ দিনে হলুদ ও ৯০ দিন পূর্ণ হলে লাল সতর্কতা দেখাবে।',
             'পুরনো এন্ট্রি মুছবেন না; ভুল হলে নতুন এন্ট্রি দিয়ে সংশোধন করুন।'
           ],
-          updateCard: '<strong>GitHub আপডেট (v5):</strong> নতুন <code>index.html</code> ও <code>sw.js</code> আপলোড করে ইন্টারনেটসহ অ্যাপটি একবার বন্ধ করে খুলুন—আগের ডেটা ও পাসওয়ার্ড অক্ষত থাকবে।',
+          updateCard: '<strong>GitHub আপডেট (v7):</strong> নতুন <code>index.html</code> ও <code>sw.js</code> আপলোড করে ইন্টারনেটসহ অ্যাপটি একবার বন্ধ করে খুলুন—আগের ডেটা ও পাসওয়ার্ড অক্ষত থাকবে।',
           pwTitle: 'পাসওয়ার্ড পরিবর্তন (সুরক্ষা)',
           pwSub: 'কোনো পরিবর্তন করতে পাসওয়ার্ড লাগবে। ডিফল্ট পাসওয়ার্ড: <strong>1234</strong>',
           pwCurPh: 'বর্তমান পাসওয়ার্ড',
@@ -1126,7 +1170,7 @@
             '90-day rule: amber warning at 75 days, red alert at 90+ days.',
             'Never delete old entries; add a new row to correct mistakes.'
           ],
-          updateCard: '<strong>GitHub Update (v5):</strong> Upload the new <code>index.html</code> and <code>sw.js</code>, then close & reopen the app online once—existing data and password stay intact.',
+          updateCard: '<strong>GitHub Update (v7):</strong> Upload the new <code>index.html</code> and <code>sw.js</code>, then close & reopen the app online once—existing data and password stay intact.',
           pwTitle: 'Change Password (Security)',
           pwSub: 'Required to make any change. Default password: <strong>1234</strong>',
           pwCurPh: 'Current password',
@@ -1172,8 +1216,95 @@
         } catch (e) { return createDefaultState(); }
       }
 
-      function saveState() {
+      function saveState(skipPush) {
+        state.updatedAt = Date.now();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        if (!skipPush && syncUrl) {
+          pushToCloud();
+        }
+      }
+
+      function normalizeSyncEndpoint(rawUrl) {
+        let u = String(rawUrl || '').trim().replace(/\/+$/, '');
+        if (!u) return '';
+        if (!u.endsWith('.json')) u = u + '/custodian_key_tracker.json';
+        return u;
+      }
+
+      function setSyncPill(mode, text) {
+        const pill = document.getElementById('btn-sync-pill');
+        const msg = document.getElementById('sync-status-msg');
+        if (!syncUrl) {
+          pill.classList.add('hidden');
+          if (msg) msg.textContent = lang === 'bn' ? 'স্ট্যাটাস: লোকাল মোড (সিংক বন্ধ)' : 'Status: Local only (sync off)';
+          return;
+        }
+        pill.classList.remove('hidden');
+        pill.className = 'sync-pill' + (mode === 'live' ? ' live' : mode === 'err' ? ' err' : '');
+        pill.textContent = text;
+        if (msg) msg.textContent = text;
+      }
+
+      async function pushToCloud() {
+        if (!syncUrl) return;
+        const ep = normalizeSyncEndpoint(syncUrl);
+        if (!ep.startsWith('https://')) return;
+        try {
+          setSyncPill('busy', lang === 'bn' ? '⟳ সিংক হচ্ছে...' : '⟳ Syncing...');
+          const res = await fetch(ep, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          setSyncPill('live', lang === 'bn' ? '● লাইভ সিংকড' : '● Live Synced');
+        } catch (err) {
+          setSyncPill('err', lang === 'bn' ? '⚠ সিংক ব্যর্থ' : '⚠ Sync failed');
+        }
+      }
+
+      async function pullFromCloud(silent) {
+        if (!syncUrl || isSyncing) return;
+        const ep = normalizeSyncEndpoint(syncUrl);
+        if (!ep.startsWith('https://')) return;
+        isSyncing = true;
+        try {
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const remote = await res.json();
+          if (remote && Array.isArray(remote.zones) && remote.zones.length === 6 && Array.isArray(remote.custodians) && remote.custodians.length === 12) {
+            if (!Array.isArray(remote.logs)) remote.logs = [];
+            const localTs = Number(state.updatedAt || 0);
+            const remoteTs = Number(remote.updatedAt || 0);
+            if (remoteTs > localTs) {
+              state = remote;
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                if (state.passHash) localStorage.setItem(PASS_STORAGE_KEY, state.passHash);
+              } catch (e) {}
+              renderAll();
+              syncPrevHolderFromCurrent();
+              if (!silent) showToast(lang === 'bn' ? 'ক্লাউড থেকে নতুন ডেটা আপডেট হয়েছে' : 'Updated from cloud');
+            } else if (localTs > remoteTs && state.logs.length > 0) {
+              await pushToCloud();
+            }
+          } else if (remote === null && state.logs.length > 0) {
+            await pushToCloud();
+          }
+          setSyncPill('live', lang === 'bn' ? '● লাইভ সিংকড' : '● Live Synced');
+        } catch (err) {
+          setSyncPill('err', lang === 'bn' ? '⚠ সিংক ব্যর্থ' : '⚠ Sync failed');
+          if (!silent) showToast(lang === 'bn' ? 'ক্লাউডে সংযোগ করা যায়নি' : 'Could not reach cloud DB', 'error');
+        } finally {
+          isSyncing = false;
+        }
+      }
+
+      function startSyncLoop() {
+        if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+        if (!syncUrl) { setSyncPill('off', ''); return; }
+        pullFromCloud(true);
+        syncTimer = setInterval(() => pullFromCloud(true), 10000);
       }
 
       let state = loadState();
@@ -1196,9 +1327,10 @@
       }
 
       async function verifyPassword(input) {
-        const saved = (() => { try { return localStorage.getItem(PASS_STORAGE_KEY); } catch (e) { return null; } })();
+        const localSaved = (() => { try { return localStorage.getItem(PASS_STORAGE_KEY); } catch (e) { return null; } })();
+        const activeHash = state.passHash || localSaved;
         const cand = await hashPassword(input);
-        return saved ? cand === saved : cand === (await hashPassword('1234'));
+        return activeHash ? cand === activeHash : cand === (await hashPassword('1234'));
       }
 
       function updateLockButton() {
@@ -1425,6 +1557,13 @@
         set('btn-auth-cancel', L.cancelBtn);
         set('btn-auth-submit', L.authSubmit);
         updateLockButton();
+        set('t-sync-title', lang === 'bn' ? 'অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)' : 'Online Cloud Sync (Multi-Device)');
+        set('t-sync-sub', lang === 'bn'
+          ? 'ফ্রি Firebase Realtime Database URL নিচে পেস্ট করে সেভ করলেই এক ডিভাইসে এন্ট্রি দিলে অন্য সব ডিভাইসে অটোমেটিক আপডেট হবে।'
+          : 'Paste your free Firebase Realtime Database URL below to auto-sync changes across all devices.');
+        set('btn-sync-save', lang === 'bn' ? 'সিংক চালু / সেভ' : 'Save & Connect');
+        set('btn-sync-now', lang === 'bn' ? 'এখনই সিংক' : 'Sync Now');
+        set('btn-sync-disconnect', lang === 'bn' ? 'বিচ্ছিন্ন' : 'Disconnect');
       }
 
       function switchTab(tabName) {
@@ -1837,7 +1976,14 @@
 
       // Auth & Password controls
       document.getElementById('btn-lock-toggle').addEventListener('click', () => {
-        if (isUnlocked) { isUnlocked = false; updateLockButton(); showToast(lang === 'bn' ? 'অ্যাপ লক করা হয়েছে' : 'App locked'); }
+        if (isUnlocked) { isUnlocked = false; updateLockButton();
+        set('t-sync-title', lang === 'bn' ? 'অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)' : 'Online Cloud Sync (Multi-Device)');
+        set('t-sync-sub', lang === 'bn'
+          ? 'ফ্রি Firebase Realtime Database URL নিচে পেস্ট করে সেভ করলেই এক ডিভাইসে এন্ট্রি দিলে অন্য সব ডিভাইসে অটোমেটিক আপডেট হবে।'
+          : 'Paste your free Firebase Realtime Database URL below to auto-sync changes across all devices.');
+        set('btn-sync-save', lang === 'bn' ? 'সিংক চালু / সেভ' : 'Save & Connect');
+        set('btn-sync-now', lang === 'bn' ? 'এখনই সিংক' : 'Sync Now');
+        set('btn-sync-disconnect', lang === 'bn' ? 'বিচ্ছিন্ন' : 'Disconnect'); showToast(lang === 'bn' ? 'অ্যাপ লক করা হয়েছে' : 'App locked'); }
         else requireAuth(() => showToast(lang === 'bn' ? 'অ্যাপ আনলক করা হয়েছে' : 'App unlocked'));
       });
       document.getElementById('btn-auth-cancel').addEventListener('click', () => { pendingAuthCallback = null; document.getElementById('auth-modal').classList.add('hidden'); });
@@ -1846,7 +1992,14 @@
         e.preventDefault();
         const ok = await verifyPassword(document.getElementById('auth-password-input').value);
         if (!ok) { document.getElementById('auth-error').classList.remove('hidden'); document.getElementById('auth-password-input').select(); return; }
-        isUnlocked = true; updateLockButton(); document.getElementById('auth-modal').classList.add('hidden');
+        isUnlocked = true; updateLockButton();
+        set('t-sync-title', lang === 'bn' ? 'অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)' : 'Online Cloud Sync (Multi-Device)');
+        set('t-sync-sub', lang === 'bn'
+          ? 'ফ্রি Firebase Realtime Database URL নিচে পেস্ট করে সেভ করলেই এক ডিভাইসে এন্ট্রি দিলে অন্য সব ডিভাইসে অটোমেটিক আপডেট হবে।'
+          : 'Paste your free Firebase Realtime Database URL below to auto-sync changes across all devices.');
+        set('btn-sync-save', lang === 'bn' ? 'সিংক চালু / সেভ' : 'Save & Connect');
+        set('btn-sync-now', lang === 'bn' ? 'এখনই সিংক' : 'Sync Now');
+        set('btn-sync-disconnect', lang === 'bn' ? 'বিচ্ছিন্ন' : 'Disconnect'); document.getElementById('auth-modal').classList.add('hidden');
         const cb = pendingAuthCallback; pendingAuthCallback = null; if (cb) cb();
       });
       document.getElementById('password-change-form').addEventListener('submit', async e => {
@@ -1857,9 +2010,19 @@
         if (!(await verifyPassword(cur))) { showToast(lang === 'bn' ? 'বর্তমান পাসওয়ার্ড ভুল!' : 'Wrong current password!', 'error'); return; }
         if (nw.length < 4) { showToast(lang === 'bn' ? 'কমপক্ষে ৪ অক্ষর দিন' : 'Minimum 4 characters', 'error'); return; }
         if (nw !== cf) { showToast(lang === 'bn' ? 'নতুন পাসওয়ার্ড দুটি মেলেনি!' : 'Passwords do not match!', 'error'); return; }
-        try { localStorage.setItem(PASS_STORAGE_KEY, await hashPassword(nw)); } catch (err) {}
+        const newHash = await hashPassword(nw);
+        state.passHash = newHash;
+        try { localStorage.setItem(PASS_STORAGE_KEY, newHash); } catch (err) {}
+        saveState();
         document.getElementById('password-change-form').reset();
         isUnlocked = true; updateLockButton();
+        set('t-sync-title', lang === 'bn' ? 'অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)' : 'Online Cloud Sync (Multi-Device)');
+        set('t-sync-sub', lang === 'bn'
+          ? 'ফ্রি Firebase Realtime Database URL নিচে পেস্ট করে সেভ করলেই এক ডিভাইসে এন্ট্রি দিলে অন্য সব ডিভাইসে অটোমেটিক আপডেট হবে।'
+          : 'Paste your free Firebase Realtime Database URL below to auto-sync changes across all devices.');
+        set('btn-sync-save', lang === 'bn' ? 'সিংক চালু / সেভ' : 'Save & Connect');
+        set('btn-sync-now', lang === 'bn' ? 'এখনই সিংক' : 'Sync Now');
+        set('btn-sync-disconnect', lang === 'bn' ? 'বিচ্ছিন্ন' : 'Disconnect');
         showToast(lang === 'bn' ? 'পাসওয়ার্ড পরিবর্তন হয়েছে!' : 'Password updated!');
       });
 
@@ -1872,10 +2035,39 @@
       });
       window.addEventListener('appinstalled', () => { installBtn.classList.add('hidden'); showToast(lang === 'bn' ? 'ইনস্টল হয়েছে!' : 'Installed!'); });
 
+      // Cloud Sync controls
+      document.getElementById('sync-url-input').value = syncUrl;
+      document.getElementById('btn-sync-pill').addEventListener('click', () => pullFromCloud(false));
+      document.getElementById('btn-sync-now').addEventListener('click', () => pullFromCloud(false));
+      document.getElementById('sync-config-form').addEventListener('submit', e => {
+        e.preventDefault();
+        requireAuth(() => {
+          const val = document.getElementById('sync-url-input').value.trim();
+          if (!val.startsWith('https://')) {
+            showToast(lang === 'bn' ? 'সঠিক https:// Firebase URL দিন' : 'Enter a valid https:// Firebase URL', 'error');
+            return;
+          }
+          syncUrl = val;
+          try { localStorage.setItem(SYNC_URL_KEY, syncUrl); } catch (err) {}
+          showToast(lang === 'bn' ? 'ক্লাউড সিংক চালু হয়েছে' : 'Cloud sync enabled');
+          startSyncLoop();
+        });
+      });
+      document.getElementById('btn-sync-disconnect').addEventListener('click', () => {
+        requireAuth(() => {
+          syncUrl = '';
+          try { localStorage.removeItem(SYNC_URL_KEY); } catch (err) {}
+          document.getElementById('sync-url-input').value = '';
+          startSyncLoop();
+          showToast(lang === 'bn' ? 'ক্লাউড সিংক বন্ধ করা হয়েছে' : 'Cloud sync disconnected');
+        });
+      });
+
       document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
       renderAll();
       syncPrevHolderFromCurrent();
       switchTab('dashboard');
+      startSyncLoop();
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         window.addEventListener('load', () => {
