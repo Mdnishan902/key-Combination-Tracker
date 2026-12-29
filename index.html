@@ -129,6 +129,29 @@
       cursor: pointer;
     }
     .install-btn:hover { background: #fbbf24; }
+    .lock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .lock-btn.unlocked {
+      background: rgba(16,185,129,0.22);
+      border-color: rgba(52,211,153,0.45);
+      color: #a7f3d0;
+    }
+    .lock-btn:hover { background: rgba(255,255,255,0.22); }
+    .pass-err { color: #be123c; font-size: 12px; font-weight: 600; margin-top: 6px; }
+    .pass-input { width: 100%; border: 1px solid var(--border-strong); border-radius: 10px; padding: 9px 11px; font-size: 14px; outline: none; }
+    .pass-input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(15,23,42,0.1); }
 
     .nav-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
     .nav-tabs::-webkit-scrollbar { display: none; }
@@ -505,6 +528,7 @@
         <div class="header-actions">
           <span class="offline-tag">অফলাইনে চলে</span>
           <span class="limit-pill">সর্বোচ্চ মেয়াদ: ৯০ দিন</span>
+          <button type="button" id="btn-lock-toggle" class="lock-btn">🔒 লক করা</button>
           <button type="button" id="btn-install-app" class="install-btn hidden">ইনস্টল করুন</button>
         </div>
       </div>
@@ -781,7 +805,18 @@
 
           <div class="install-card">
             <strong>GitHub-এ আপডেট করার পর ফোনে না এলে:</strong><br />
-            GitHub-এ নতুন `index.html` ও `sw.js` আপলোড করে অ্যাপটি বন্ধ করে ইন্টারনেটসহ আবার খুলুন (১–২ বার রিফ্রেশ করুন)—নতুন ভার্সন (`v3`) নিজে থেকেই চালু হবে এবং আপনার আগের চাবির ডেটা অক্ষত থাকবে।
+            GitHub-এ নতুন `index.html` ও `sw.js` আপলোড করে অ্যাপটি বন্ধ করে ইন্টারনেটসহ আবার খুলুন (১–২ বার রিফ্রেশ করুন)—নতুন ভার্সন (`v4`) নিজে থেকেই চালু হবে এবং আপনার আগের চাবির ডেটা অক্ষত থাকবে।
+          </div>
+
+          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+            <h3 style="font-size:14px; font-weight:700; margin-bottom:6px;">পাসওয়ার্ড পরিবর্তন (সুরক্ষা)</h3>
+            <p class="small" style="margin-bottom:10px;">কোনো পরিবর্তন (হাতবদল, নাম বদল, রিস্টোর বা ডিলিট) করতে পাসওয়ার্ড লাগবে। প্রথমবারের ডিফল্ট পাসওয়ার্ড: <strong>1234</strong></p>
+            <form id="password-change-form" class="stack" style="gap:8px;">
+              <input type="password" id="cp-current" class="pass-input" placeholder="বর্তমান পাসওয়ার্ড" autocomplete="current-password" required />
+              <input type="password" id="cp-new" class="pass-input" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)" autocomplete="new-password" minlength="4" required />
+              <input type="password" id="cp-confirm" class="pass-input" placeholder="নতুন পাসওয়ার্ড আবার লিখুন" autocomplete="new-password" minlength="4" required />
+              <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-start;">পাসওয়ার্ড আপডেট করুন</button>
+            </form>
           </div>
         </div>
       </div>
@@ -797,6 +832,22 @@
         <button type="button" id="btn-cancel-clear" class="btn">বাতিল</button>
         <button type="button" id="btn-confirm-clear" class="btn btn-danger-solid">হ্যাঁ, মুছে ফেলুন</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Password Unlock Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>পাসওয়ার্ড দিন</h3>
+      <p id="auth-modal-desc">পরিবর্তন করার জন্য অ্যাডমিন পাসওয়ার্ড প্রয়োজন। (ডিফল্ট পাসওয়ার্ড: <strong>1234</strong>)</p>
+      <form id="auth-form" style="margin-top:12px;">
+        <input type="password" id="auth-password-input" class="pass-input" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" required />
+        <div id="auth-error" class="pass-err hidden">ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।</div>
+        <div class="modal-actions">
+          <button type="button" id="btn-auth-cancel" class="btn">বাতিল</button>
+          <button type="submit" class="btn btn-primary">আনলক করুন</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -840,6 +891,67 @@
       let state = loadState();
       let logOrderNewestFirst = true;
       let deferredInstallPrompt = null;
+
+      // Client-side password lock (default: 1234)
+      const PASS_STORAGE_KEY = 'custodian_key_tracker_pass_v1';
+      let isUnlocked = false;
+      let pendingAuthCallback = null;
+
+      async function hashPassword(str) {
+        const text = 'ckt_salt_' + String(str);
+        if (window.crypto && window.crypto.subtle) {
+          try {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          } catch (e) {}
+        }
+        // Fallback hash if crypto.subtle unavailable (e.g. file://)
+        let h = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return 'fb_' + (h >>> 0).toString(16);
+      }
+
+      async function verifyPassword(input) {
+        const saved = (() => { try { return localStorage.getItem(PASS_STORAGE_KEY); } catch (e) { return null; } })();
+        const candidate = await hashPassword(input);
+        if (!saved) {
+          const defHash = await hashPassword('1234');
+          return candidate === defHash;
+        }
+        return candidate === saved;
+      }
+
+      function updateLockButton() {
+        const btn = document.getElementById('btn-lock-toggle');
+        if (!btn) return;
+        if (isUnlocked) {
+          btn.textContent = '🔓 আনলকড (লক করুন)';
+          btn.classList.add('unlocked');
+        } else {
+          btn.textContent = '🔒 লক করা';
+          btn.classList.remove('unlocked');
+        }
+      }
+
+      function requireAuth(actionFn, reasonText) {
+        if (isUnlocked) {
+          actionFn();
+          return;
+        }
+        pendingAuthCallback = actionFn;
+        document.getElementById('auth-error').classList.add('hidden');
+        document.getElementById('auth-password-input').value = '';
+        if (reasonText) {
+          document.getElementById('auth-modal-desc').innerHTML = escapeHtml(reasonText) + ' (ডিফল্ট পাসওয়ার্ড: <strong>1234</strong>)';
+        } else {
+          document.getElementById('auth-modal-desc').innerHTML = 'পরিবর্তন করার জন্য অ্যাডমিন পাসওয়ার্ড প্রয়োজন। (ডিফল্ট পাসওয়ার্ড: <strong>1234</strong>)';
+        }
+        document.getElementById('auth-modal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('auth-password-input').focus(), 40);
+      }
 
       function normalizeSlot(entry) {
         if (entry.item === 'Key 2') return 'Key 2';
@@ -1294,7 +1406,7 @@
 
       // Wire events
       document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
-      document.getElementById('btn-load-sample').addEventListener('click', loadSampleData);
+      document.getElementById('btn-load-sample').addEventListener('click', () => requireAuth(loadSampleData, 'নমুনা ডেটা লোড করতে পাসওয়ার্ড দিন।'));
       document.getElementById('btn-go-entry').addEventListener('click', () => switchTab('entry'));
       document.getElementById('btn-quick-entry').addEventListener('click', () => switchTab('entry'));
       document.getElementById('btn-set-now').addEventListener('click', () => {
@@ -1326,6 +1438,7 @@
 
       document.getElementById('handover-form').addEventListener('submit', e => {
         e.preventDefault();
+        requireAuth(() => {
         const entry = {
           id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           datetime: document.getElementById('f-datetime').value || formatLocalInputDatetime(new Date()),
@@ -1348,6 +1461,7 @@
         } else {
           showToast(`${getZoneName(entry.zoneId)} (${slotLabelBn(entry.item)}) হাতবদল সংরক্ষিত হয়েছে`);
         }
+        }, 'নতুন হাতবদল সংরক্ষণ করতে পাসওয়ার্ড দিন।');
       });
 
       ['filter-search', 'filter-zone', 'filter-slot', 'filter-custodian'].forEach(id => {
@@ -1365,26 +1479,28 @@
       document.getElementById('input-import-json').addEventListener('change', e => {
         const file = e.target.files[0];
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result));
-            if (!Array.isArray(parsed.zones) || !Array.isArray(parsed.custodians) || !Array.isArray(parsed.logs)) throw new Error('bad');
-            state = parsed;
-            saveState();
-            renderAll();
-            syncPrevHolderFromCurrent();
-            showToast('ব্যাকআপ রিস্টোর হয়েছে');
-          } catch (err) {
-            showToast('ভুল JSON ফাইল — রিস্টোর করা যায়নি', 'error');
-          }
-        };
-        reader.readAsText(file);
         e.target.value = '';
+        requireAuth(() => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!Array.isArray(parsed.zones) || !Array.isArray(parsed.custodians) || !Array.isArray(parsed.logs)) throw new Error('bad');
+              state = parsed;
+              saveState();
+              renderAll();
+              syncPrevHolderFromCurrent();
+              showToast('ব্যাকআপ রিস্টোর হয়েছে');
+            } catch (err) {
+              showToast('ভুল JSON ফাইল — রিস্টোর করা যায়নি', 'error');
+            }
+          };
+          reader.readAsText(file);
+        }, 'ব্যাকআপ রিস্টোর করতে পাসওয়ার্ড দিন।');
       });
 
       const clearModal = document.getElementById('clear-modal');
-      document.getElementById('btn-clear-modal').addEventListener('click', () => clearModal.classList.remove('hidden'));
+      document.getElementById('btn-clear-modal').addEventListener('click', () => requireAuth(() => clearModal.classList.remove('hidden'), 'সব লগ মুছতে পাসওয়ার্ড দিন।'));
       document.getElementById('btn-cancel-clear').addEventListener('click', () => clearModal.classList.add('hidden'));
       clearModal.addEventListener('click', e => { if (e.target === clearModal) clearModal.classList.add('hidden'); });
       document.getElementById('btn-confirm-clear').addEventListener('click', () => {
@@ -1398,24 +1514,28 @@
 
       document.getElementById('lists-form').addEventListener('submit', e => {
         e.preventDefault();
-        state.zones.forEach(z => {
-          const inp = document.querySelector(`[data-zone-edit="${z.id}"]`);
-          if (inp && inp.value.trim()) z.name = inp.value.trim();
-        });
-        state.custodians.forEach(c => {
-          const inp = document.querySelector(`[data-cust-edit="${c.id}"]`);
-          if (inp && inp.value.trim()) c.name = inp.value.trim();
-        });
-        saveState();
-        renderAll();
-        showToast('জোন ও কাস্টোডিয়ানের নাম সংরক্ষিত হয়েছে');
+        requireAuth(() => {
+          state.zones.forEach(z => {
+            const inp = document.querySelector(`[data-zone-edit="${z.id}"]`);
+            if (inp && inp.value.trim()) z.name = inp.value.trim();
+          });
+          state.custodians.forEach(c => {
+            const inp = document.querySelector(`[data-cust-edit="${c.id}"]`);
+            if (inp && inp.value.trim()) c.name = inp.value.trim();
+          });
+          saveState();
+          renderAll();
+          showToast('জোন ও কাস্টোডিয়ানের নাম সংরক্ষিত হয়েছে');
+        }, 'নাম পরিবর্তন করতে পাসওয়ার্ড দিন।');
       });
       document.getElementById('btn-reset-names').addEventListener('click', () => {
-        state.zones.forEach((z, i) => { z.name = 'Zone ' + (i + 1); });
-        state.custodians.forEach((c, i) => { c.name = 'Custodian ' + (i + 1); });
-        saveState();
-        renderAll();
-        showToast('সব নাম ডিফল্টে ফিরিয়ে নেওয়া হয়েছে');
+        requireAuth(() => {
+          state.zones.forEach((z, i) => { z.name = 'Zone ' + (i + 1); });
+          state.custodians.forEach((c, i) => { c.name = 'Custodian ' + (i + 1); });
+          saveState();
+          renderAll();
+          showToast('সব নাম ডিফল্টে ফিরিয়ে নেওয়া হয়েছে');
+        }, 'নাম ডিফল্টে ফেরাতে পাসওয়ার্ড দিন।');
       });
 
       const installBtn = document.getElementById('btn-install-app');
@@ -1436,6 +1556,74 @@
         showToast('অ্যাপটি সফলভাবে ইনস্টল হয়েছে!');
       });
 
+      // Auth Modal & Lock Controls
+      document.getElementById('btn-lock-toggle').addEventListener('click', () => {
+        if (isUnlocked) {
+          isUnlocked = false;
+          updateLockButton();
+          showToast('অ্যাপটি লক করা হয়েছে');
+        } else {
+          requireAuth(() => {
+            showToast('অ্যাপটি আনলক করা হয়েছে');
+          }, 'এডিট করার জন্য পাসওয়ার্ড দিয়ে আনলক করুন।');
+        }
+      });
+
+      document.getElementById('btn-auth-cancel').addEventListener('click', () => {
+        pendingAuthCallback = null;
+        document.getElementById('auth-modal').classList.add('hidden');
+      });
+      document.getElementById('auth-modal').addEventListener('click', e => {
+        if (e.target.id === 'auth-modal') {
+          pendingAuthCallback = null;
+          document.getElementById('auth-modal').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('auth-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const val = document.getElementById('auth-password-input').value;
+        const ok = await verifyPassword(val);
+        if (!ok) {
+          document.getElementById('auth-error').classList.remove('hidden');
+          document.getElementById('auth-password-input').select();
+          return;
+        }
+        isUnlocked = true;
+        updateLockButton();
+        document.getElementById('auth-modal').classList.add('hidden');
+        const cb = pendingAuthCallback;
+        pendingAuthCallback = null;
+        if (cb) cb();
+      });
+
+      document.getElementById('password-change-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const cur = document.getElementById('cp-current').value;
+        const nw = document.getElementById('cp-new').value;
+        const cf = document.getElementById('cp-confirm').value;
+        const ok = await verifyPassword(cur);
+        if (!ok) {
+          showToast('বর্তমান পাসওয়ার্ড ভুল!', 'error');
+          return;
+        }
+        if (nw.length < 4) {
+          showToast('নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে', 'error');
+          return;
+        }
+        if (nw !== cf) {
+          showToast('নতুন পাসওয়ার্ড দুটি মেলেনি!', 'error');
+          return;
+        }
+        const hashed = await hashPassword(nw);
+        try { localStorage.setItem(PASS_STORAGE_KEY, hashed); } catch (err) {}
+        document.getElementById('password-change-form').reset();
+        isUnlocked = true;
+        updateLockButton();
+        showToast('পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!');
+      });
+
+      updateLockButton();
       document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
       renderAll();
       syncPrevHolderFromCurrent();

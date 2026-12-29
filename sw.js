@@ -1,4 +1,4 @@
-const CACHE_NAME = 'custodian-key-tracker-v3';
+const CACHE_NAME = 'custodian-key-tracker-v4';
 const ASSETS = [
   './',
   './index.html',
