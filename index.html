@@ -1062,6 +1062,7 @@
             <div>
               <div class="small" style="font-weight:800; text-transform:uppercase; margin-bottom:8px;" id="t-zones-list-lbl">জোন তালিকা (৬টি)</div>
               <div id="edit-zones-grid" class="two-col"></div>
+              <button type="button" id="btn-add-zone" class="btn btn-primary btn-sm" style="margin-top:10px"></button>
             </div>
             <div>
               <div class="small" style="font-weight:800; text-transform:uppercase; margin-bottom:8px;" id="t-custs-list-lbl">কাস্টোডিয়ান তালিকা (১২ জন)</div>
@@ -1286,26 +1287,26 @@
         emptySub: 'যেকোনো জোনে “+ ব্যক্তি যোগ করুন” চাপুন।', firstEntry: '+ প্রথম এন্ট্রি', zoneHead: 'কোন জোনের চাবি কার কাছে',
         custSub: 'ব্যক্তি অনুযায়ী তালিকা', thCust: 'ব্যক্তি', formSub: 'চাবি দেওয়া, হাতবদল বা ফেরত রেকর্ড করুন।',
         lblSlot: 'কী করবেন', lblNew: 'কাকে দেওয়া হলো', lblPrev: 'কার কাছ থেকে', allSlots: 'সব ধরন', thLogSlot: 'ধরন',
-        tabLists: 'সেটিংস', tabEntry: 'হাতবদল', tabLog: 'লগ', custsListLbl: 'ব্যক্তি তালিকা', resetNamesBtn: 'জোনের নাম ডিফল্ট করুন', saveNamesBtn: 'পরিবর্তন সংরক্ষণ',
-        listsTitle: 'জোন ও ব্যক্তি', listsSub: 'জোনের নাম বদলান, যত খুশি ব্যক্তি যোগ করুন।', rulesQuickTitle: 'নিয়ম',
-        rulesQuick: ['প্রতি জোনে যত খুশি ব্যক্তি চাবি রাখতে পারেন।', '৭৫ দিনে হলুদ, ৯০ দিনে লাল সতর্কতা।'],
-        rulesFull: ['ড্যাশবোর্ডে জোনের “+ ব্যক্তি যোগ করুন” দিয়ে একাধিক জনকে চাবি দিন।', '⇄ চাপলে হাতবদল, ✕ চাপলে চাবি ফেরত।', 'জোনের নামে চাপলে ইতিহাস দেখা যায়।', 'সেটিংসে যত খুশি ব্যক্তি যোগ করুন।', '৭৫ দিনে হলুদ ও ৯০ দিনে লাল সতর্কতা।', 'ভুল এন্ট্রি লগ থেকে “বাতিল” করুন।'],
-        updateCard: '<strong>আপডেট (v12):</strong> সিংক ব্যবহার করলে সব ডিভাইস একসাথে আপডেট করুন।'
+        tabLists: 'সেটিংস', tabEntry: 'হাতবদল', tabLog: 'লগ', custsListLbl: 'ব্যক্তি তালিকা', zonesListLbl: 'জোন তালিকা', resetNamesBtn: 'জোনের নাম ডিফল্ট করুন', saveNamesBtn: 'পরিবর্তন সংরক্ষণ',
+        listsTitle: 'জোন ও ব্যক্তি', listsSub: 'দরকারমতো জোন ও ব্যক্তি যোগ করুন।', rulesQuickTitle: 'নিয়ম',
+        rulesQuick: ['প্রতি জোনে সর্বোচ্চ ২ জন চাবি রাখবেন।', '৭৫ দিনে হলুদ, ৯০ দিনে লাল সতর্কতা।'],
+        rulesFull: ['ড্যাশবোর্ডে জোনের “+ ব্যক্তি যোগ করুন” দিয়ে চাবি দিন (সর্বোচ্চ ২ জন)।', '⇄ চাপলে হাতবদল, ✕ চাপলে চাবি ফেরত।', 'জোনের নামে চাপলে ইতিহাস দেখা যায়।', 'সেটিংসে জোন ও ব্যক্তি যোগ বা বাদ দিন।', '৭৫ দিনে হলুদ ও ৯০ দিনে লাল সতর্কতা।', 'ভুল এন্ট্রি লগ থেকে “বাতিল” করুন।'],
+        updateCard: '<strong>আপডেট (v13):</strong> সিংক ব্যবহার করলে সব ডিভাইস একসাথে আপডেট করুন।'
       });
       Object.assign(I18N.en, {
         sub: 'Who holds the keys to each zone', kpiTotalLbl: 'Keys currently held', kpiTotalSub: 'Across all zones',
         emptySub: 'Tap “+ Add person” on any zone.', zoneHead: 'Who holds each zone key',
         custSub: 'By person', thCust: 'Person', formSub: 'Record giving, handing over or returning a key.',
         lblSlot: 'Action', lblNew: 'Give to', lblPrev: 'Take from', allSlots: 'All actions', thLogSlot: 'Action',
-        tabLists: 'Settings', tabLog: 'Log', custsListLbl: 'People', resetNamesBtn: 'Reset zone names', saveNamesBtn: 'Save changes',
-        listsTitle: 'Zones & People', listsSub: 'Rename zones and add as many people as you need.', rulesQuickTitle: 'Rules',
-        rulesQuick: ['Any number of people can hold a zone key.', 'Amber at 75 days, red at 90.'],
-        rulesFull: ['Use “+ Add person” on a zone to give keys to several people.', '⇄ hands over, ✕ returns the key.', 'Tap a zone name to see history.', 'Add as many people as you like in Settings.', 'Amber at 75 days, red at 90.', 'Void wrong entries from the log.'],
-        updateCard: '<strong>Update (v12):</strong> If you use sync, update all devices together.'
+        tabLists: 'Settings', tabLog: 'Log', custsListLbl: 'People', zonesListLbl: 'Zones', resetNamesBtn: 'Reset zone names', saveNamesBtn: 'Save changes',
+        listsTitle: 'Zones & People', listsSub: 'Add as many zones and people as you need.', rulesQuickTitle: 'Rules',
+        rulesQuick: ['Each zone has at most 2 key holders.', 'Amber at 75 days, red at 90.'],
+        rulesFull: ['Use “+ Add person” on a zone to give keys (2 people at most).', '⇄ hands over, ✕ returns the key.', 'Tap a zone name to see history.', 'Add or remove zones and people in Settings.', 'Amber at 75 days, red at 90.', 'Void wrong entries from the log.'],
+        updateCard: '<strong>Update (v13):</strong> If you use sync, update all devices together.'
       });
       const Y = {
-        bn: { search: 'নাম, PIN, ফোন বা জোন খুঁজুন...', people: n => `${n} জন`, nobody: 'এখন কারও কাছে চাবি নেই', addHolder: '+ ব্যক্তি যোগ করুন', addPerson: '+ নতুন ব্যক্তি', newName: 'নতুন ব্যক্তির নাম', noPeople: 'এখনও কোনো ব্যক্তি যোগ করা হয়নি।', give: 'চাবি দেওয়া', hand: 'হাতবদল', ret: 'ফেরত', save: 'সংরক্ষণ', saved: 'সংরক্ষিত হয়েছে', needPerson: 'আগে একজন ব্যক্তি যোগ করুন', samePick: 'দুইজন আলাদা ব্যক্তি বাছুন', already: 'এই ব্যক্তির কাছে চাবি আগে থেকেই আছে', del: 'মুছুন', delTitle: n => `${n}-কে তালিকা থেকে মুছবেন?`, holding: 'আগে এই ব্যক্তির চাবি ফেরত নিন', retTitle: (n, z) => `${n} — ${z}-এর চাবি ফেরত দিলেন?` },
-        en: { search: 'Search name, PIN, phone or zone...', people: n => `${n} ${n === 1 ? 'person' : 'people'}`, nobody: 'Nobody holds this key', addHolder: '+ Add person', addPerson: '+ New person', newName: 'New person name', noPeople: 'No people added yet.', give: 'Give key', hand: 'Hand over', ret: 'Return', save: 'Save', saved: 'Saved', needPerson: 'Add a person first', samePick: 'Pick two different people', already: 'This person already holds the key', del: 'Delete', delTitle: n => `Remove ${n} from the list?`, holding: 'Take the key back from this person first', retTitle: (n, z) => `${n} returned the ${z} key?` }
+        bn: { addZone: '+ নতুন জোন', zoneHeld: 'আগে এই জোনের চাবি ফেরত নিন', lastZone: 'অন্তত একটি জোন থাকতে হবে', full: 'এক জোনে সর্বোচ্চ ২ জন। হাতবদল করুন বা একজনের চাবি ফেরত নিন।', canAdd: n => `আর ${n === 1 ? '১' : '২'} জন যোগ করা যাবে`, over: '২ জনের বেশি', search: 'নাম, PIN, ফোন বা জোন খুঁজুন...', people: n => `${n} জন`, nobody: 'এখন কারও কাছে চাবি নেই', addHolder: '+ ব্যক্তি যোগ করুন', addPerson: '+ নতুন ব্যক্তি', newName: 'নতুন ব্যক্তির নাম', noPeople: 'এখনও কোনো ব্যক্তি যোগ করা হয়নি।', give: 'চাবি দেওয়া', hand: 'হাতবদল', ret: 'ফেরত', save: 'সংরক্ষণ', saved: 'সংরক্ষিত হয়েছে', needPerson: 'আগে একজন ব্যক্তি যোগ করুন', samePick: 'দুইজন আলাদা ব্যক্তি বাছুন', already: 'এই ব্যক্তির কাছে চাবি আগে থেকেই আছে', del: 'মুছুন', delTitle: n => `“${n}” মুছবেন?`, holding: 'আগে এই ব্যক্তির চাবি ফেরত নিন', retTitle: (n, z) => `${n} — ${z}-এর চাবি ফেরত দিলেন?` },
+        en: { addZone: '+ New zone', zoneHeld: 'Take back the keys of this zone first', lastZone: 'At least one zone is required', full: 'A zone allows 2 people at most. Hand over or return a key first.', canAdd: n => `You can add ${n} more`, over: 'Over 2', search: 'Search name, PIN, phone or zone...', people: n => `${n} ${n === 1 ? 'person' : 'people'}`, nobody: 'Nobody holds this key', addHolder: '+ Add person', addPerson: '+ New person', newName: 'New person name', noPeople: 'No people added yet.', give: 'Give key', hand: 'Hand over', ret: 'Return', save: 'Save', saved: 'Saved', needPerson: 'Add a person first', samePick: 'Pick two different people', already: 'This person already holds the key', del: 'Delete', delTitle: n => `Delete “${n}”?`, holding: 'Take the key back from this person first', retTitle: (n, z) => `${n} returned the ${z} key?` }
       };
       const y = () => Y[lang];
       let lang = (() => { try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'bn'; } catch (e) { return 'bn'; } })();
@@ -1380,7 +1381,9 @@
         const d = createDefaultState();
         const ts = Number(s.updatedAt || 0);
         return {
-          zones: d.zones.map((z, i) => ({ id: (s.zones[i] && s.zones[i].id) || z.id, name: String((s.zones[i] && s.zones[i].name) || z.name) })),
+          zones: Object.values(s.zones || {}).filter(Boolean).map((z, i) => ({
+            id: z.id || ('z' + (i + 1)), name: String(z.name || ('Zone ' + (i + 1))), deleted: Boolean(z.deleted), u: Number(z.u || 0)
+          })),
           custodians: Object.values(s.custodians || []).filter(Boolean).map((c, i) => ({
             id: c.id || ('c' + (i + 1)), name: String(c.name || ('Person ' + (i + 1))), pin: String(c.pin || ''), phone: String(c.phone || ''),
             deleted: Boolean(c.deleted), u: Number(c.u || 0)
@@ -1394,7 +1397,7 @@
         };
       }
       function isValidState(s) {
-        return Boolean(s && Array.isArray(s.zones) && s.zones.length === 6 && (!s.custodians || typeof s.custodians === 'object'));
+        return Boolean(s && Array.isArray(s.zones) && s.zones.length > 0 && (!s.custodians || typeof s.custodians === 'object'));
       }
       function createdAt(e) { return Number(e.createdAt || (/^log_(\d+)/.exec(e.id) || [])[1] || 0); }
 
@@ -1413,9 +1416,13 @@
         const people = new Map(names.custodians.map(c => [c.id, c]));
         [a, b].forEach(side => side.custodians.forEach(c => { const old = people.get(c.id); if (!old || c.u > old.u) people.set(c.id, c); }));
         const custodians = Array.from(people.values()).sort((p, q) => String(p.id).localeCompare(String(q.id), undefined, { numeric: true }));
+        const zoneMap = new Map(names.zones.map(z => [z.id, z]));
+        [a, b].forEach(side => side.zones.forEach(z => { const old = zoneMap.get(z.id); if (!old || z.u > old.u) zoneMap.set(z.id, z); }));
+        const order = z => Number((/\d+/.exec(z.id) || [0])[0]);
+        const zones = Array.from(zoneMap.values()).sort((p, q) => order(p) - order(q));
         const logs = Array.from(map.values()).sort((x, y) => createdAt(x) - createdAt(y) || String(x.id).localeCompare(String(y.id), undefined, { numeric: true }));
         return {
-          zones: names.zones, custodians, namesUpdatedAt: names.namesUpdatedAt,
+          zones, custodians, namesUpdatedAt: names.namesUpdatedAt,
           passHash: pass.passHash, passUpdatedAt: pass.passUpdatedAt,
           logs, epoch, updatedAt: Math.max(a.updatedAt, b.updatedAt)
         };
@@ -1737,6 +1744,8 @@
 
       // ===== v12: unlimited holders per zone =====
       const NONE = '__none__';
+      const MAX_HOLDERS = 2;
+      const activeZones = () => state.zones.filter(z => !z.deleted);
       const activePeople = () => state.custodians.filter(c => !c.deleted);
       const kindOf = e => e.newHolderId === NONE ? 'return' : (e.prevHolderId && e.prevHolderId !== NONE) ? 'hand' : 'give';
       const newId = p => p + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
@@ -1761,7 +1770,7 @@
 
       function computeZoneStatuses() {
         const map = holdingsAt();
-        return state.zones.map(z => {
+        return activeZones().map(z => {
           const holders = Array.from(map.get(z.id), ([id, since]) => {
             const days = calcDaysHeld(since);
             return { id, since, days, status: getSlotStatus(days) };
@@ -1804,7 +1813,7 @@
         document.getElementById('zones-flow-list').innerHTML = visible.map(z => `
           <article class="zone-box st-${z.zoneStatus}">
             <header><button type="button" class="flow-zone" data-history="${escapeHtml(z.zoneId)}">${escapeHtml(z.zoneName)}</button>
-              <span class="zone-n">${V.people(z.holders.length)}</span>${z.zoneStatus === 'OK' ? '' : zoneBadge(z.zoneStatus)}</header>
+              <span class="zone-n tabular">${z.holders.length}/${MAX_HOLDERS}</span>${z.holders.length > MAX_HOLDERS ? `<span class="pill pill-warn">${V.over}</span>` : ''}${z.zoneStatus === 'OK' ? '' : zoneBadge(z.zoneStatus)}</header>
             <ul>${z.holders.map(h => {
               const cls = h.status === 'OVERDUE' ? 'overdue' : h.status === 'SOON' ? 'soon' : '';
               const name = getCustodianName(h.id);
@@ -1814,7 +1823,7 @@
                 <button type="button" class="mini" data-act="hand" data-z="${escapeHtml(z.zoneId)}" data-p="${escapeHtml(h.id)}" title="${V.hand}" aria-label="${V.hand}">⇄</button>
                 <button type="button" class="mini" data-act="return" data-z="${escapeHtml(z.zoneId)}" data-p="${escapeHtml(h.id)}" title="${V.ret}" aria-label="${V.ret}">✕</button></li>`;
             }).join('') || `<li class="none">${V.nobody}</li>`}</ul>
-            <button type="button" class="add-holder" data-add="${escapeHtml(z.zoneId)}">${V.addHolder}</button>
+            ${z.holders.length < MAX_HOLDERS ? `<button type="button" class="add-holder" data-add="${escapeHtml(z.zoneId)}">${V.addHolder}</button>` : ''}
           </article>`).join('') || `<div class="center small" style="padding:24px">${L.noMatchLog}</div>`;
 
         const rows = activePeople().map(c => ({ c, zones: zoneStatuses.flatMap(z => z.holders.filter(h => h.id === c.id).map(h => ({ name: z.zoneName, overdue: h.status === 'OVERDUE' }))) }));
@@ -1835,7 +1844,7 @@
           if (el.selectedIndex < 0 || !old) el.value = fallback !== undefined ? fallback : (el.options[0] ? el.options[0].value : '');
         };
         const opt = (v, label) => `<option value="${escapeHtml(v)}">${escapeHtml(label)}</option>`;
-        const zones = state.zones.map(z => opt(z.id, z.name)).join('');
+        const zones = activeZones().map(z => opt(z.id, z.name)).join('');
         const people = activePeople().map(c => opt(c.id, getCustodianOptionLabel(c))).join('');
         fill('f-zone', zones);
         fill('f-type', opt('give', V.give) + opt('hand', V.hand) + opt('return', V.ret));
@@ -1872,6 +1881,16 @@
         box.innerHTML = `<strong>${escapeHtml(zs.zoneName)}:</strong> ${type === 'give' ? '+ ' + escapeHtml(to) : type === 'return' ? '− ' + escapeHtml(from) : escapeHtml(from) + ' → ' + escapeHtml(to)}`;
       }
 
+      // would this change leave more than two holders now or at any later point?
+      function exceedsLimit(zoneId, from, to, datetime) {
+        const keep = state.logs.length;
+        addEntry(zoneId, from, to, datetime);
+        const times = [datetime, ...getKeyLogs().filter(e => e.zoneId === zoneId && new Date(e.datetime) > new Date(datetime)).map(e => e.datetime)];
+        const over = times.some(at => holdingsAt(at).get(zoneId).size > MAX_HOLDERS);
+        state.logs.length = keep;
+        return over;
+      }
+
       function addEntry(zoneId, from, to, datetime, note) {
         state.logs.push({ id: newId('log'), createdAt: Date.now(), datetime: datetime || formatLocalInputDatetime(new Date()), zoneId, item: 'Hold', newHolderId: to, prevHolderId: from, note: note || '' });
       }
@@ -1893,12 +1912,16 @@
         requireAuth(async () => {
           const held = holdingsAt().get(zoneId), V = y();
           const list = activePeople().filter(c => !held.has(c.id));
+          const free = MAX_HOLDERS - held.size;
+          if (free < 1) return showToast(V.full, 'error');
           const res = await askDialog({
             title: `${getZoneName(zoneId)} — ${V.addHolder}`, ok: V.save,
-            body: (list.length ? `<div class="pick">${list.map(c => `<label><input type="checkbox" value="${escapeHtml(c.id)}"> ${escapeHtml(getCustodianOptionLabel(c))}</label>`).join('')}</div>` : '') + personFields(),
+            body: `<p>${V.canAdd(free)}</p>` + (list.length ? `<div class="pick">${list.map(c => `<label><input type="checkbox" value="${escapeHtml(c.id)}"> ${escapeHtml(getCustodianOptionLabel(c))}</label>`).join('')}</div>` : '') + personFields(),
             collect: m => ({ ids: Array.from(m.querySelectorAll('.pick input:checked'), i => i.value), person: readPerson(m) })
           });
           if (!res) return;
+          const picked = res.ids.length + (res.person.name && !res.ids.includes((activePeople().find(c => c.name.toLowerCase() === res.person.name.toLowerCase()) || {}).id) ? 1 : 0);
+          if (picked > free) return showToast(V.canAdd(free), 'error');
           const ids = new Set(res.ids);
           if (res.person.name) ids.add(findOrCreatePerson(res.person.name, res.person.pin, res.person.phone).id);
           const now = holdingsAt().get(zoneId);
@@ -1934,6 +1957,7 @@
         if (type === 'hand' && from === to) return showToast(V.samePick, 'error');
         if (to !== NONE && holdingsAt(datetime).get(zoneId).has(to) &&
             !(await askDialog({ title: V.already, body: `<p>${x().sameBody}</p>`, ok: x().sameOk }))) return;
+        if (exceedsLimit(zoneId, from, to, datetime)) return showToast(V.full, 'error');
         addEntry(zoneId, from, to, datetime, val('f-note').trim());
         document.getElementById('f-note').value = '';
         document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
@@ -1942,8 +1966,9 @@
 
       function renderListsEditor() {
         const L = t(), V = y();
-        document.getElementById('edit-zones-grid').innerHTML = state.zones.map((z, i) => `
-          <div class="edit-row"><span class="edit-tag">Zone ${i + 1}</span><input type="text" data-zone-edit="${escapeHtml(z.id)}" value="${escapeHtml(z.name)}" required /></div>`).join('');
+        document.getElementById('btn-add-zone').textContent = V.addZone;
+        document.getElementById('edit-zones-grid').innerHTML = activeZones().map((z, i) => `
+          <div class="edit-row"><span class="edit-tag">Zone ${i + 1}</span><input type="text" data-zone-edit="${escapeHtml(z.id)}" value="${escapeHtml(z.name)}" required /><button type="button" class="btn btn-danger btn-sm" data-delzone="${escapeHtml(z.id)}" aria-label="${V.del}">✕</button></div>`).join('');
         document.getElementById('btn-add-person').textContent = V.addPerson;
         document.getElementById('edit-custodians-grid').innerHTML = activePeople().map((c, i) => `
           <div class="cust-edit-card">
@@ -1959,7 +1984,7 @@
       // copy typed values into state, stamping only what changed so devices merge cleanly
       function applyListInputs() {
         const get = (a, id) => { const el = document.querySelector(`[${a}="${CSS.escape(id)}"]`); return el ? el.value.trim() : null; };
-        state.zones.forEach(z => { const v = get('data-zone-edit', z.id); if (v && v !== z.name) { z.name = v; state.namesUpdatedAt = Date.now(); } });
+        state.zones.forEach(z => { const v = get('data-zone-edit', z.id); if (v && v !== z.name) { z.name = v; z.u = Date.now(); } });
         state.custodians.forEach(c => {
           const n = get('data-cust-edit', c.id), p = get('data-cust-pin', c.id), ph = get('data-cust-phone', c.id);
           if (n === null) return;
@@ -1987,12 +2012,35 @@
         });
       }
 
+      function addZone() {
+        requireAuth(async () => {
+          const V = y(), next = 'Zone ' + (activeZones().length + 1);
+          const name = await askDialog({ title: V.addZone, input: next, ok: V.save });
+          if (name === null) return;
+          applyListInputs();
+          state.zones.push({ id: newId('z'), name: name || next, deleted: false, u: Date.now() });
+          commit();
+        });
+      }
+      function deleteZone(id) {
+        requireAuth(async () => {
+          const V = y();
+          if (holdingsAt().get(id).size) return showToast(V.zoneHeld, 'error');
+          if (activeZones().length < 2) return showToast(V.lastZone, 'error');
+          if (!(await askDialog({ title: V.delTitle(getZoneName(id)), ok: V.del, danger: true }))) return;
+          applyListInputs();
+          Object.assign(state.zones.find(z => z.id === id), { deleted: true, u: Date.now() });
+          commit();
+        });
+      }
+
       function loadSampleData() {
         const names = ['Shawn', 'Rana', 'Karim', 'Rahim', 'Sumi', 'Nadia'];
         const ids = names.map(n => findOrCreatePerson(n).id);
+        const zones = activeZones();
         const ago = d => formatLocalInputDatetime(new Date(Date.now() - d * MS_PER_DAY));
-        [['z1', 0, 18], ['z1', 1, 24], ['z1', 2, 5], ['z2', 3, 42], ['z3', 4, 95], ['z3', 0, 10], ['z4', 5, 82], ['z5', 1, 12]]
-          .forEach(([z, p, d]) => addEntry(z, NONE, ids[p], ago(d), 'Sample'));
+        [[0, 0, 18], [0, 1, 24], [1, 3, 42], [2, 4, 95], [2, 2, 10], [3, 5, 82], [4, 1, 12]]
+          .forEach(([z, p, d]) => { if (zones[z]) addEntry(zones[z].id, NONE, ids[p], ago(d), 'Sample'); });
         commit();
       }
 
@@ -2147,6 +2195,8 @@
           if (act) holderAction(act.dataset.act, act.dataset.z, act.dataset.p);
           if (add) addHolders(add.dataset.add);
           if (del) deletePerson(del.dataset.del);
+          const dz = e.target.closest('[data-delzone]');
+          if (dz) deleteZone(dz.dataset.delzone);
           if (zh) showZoneHistory(zh.dataset.history);
           if (vd) voidEntry(vd.dataset.void);
         });
@@ -2195,6 +2245,7 @@
       ['f-prev-holder', 'f-new-holder'].forEach(id => document.getElementById(id).addEventListener('change', renderEntrySnapshotAndPreview));
       document.getElementById('dash-search').addEventListener('input', () => renderDashboard(computeZoneStatuses()));
       document.getElementById('btn-add-person').addEventListener('click', addPerson);
+      document.getElementById('btn-add-zone').addEventListener('click', addZone);
       document.getElementById('btn-reset-form').addEventListener('click', () => {
         document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
         document.getElementById('f-note').value = '';
@@ -2230,6 +2281,7 @@
             const now = Date.now();
             // the current password stays; names and logs come from the backup
             parsed.custodians.forEach(c => { c.u = now; });
+            parsed.zones.forEach(z => { z.u = now; });
             state = { ...parsed, epoch: now, namesUpdatedAt: now, passHash: state.passHash, passUpdatedAt: state.passUpdatedAt };
             listsDirty = false; saveState(); renderAll(); syncPrevHolderFromCurrent();
             showToast(lang === 'bn' ? 'ব্যাকআপ রিস্টোর হয়েছে' : 'Backup restored');
@@ -2257,7 +2309,7 @@
         requireAuth(async () => {
           if (!(await askDialog({ title: x().resetTitle, ok: x().yes, danger: true }))) return;
           state.namesUpdatedAt = Date.now(); listsDirty = false;
-          state.zones.forEach((z, i) => { z.name = 'Zone ' + (i + 1); });
+          activeZones().forEach((z, i) => { z.name = 'Zone ' + (i + 1); z.u = Date.now(); });
           
           saveState(); renderAll();
           showToast(lang === 'bn' ? 'ডিফল্ট নামে ফিরিয়ে নেওয়া হয়েছে' : 'Reset to defaults');
