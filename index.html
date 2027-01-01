@@ -789,6 +789,31 @@
       .app-header, .mobile-nav, .toast-wrap, .warning-banner, .safety, .chip-filters, .btn, .score-card, .empty-bar { display:none !important; }
       body { background:#fff; display:block; } main { padding:0; } .card { box-shadow:none; break-inside:avoid; } .dash-grid, .insight-grid { grid-template-columns:1fr; }
     }
+
+    /* v12 */
+    .nav-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; }
+    .nav-tabs .tab-btn { justify-content:center; gap:5px; padding:8px 4px; white-space:normal; line-height:1.2; }
+    @media (min-width:720px) { .nav-tabs { display:flex; } .nav-tabs .tab-btn { padding:8px 16px; } }
+    main { padding:16px 0 40px; } .toast-wrap { bottom:20px; }
+    @media (max-width:560px) { .brand p { display:none; } .header-top { padding:8px 0; flex-wrap:nowrap; } .brand h1 { font-size:14px; } .brand-icon { display:none; } }
+    .board-head { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; }
+    .board-head h2 { font-size:17px; font-weight:800; }
+    #dash-search { max-width:340px; }
+    .zone-board { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); align-items:start; }
+    .zone-box { background:var(--surface); border:1px solid var(--border); border-top:4px solid var(--border-strong); border-radius:var(--radius); box-shadow:var(--shadow-md); padding:12px; }
+    .zone-box.st-OK { border-top-color:var(--ok-solid); } .zone-box.st-SOON { border-top-color:var(--soon-solid); } .zone-box.st-OVERDUE { border-top-color:var(--warn-solid); }
+    .zone-box header { display:flex; align-items:center; gap:8px; margin-bottom:6px; } .zone-box header .flow-zone { margin-right:auto; }
+    .zone-n { font-size:11.5px; font-weight:800; color:var(--teal-dark); }
+    .zone-box ul { list-style:none; } .zone-box li { display:flex; align-items:center; gap:8px; padding:8px 6px; border-top:1px solid var(--border); }
+    .zone-box li.soon { background:var(--soon-bg); } .zone-box li.overdue { background:var(--warn-bg); }
+    .zone-box li.none { color:var(--muted); font-size:12.5px; }
+    .avatar { width:30px; height:30px; border-radius:50%; flex-shrink:0; display:grid; place-items:center; background:linear-gradient(135deg,#0d9488,#0f766e); color:#fff; font-weight:800; font-size:13px; }
+    .who { margin-right:auto; min-width:0; overflow-wrap:anywhere; font-size:14px; } .who .holder-meta { margin-top:2px; }
+    .mini { width:32px; height:32px; flex-shrink:0; border-radius:9px; border:1px solid var(--border-strong); background:var(--surface); color:var(--text); cursor:pointer; }
+    .add-holder { width:100%; margin-top:8px; padding:9px; border-radius:10px; border:1.5px dashed var(--teal); background:transparent; color:var(--teal-dark); font-weight:800; cursor:pointer; font-family:inherit; }
+    .pick { max-height:180px; overflow:auto; margin-top:8px; } .pick label { display:flex; gap:10px; align-items:center; padding:8px 4px; font-size:13.5px; border-bottom:1px solid var(--border); }
+    .modal-box input[type="tel"] { margin-top:10px; } .modal-box { max-height:90vh; overflow:auto; }
+    @media print { .nav-tabs, .add-holder, .mini, #dash-search { display:none !important; } }
   </style>
 </head>
 <body>
@@ -835,6 +860,25 @@
 
     <!-- TAB 1: DASHBOARD -->
     <section id="tab-dashboard" class="stack anim-in">
+      <div class="board-head">
+        <h2 id="t-zone-head"></h2>
+        <input type="text" id="dash-search">
+      </div>
+      <div id="empty-state-bar" class="empty-bar hidden">
+        <div><strong id="t-empty-title"></strong><p id="t-empty-sub"></p></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btn-load-sample" class="btn"></button>
+          <button type="button" id="btn-go-entry" class="btn btn-primary"></button>
+        </div>
+      </div>
+      <div class="chip-filters" id="zone-status-filters" style="padding:0">
+        <button type="button" class="f-chip active" data-zf="all" id="zf-all"></button>
+        <button type="button" class="f-chip" data-zf="OK" id="zf-ok"></button>
+        <button type="button" class="f-chip" data-zf="SOON" id="zf-soon"></button>
+        <button type="button" class="f-chip" data-zf="ALERT" id="zf-alert"></button>
+      </div>
+      <div id="zones-flow-list" class="zone-board"></div>
+
       <div class="kpi-grid">
         <div class="kpi">
           <div class="kpi-top">
@@ -870,46 +914,7 @@
         </div>
       </div>
 
-      <div class="insight-grid">
-        <div class="score-card">
-          <div class="ring" id="score-ring"><div id="score-val" class="tabular">0%</div></div>
-          <div><h3 id="score-title"></h3><p id="score-sub"></p><button type="button" id="btn-print" class="btn btn-sm"></button></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><div><h2 id="due-title"></h2><p id="due-sub"></p></div><button type="button" id="btn-ics" class="btn btn-sm"></button></div>
-          <ul id="due-list" class="due-list"></ul>
-        </div>
-      </div>
-
-      <div id="empty-state-bar" class="empty-bar hidden">
-        <div>
-          <strong id="t-empty-title">এখনও কোনো চাবির এন্ট্রি যোগ করা হয়নি।</strong>
-          <p id="t-empty-sub">উদাহরণ: Banglabazar — 1. Shawn  2. Rana — এন্ট্রি দিন অথবা নমুনা ডেটা লোড করুন।</p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="btn-load-sample" class="btn">নমুনা ডেটা লোড করুন</button>
-          <button type="button" id="btn-go-entry" class="btn btn-primary">+ প্রথম এন্ট্রি</button>
-        </div>
-      </div>
-
       <div class="dash-grid">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <h2 id="t-zone-head">ছয় জোনের লাইভ তালিকা</h2>
-              <p id="t-zone-sub">ফরম্যাট: Zone — 1. Name  2. Name (৯০ দিনের প্রগ্রেস বারসহ)</p>
-            </div>
-            <button type="button" id="btn-quick-entry" class="btn btn-primary btn-sm">+ নতুন হাতবদল</button>
-          </div>
-          <div class="chip-filters" id="zone-status-filters">
-            <button type="button" class="f-chip active" data-zf="all" id="zf-all">সব</button>
-            <button type="button" class="f-chip" data-zf="OK" id="zf-ok">OK</button>
-            <button type="button" class="f-chip" data-zf="SOON" id="zf-soon">শীঘ্রই বদলান</button>
-            <button type="button" class="f-chip" data-zf="ALERT" id="zf-alert">সতর্কতা (৯০+ / একই ব্যক্তি)</button>
-          </div>
-          <div id="zones-flow-list" class="zone-flow-list"></div>
-        </div>
-
         <div class="card">
           <div class="card-head">
             <div>
@@ -937,6 +942,11 @@
             </table>
           </div>
         </div>
+        <div class="card">
+          <div class="card-head"><div><h2 id="due-title"></h2><p id="due-sub"></p></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="btn-ics" class="btn btn-sm"></button><button type="button" id="btn-print" class="btn btn-sm"></button></div></div>
+          <ul id="due-list" class="due-list"></ul>
+        </div>
       </div>
     </section>
 
@@ -957,32 +967,12 @@
             </div>
 
             <div class="two-col field">
-              <div>
-                <label for="f-zone" id="t-lbl-zone">জোন (Zone)</label>
-                <select id="f-zone" required></select>
-              </div>
-              <div>
-                <span class="field-label" id="t-lbl-slot">কোন কাস্টোডিয়ান</span>
-                <div class="slot-toggle">
-                  <button type="button" data-slot-choice="Key 1" class="choice-btn" id="btn-slot-1">1. কাস্টোডিয়ান</button>
-                  <button type="button" data-slot-choice="Key 2" class="choice-btn" id="btn-slot-2">2. কাস্টোডিয়ান</button>
-                </div>
-                <input type="hidden" id="f-slot" value="Key 1" />
-              </div>
+              <div><label for="f-zone" id="t-lbl-zone"></label><select id="f-zone" required></select></div>
+              <div><label for="f-type" id="t-lbl-slot"></label><select id="f-type"></select></div>
             </div>
-
             <div class="two-col field">
-              <div>
-                <label for="f-new-holder" id="t-lbl-new">নতুন হোল্ডার (কাকে দেওয়া হলো)</label>
-                <select id="f-new-holder" required></select>
-              </div>
-              <div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                  <label for="f-prev-holder" style="margin-bottom:0;" id="t-lbl-prev">আগের হোল্ডার</label>
-                  <span id="prev-auto-badge" style="font-size:11px; color:#64748b;">স্বয়ংক্রিয়</span>
-                </div>
-                <select id="f-prev-holder"></select>
-              </div>
+              <div id="wrap-from"><label for="f-prev-holder" id="t-lbl-prev"></label><select id="f-prev-holder"></select></div>
+              <div id="wrap-to"><label for="f-new-holder" id="t-lbl-new"></label><select id="f-new-holder"></select></div>
             </div>
 
             <div class="field">
@@ -1076,6 +1066,7 @@
             <div>
               <div class="small" style="font-weight:800; text-transform:uppercase; margin-bottom:8px;" id="t-custs-list-lbl">কাস্টোডিয়ান তালিকা (১২ জন)</div>
               <div id="edit-custodians-grid" class="two-col"></div>
+              <button type="button" id="btn-add-person" class="btn btn-primary btn-sm" style="margin-top:10px"></button>
             </div>
             <div class="form-actions" style="border-top:1px solid var(--border); padding-top:12px;">
               <button type="button" id="btn-reset-names" class="btn">ডিফল্ট নামে ফিরুন</button>
@@ -1118,26 +1109,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-nav" aria-label="Mobile Navigation">
-    <button type="button" class="m-tab-btn active" data-tab="dashboard">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-      <span id="mtab-dash">ড্যাশবোর্ড</span>
-    </button>
-    <button type="button" class="m-tab-btn" data-tab="entry">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
-      <span id="mtab-entry">হাতবদল</span>
-    </button>
-    <button type="button" class="m-tab-btn" data-tab="log">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
-      <span id="mtab-log">লগ</span>
-    </button>
-    <button type="button" class="m-tab-btn" data-tab="lists">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span id="mtab-lists">সেটিংস</span>
-    </button>
-  </nav>
 
   <!-- Clear Confirmation Modal -->
   <div id="clear-modal" class="modal-backdrop hidden">
@@ -1310,6 +1281,33 @@
         }
       };
 
+      Object.assign(I18N.bn, {
+        sub: 'কোন জোনের চাবি কার কাছে', kpiTotalLbl: 'বর্তমানে চাবি ক্যারি', kpiTotalSub: 'সব জোন মিলিয়ে',
+        emptySub: 'যেকোনো জোনে “+ ব্যক্তি যোগ করুন” চাপুন।', firstEntry: '+ প্রথম এন্ট্রি', zoneHead: 'কোন জোনের চাবি কার কাছে',
+        custSub: 'ব্যক্তি অনুযায়ী তালিকা', thCust: 'ব্যক্তি', formSub: 'চাবি দেওয়া, হাতবদল বা ফেরত রেকর্ড করুন।',
+        lblSlot: 'কী করবেন', lblNew: 'কাকে দেওয়া হলো', lblPrev: 'কার কাছ থেকে', allSlots: 'সব ধরন', thLogSlot: 'ধরন',
+        tabLists: 'সেটিংস', tabEntry: 'হাতবদল', tabLog: 'লগ', custsListLbl: 'ব্যক্তি তালিকা', resetNamesBtn: 'জোনের নাম ডিফল্ট করুন', saveNamesBtn: 'পরিবর্তন সংরক্ষণ',
+        listsTitle: 'জোন ও ব্যক্তি', listsSub: 'জোনের নাম বদলান, যত খুশি ব্যক্তি যোগ করুন।', rulesQuickTitle: 'নিয়ম',
+        rulesQuick: ['প্রতি জোনে যত খুশি ব্যক্তি চাবি রাখতে পারেন।', '৭৫ দিনে হলুদ, ৯০ দিনে লাল সতর্কতা।'],
+        rulesFull: ['ড্যাশবোর্ডে জোনের “+ ব্যক্তি যোগ করুন” দিয়ে একাধিক জনকে চাবি দিন।', '⇄ চাপলে হাতবদল, ✕ চাপলে চাবি ফেরত।', 'জোনের নামে চাপলে ইতিহাস দেখা যায়।', 'সেটিংসে যত খুশি ব্যক্তি যোগ করুন।', '৭৫ দিনে হলুদ ও ৯০ দিনে লাল সতর্কতা।', 'ভুল এন্ট্রি লগ থেকে “বাতিল” করুন।'],
+        updateCard: '<strong>আপডেট (v12):</strong> সিংক ব্যবহার করলে সব ডিভাইস একসাথে আপডেট করুন।'
+      });
+      Object.assign(I18N.en, {
+        sub: 'Who holds the keys to each zone', kpiTotalLbl: 'Keys currently held', kpiTotalSub: 'Across all zones',
+        emptySub: 'Tap “+ Add person” on any zone.', zoneHead: 'Who holds each zone key',
+        custSub: 'By person', thCust: 'Person', formSub: 'Record giving, handing over or returning a key.',
+        lblSlot: 'Action', lblNew: 'Give to', lblPrev: 'Take from', allSlots: 'All actions', thLogSlot: 'Action',
+        tabLists: 'Settings', tabLog: 'Log', custsListLbl: 'People', resetNamesBtn: 'Reset zone names', saveNamesBtn: 'Save changes',
+        listsTitle: 'Zones & People', listsSub: 'Rename zones and add as many people as you need.', rulesQuickTitle: 'Rules',
+        rulesQuick: ['Any number of people can hold a zone key.', 'Amber at 75 days, red at 90.'],
+        rulesFull: ['Use “+ Add person” on a zone to give keys to several people.', '⇄ hands over, ✕ returns the key.', 'Tap a zone name to see history.', 'Add as many people as you like in Settings.', 'Amber at 75 days, red at 90.', 'Void wrong entries from the log.'],
+        updateCard: '<strong>Update (v12):</strong> If you use sync, update all devices together.'
+      });
+      const Y = {
+        bn: { search: 'নাম, PIN, ফোন বা জোন খুঁজুন...', people: n => `${n} জন`, nobody: 'এখন কারও কাছে চাবি নেই', addHolder: '+ ব্যক্তি যোগ করুন', addPerson: '+ নতুন ব্যক্তি', newName: 'নতুন ব্যক্তির নাম', noPeople: 'এখনও কোনো ব্যক্তি যোগ করা হয়নি।', give: 'চাবি দেওয়া', hand: 'হাতবদল', ret: 'ফেরত', save: 'সংরক্ষণ', saved: 'সংরক্ষিত হয়েছে', needPerson: 'আগে একজন ব্যক্তি যোগ করুন', samePick: 'দুইজন আলাদা ব্যক্তি বাছুন', already: 'এই ব্যক্তির কাছে চাবি আগে থেকেই আছে', del: 'মুছুন', delTitle: n => `${n}-কে তালিকা থেকে মুছবেন?`, holding: 'আগে এই ব্যক্তির চাবি ফেরত নিন', retTitle: (n, z) => `${n} — ${z}-এর চাবি ফেরত দিলেন?` },
+        en: { search: 'Search name, PIN, phone or zone...', people: n => `${n} ${n === 1 ? 'person' : 'people'}`, nobody: 'Nobody holds this key', addHolder: '+ Add person', addPerson: '+ New person', newName: 'New person name', noPeople: 'No people added yet.', give: 'Give key', hand: 'Hand over', ret: 'Return', save: 'Save', saved: 'Saved', needPerson: 'Add a person first', samePick: 'Pick two different people', already: 'This person already holds the key', del: 'Delete', delTitle: n => `Remove ${n} from the list?`, holding: 'Take the key back from this person first', retTitle: (n, z) => `${n} returned the ${z} key?` }
+      };
+      const y = () => Y[lang];
       let lang = (() => { try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'bn'; } catch (e) { return 'bn'; } })();
       let syncUrl = (() => { try { return localStorage.getItem(SYNC_URL_KEY) || ''; } catch (e) { return ''; } })();
       let syncTimer = null;
@@ -1323,27 +1321,27 @@
           score: 'রোটেশন কমপ্লায়েন্স', scoreSub: (a, e) => `১২টি দায়িত্বের ${a}টি মেয়াদের ভেতরে` + (e ? ` • ${e}টি খালি` : ''),
           print: 'রিপোর্ট প্রিন্ট / PDF', dueTitle: 'পরবর্তী রোটেশন', dueSub: 'সবচেয়ে কাছের ৫টি', ics: 'ক্যালেন্ডারে রিমাইন্ডার',
           icsDone: 'ক্যালেন্ডার ফাইল ডাউনলোড হয়েছে', left: 'দিন বাকি', over: 'দিন বেশি', dueOn: 'শেষ তারিখ:',
-          waMsg: (n, z, s, d) => `${n}, ${z} জোনের ${s} নম্বর চাবির রোটেশনের শেষ তারিখ ${d}।`,
+          waMsg: (n, z, d) => `${n}, ${z} জোনের চাবির রোটেশনের শেষ তারিখ ${d}।`,
           history: 'হাতবদলের ইতিহাস', close: 'বন্ধ করুন', voidBtn: 'বাতিল করুন', voidTitle: 'এই এন্ট্রিটি বাতিল করবেন?',
           voidBody: 'এন্ট্রি মুছবে না; “বাতিল” চিহ্নিত হয়ে লগে থেকে যাবে এবং হিসাবে ধরা হবে না।', voidReason: 'কারণ (ঐচ্ছিক)', voidDone: 'এন্ট্রি বাতিল হয়েছে', voided: 'বাতিল',
           future: 'ভবিষ্যতের তারিখ দেওয়া যাবে না', sameTitle: 'হোল্ডার বদলায়নি', sameBody: 'একই ব্যক্তিকে আবার দিলে ৯০ দিনের গণনা নতুন করে শুরু হবে।', sameOk: 'তবুও সংরক্ষণ',
           defaultPass: 'ডিফল্ট পাসওয়ার্ড (1234) এখনও চালু আছে।', changeNow: 'এখনই বদলান', pwSet: 'কোনো পরিবর্তন করতে পাসওয়ার্ড লাগবে।',
           wait: s => `অনেকবার ভুল হয়েছে। ${s} সেকেন্ড অপেক্ষা করুন।`, autoLocked: 'নিষ্ক্রিয় থাকায় অ্যাপ লক হয়েছে', storageFail: 'ডেটা সংরক্ষণ করা যায়নি! এখনই ব্যাকআপ নিন।',
           restoreTitle: 'ব্যাকআপ রিস্টোর করবেন?', restoreBody: n => `বর্তমান সব ডেটা বদলে ব্যাকআপের ${n}টি এন্ট্রি বসবে।`, yes: 'হ্যাঁ',
-          resetTitle: 'সব নাম, PIN ও ফোন মুছে ডিফল্ট করবেন?'
+          resetTitle: 'জোনের নাম ডিফল্ট করবেন?'
         },
         en: {
           score: 'Rotation Compliance', scoreSub: (a, e) => `${a} of 12 key slots in date` + (e ? ` • ${e} empty` : ''),
           print: 'Print / PDF Report', dueTitle: 'Upcoming Rotations', dueSub: 'Next 5 due', ics: 'Add to Calendar',
           icsDone: 'Calendar file downloaded', left: 'days left', over: 'days over', dueOn: 'Due',
-          waMsg: (n, z, s, d) => `${n}, key #${s} for ${z} is due for rotation on ${d}.`,
+          waMsg: (n, z, d) => `${n}, your key for ${z} is due for rotation on ${d}.`,
           history: 'Handover history', close: 'Close', voidBtn: 'Void', voidTitle: 'Void this entry?',
           voidBody: 'The entry is not deleted. It stays in the log marked void and is ignored in calculations.', voidReason: 'Reason (optional)', voidDone: 'Entry voided', voided: 'VOID',
           future: 'Date cannot be in the future', sameTitle: 'Holder unchanged', sameBody: 'Re-assigning the same person restarts the 90-day counter.', sameOk: 'Save anyway',
           defaultPass: 'The default password (1234) is still active.', changeNow: 'Change now', pwSet: 'Required to make any change.',
           wait: s => `Too many attempts. Wait ${s} seconds.`, autoLocked: 'Locked after inactivity', storageFail: 'Could not save data! Take a backup now.',
           restoreTitle: 'Restore backup?', restoreBody: n => `All current data will be replaced with the backup (${n} entries).`, yes: 'Yes',
-          resetTitle: 'Reset all names, PINs and phones to default?'
+          resetTitle: 'Reset zone names to default?'
         }
       };
       const x = () => X[lang];
@@ -1352,7 +1350,7 @@
       function createDefaultState() {
         return {
           zones: Array.from({ length: 6 }, (_, i) => ({ id: 'z' + (i + 1), name: 'Zone ' + (i + 1) })),
-          custodians: Array.from({ length: 12 }, (_, i) => ({ id: 'c' + (i + 1), name: 'Custodian ' + (i + 1), pin: '', phone: '' })),
+          custodians: [],
           logs: [],
           updatedAt: 0, namesUpdatedAt: 0, epoch: 0, passHash: '', passUpdatedAt: 0
         };
@@ -1383,10 +1381,10 @@
         const ts = Number(s.updatedAt || 0);
         return {
           zones: d.zones.map((z, i) => ({ id: (s.zones[i] && s.zones[i].id) || z.id, name: String((s.zones[i] && s.zones[i].name) || z.name) })),
-          custodians: d.custodians.map((c, i) => {
-            const x = s.custodians[i] || {};
-            return { id: x.id || c.id, name: String(x.name || c.name), pin: typeof x.pin === 'string' ? x.pin : '', phone: typeof x.phone === 'string' ? x.phone : '' };
-          }),
+          custodians: Object.values(s.custodians || []).filter(Boolean).map((c, i) => ({
+            id: c.id || ('c' + (i + 1)), name: String(c.name || ('Person ' + (i + 1))), pin: String(c.pin || ''), phone: String(c.phone || ''),
+            deleted: Boolean(c.deleted), u: Number(c.u || 0)
+          })),
           logs: Object.values(s.logs || []).filter(e => e && e.id && e.zoneId && e.datetime && e.newHolderId),
           updatedAt: ts,
           namesUpdatedAt: Number(s.namesUpdatedAt ?? ts),
@@ -1396,7 +1394,7 @@
         };
       }
       function isValidState(s) {
-        return Boolean(s && Array.isArray(s.zones) && s.zones.length === 6 && Array.isArray(s.custodians) && s.custodians.length === 12);
+        return Boolean(s && Array.isArray(s.zones) && s.zones.length === 6 && (!s.custodians || typeof s.custodians === 'object'));
       }
       function createdAt(e) { return Number(e.createdAt || (/^log_(\d+)/.exec(e.id) || [])[1] || 0); }
 
@@ -1412,9 +1410,12 @@
           const old = map.get(e.id);
           if (!old || (e.voided && !old.voided)) map.set(e.id, e);
         }));
+        const people = new Map(names.custodians.map(c => [c.id, c]));
+        [a, b].forEach(side => side.custodians.forEach(c => { const old = people.get(c.id); if (!old || c.u > old.u) people.set(c.id, c); }));
+        const custodians = Array.from(people.values()).sort((p, q) => String(p.id).localeCompare(String(q.id), undefined, { numeric: true }));
         const logs = Array.from(map.values()).sort((x, y) => createdAt(x) - createdAt(y) || String(x.id).localeCompare(String(y.id), undefined, { numeric: true }));
         return {
-          zones: names.zones, custodians: names.custodians, namesUpdatedAt: names.namesUpdatedAt,
+          zones: names.zones, custodians, namesUpdatedAt: names.namesUpdatedAt,
           passHash: pass.passHash, passUpdatedAt: pass.passUpdatedAt,
           logs, epoch, updatedAt: Math.max(a.updatedAt, b.updatedAt)
         };
@@ -1546,6 +1547,7 @@
       }
 
       function normalizeSlot(entry) {
+        if (entry.item === 'Hold') return 'Hold';
         if (entry.item === 'Key 2') return 'Key 2';
         if (entry.item === 'Key 1' || entry.item === 'Key' || !entry.item) return 'Key 1';
         return null;
@@ -1603,48 +1605,6 @@
 
       function escapeHtml(str) {
         return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      }
-
-      function computeZoneStatuses() {
-        const map = {};
-        state.zones.forEach(z => {
-          map[z.id] = {
-            zoneId: z.id, zoneName: z.name,
-            k1HolderId: null, k1Since: '', k1Days: null, k1Status: 'NONE',
-            k2HolderId: null, k2Since: '', k2Days: null, k2Status: 'NONE',
-            samePerson: false, zoneStatus: 'NONE'
-          };
-        });
-        const keyLogs = getKeyLogs();
-        for (let i = 0; i < keyLogs.length; i++) {
-          const e = keyLogs[i]; const r = map[e.zoneId]; if (!r) continue;
-          if (e.slot === 'Key 1') { r.k1HolderId = e.newHolderId; r.k1Since = e.datetime; }
-          else { r.k2HolderId = e.newHolderId; r.k2Since = e.datetime; }
-        }
-        return state.zones.map(z => {
-          const r = map[z.id];
-          r.k1Days = r.k1HolderId ? calcDaysHeld(r.k1Since) : null;
-          r.k2Days = r.k2HolderId ? calcDaysHeld(r.k2Since) : null;
-          r.k1Status = getSlotStatus(r.k1Days);
-          r.k2Status = getSlotStatus(r.k2Days);
-          r.samePerson = Boolean(r.k1HolderId && r.k2HolderId && r.k1HolderId === r.k2HolderId);
-          if (r.k1Status === 'OVERDUE' || r.k2Status === 'OVERDUE') r.zoneStatus = 'OVERDUE';
-          else if (r.samePerson) r.zoneStatus = 'SAME';
-          else if (r.k1Status === 'SOON' || r.k2Status === 'SOON') r.zoneStatus = 'SOON';
-          else if (!r.k1HolderId || !r.k2HolderId) r.zoneStatus = 'INCOMPLETE';
-          else r.zoneStatus = 'OK';
-          return r;
-        });
-      }
-
-      function computeCustodianAssignments(zoneStatuses) {
-        const map = {};
-        state.custodians.forEach(c => { map[c.id] = { id: c.id, name: c.name, pin: c.pin || '', phone: c.phone || '', assigned: [] }; });
-        zoneStatuses.forEach(zs => {
-          if (zs.k1HolderId && map[zs.k1HolderId]) map[zs.k1HolderId].assigned.push({ zoneName: zs.zoneName, overdue: zs.k1Status === 'OVERDUE' });
-          if (zs.k2HolderId && map[zs.k2HolderId]) map[zs.k2HolderId].assigned.push({ zoneName: zs.zoneName, overdue: zs.k2Status === 'OVERDUE' });
-        });
-        return state.custodians.map(c => map[c.id]);
       }
 
       function showToast(msg, type) {
@@ -1726,217 +1686,13 @@
       function renderAll() {
         applyStaticI18n();
         const zoneStatuses = computeZoneStatuses();
-        const assignments = computeCustodianAssignments(zoneStatuses);
-        document.getElementById('nav-log-count').textContent = getKeyLogs().length;
-        renderDashboard(zoneStatuses, assignments);
+                document.getElementById('nav-log-count').textContent = getKeyLogs().length;
+        renderDashboard(zoneStatuses);
         populateDropdowns();
         renderEntrySnapshotAndPreview();
         renderLogTable();
         if (!listsDirty) renderListsEditor();
         renderPremium();
-      }
-
-      function holderChipHtml(num, holderId, days, status) {
-        if (!holderId) {
-          return `<div class="holder-chip empty"><span class="holder-num">${num}</span><span>${escapeHtml(t().noEntry)}</span></div>`;
-        }
-        const cls = status === 'OVERDUE' ? 'overdue' : status === 'SOON' ? 'soon' : '';
-        const pct = Math.min(100, Math.round((days / MAX_DAYS) * 100));
-        return `
-          <div class="holder-chip ${cls}">
-            <div class="holder-top">
-              <span class="holder-num">${num}</span>
-              <span>${escapeHtml(getCustodianName(holderId))}</span>
-              <span class="chip-days tabular">${days}/${MAX_DAYS}${lang === 'bn' ? ' দিন' : 'd'}</span>
-            </div>
-            <div class="prog-track" title="${days} / ${MAX_DAYS} ${t().days}">
-              <div class="prog-fill" style="width:${pct}%;"></div>
-            </div>
-            ${custodianMetaHtml(holderId, 'holder-meta')}
-          </div>
-        `;
-      }
-
-      function renderDashboard(zoneStatuses, assignments) {
-        const L = t();
-        let okSlots = 0, soonSlots = 0, overdueSlots = 0;
-        const alertItems = [];
-
-        zoneStatuses.forEach(z => {
-          [
-            { n: 1, holder: z.k1HolderId, days: z.k1Days, st: z.k1Status },
-            { n: 2, holder: z.k2HolderId, days: z.k2Days, st: z.k2Status }
-          ].forEach(s => {
-            if (s.st === 'OK') okSlots++;
-            else if (s.st === 'SOON') soonSlots++;
-            else if (s.st === 'OVERDUE') {
-              overdueSlots++;
-              alertItems.push(`${z.zoneName} — ${s.n}. ${getCustodianName(s.holder)} (${s.days}${L.days})`);
-            }
-          });
-          if (z.samePerson) alertItems.push(`${z.zoneName} (${getCustodianName(z.k1HolderId)} — ${L.stSame})`);
-        });
-
-        document.getElementById('kpi-total').textContent = state.zones.length * 2;
-        document.getElementById('kpi-ok').textContent = okSlots;
-        document.getElementById('kpi-soon').textContent = soonSlots;
-        document.getElementById('kpi-overdue').textContent = overdueSlots;
-
-        const banner = document.getElementById('warning-banner');
-        if (alertItems.length > 0) {
-          document.getElementById('warning-banner-text').textContent = alertItems.join('  •  ');
-          banner.classList.remove('hidden');
-        } else {
-          banner.classList.add('hidden');
-        }
-
-        document.getElementById('empty-state-bar').classList.toggle('hidden', getKeyLogs().length > 0);
-
-        const visibleZones = zoneStatuses.filter(z => {
-          if (zoneFilter === 'all') return true;
-          if (zoneFilter === 'OK') return z.zoneStatus === 'OK';
-          if (zoneFilter === 'SOON') return z.zoneStatus === 'SOON';
-          if (zoneFilter === 'ALERT') return z.zoneStatus === 'OVERDUE' || z.zoneStatus === 'SAME';
-          return true;
-        });
-
-        const list = document.getElementById('zones-flow-list');
-        if (visibleZones.length === 0) {
-          list.innerHTML = `<div class="center small" style="padding:24px 12px;">${L.noMatchLog}</div>`;
-        } else {
-          list.innerHTML = visibleZones.map(z => {
-            let cardCls = '', badge = `<span class="pill pill-none">${L.stInc}</span>`;
-            if (z.zoneStatus === 'OVERDUE') { cardCls = 'st-warn'; badge = `<span class="pill pill-warn">${L.stOver}</span>`; }
-            else if (z.zoneStatus === 'SAME') { cardCls = 'st-warn'; badge = `<span class="pill pill-warn">${L.stSame}</span>`; }
-            else if (z.zoneStatus === 'SOON') { cardCls = 'st-soon'; badge = `<span class="pill pill-inc">${L.stSoon}</span>`; }
-            else if (z.zoneStatus === 'OK') { cardCls = 'st-ok'; badge = `<span class="pill pill-ok">${L.stOk}</span>`; }
-
-            return `
-              <div class="zone-flow-card ${cardCls}">
-                <div class="flow-head-row">
-                  <button type="button" class="flow-zone" data-history="${escapeHtml(z.zoneId)}">${escapeHtml(z.zoneName)}</button>
-                  <div class="flow-right">
-                    ${badge}
-                    <button type="button" class="btn btn-sm quick-handover-btn" data-quick-zone="${escapeHtml(z.zoneId)}">${L.handoverBtn}</button>
-                  </div>
-                </div>
-                <div class="flow-holders">
-                  ${holderChipHtml(1, z.k1HolderId, z.k1Days, z.k1Status)}
-                  ${holderChipHtml(2, z.k2HolderId, z.k2Days, z.k2Status)}
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-
-        list.querySelectorAll('.quick-handover-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.getElementById('f-zone').value = btn.getAttribute('data-quick-zone');
-            syncPrevHolderFromCurrent();
-            switchTab('entry');
-          });
-        });
-
-        let totalKeys = 0;
-        document.getElementById('custodians-table-body').innerHTML = assignments.map(c => {
-          const n = c.assigned.length; totalKeys += n;
-          const tags = n > 0
-            ? `<div class="zone-tags">${c.assigned.map(a => `<span class="zone-tag ${a.overdue ? 'overdue' : ''}">${escapeHtml(a.zoneName)}</span>`).join('')}</div>`
-            : `<span class="muted small">${L.none}</span>`;
-          return `
-            <tr>
-              <td class="nowrap" style="${n ? 'font-weight:800;' : 'color:#64748b;'}"><div>${escapeHtml(c.name)}</div>${custodianMetaHtml(c.id, 'cust-meta-inline')}</td>
-              <td>${tags}</td>
-              <td class="center">${n > 0 ? `<span class="count-chip tabular">${n}</span>` : `<span class="small tabular">0</span>`}</td>
-            </tr>
-          `;
-        }).join('');
-        document.getElementById('cust-total-keys').textContent = totalKeys;
-      }
-
-      function populateDropdowns() {
-        const L = t();
-        const fZone = document.getElementById('f-zone');
-        const oldZ = fZone.value || state.zones[0].id;
-        fZone.innerHTML = state.zones.map(z => `<option value="${escapeHtml(z.id)}">${escapeHtml(z.name)}</option>`).join('');
-        fZone.value = state.zones.some(z => z.id === oldZ) ? oldZ : state.zones[0].id;
-
-        const fNew = document.getElementById('f-new-holder');
-        const oldN = fNew.value || state.custodians[0].id;
-        fNew.innerHTML = state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(getCustodianOptionLabel(c))}</option>`).join('');
-        fNew.value = state.custodians.some(c => c.id === oldN) ? oldN : state.custodians[0].id;
-
-        const fPrev = document.getElementById('f-prev-holder');
-        const oldP = fPrev.value;
-        fPrev.innerHTML = `<option value="__none__">${L.prevNone}</option>` +
-          state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(getCustodianOptionLabel(c))}</option>`).join('');
-        if (oldP === '__none__' || state.custodians.some(c => c.id === oldP)) fPrev.value = oldP;
-
-        const fltZ = document.getElementById('filter-zone');
-        const oldFltZ = fltZ.value || 'all';
-        fltZ.innerHTML = `<option value="all">${L.allZones}</option>` + state.zones.map(z => `<option value="${escapeHtml(z.id)}">${escapeHtml(z.name)}</option>`).join('');
-        fltZ.value = oldFltZ;
-
-        const fltS = document.getElementById('filter-slot');
-        const oldFltS = fltS.value || 'all';
-        fltS.innerHTML = `<option value="all">${L.allSlots}</option><option value="Key 1">${L.slot1}</option><option value="Key 2">${L.slot2}</option>`;
-        fltS.value = oldFltS;
-
-        const fltC = document.getElementById('filter-custodian');
-        const oldFltC = fltC.value || 'all';
-        fltC.innerHTML = `<option value="all">${L.allCusts}</option>` + state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(getCustodianOptionLabel(c))}</option>`).join('');
-        fltC.value = oldFltC;
-      }
-
-      function syncPrevHolderFromCurrent() {
-        const zoneId = document.getElementById('f-zone').value;
-        const slot = document.getElementById('f-slot').value;
-        const at = document.getElementById('f-datetime').value || formatLocalInputDatetime(new Date());
-        const cur = holderAt(zoneId, slot, at);
-        document.getElementById('f-prev-holder').value = cur || '__none__';
-        document.getElementById('prev-auto-badge').textContent = cur ? t().autoBadge : t().firstBadge;
-      }
-
-      function renderEntrySnapshotAndPreview() {
-        const L = t();
-        const slot = document.getElementById('f-slot').value;
-        document.querySelectorAll('.choice-btn').forEach(btn => {
-          const val = btn.getAttribute('data-slot-choice');
-          btn.className = 'choice-btn' + (val === slot ? (val === 'Key 1' ? ' active-s1' : ' active-s2') : '');
-        });
-        const zoneId = document.getElementById('f-zone').value;
-        const newHolderId = document.getElementById('f-new-holder').value;
-        const dtVal = document.getElementById('f-datetime').value;
-        const zs = computeZoneStatuses().find(z => z.zoneId === zoneId);
-        if (!zs) return;
-
-        const next1 = slot === 'Key 1' ? getCustodianName(newHolderId) : (zs.k1HolderId ? getCustodianName(zs.k1HolderId) : L.noEntry);
-        const next2 = slot === 'Key 2' ? getCustodianName(newHolderId) : (zs.k2HolderId ? getCustodianName(zs.k2HolderId) : L.noEntry);
-
-        document.getElementById('form-zone-snapshot').innerHTML = `
-          <div class="snapshot-row snapshot-head">
-            <span>${escapeHtml(zs.zoneName)}</span>
-            <span class="pill ${zs.zoneStatus === 'OK' ? 'pill-ok' : (zs.zoneStatus === 'OVERDUE' || zs.zoneStatus === 'SAME') ? 'pill-warn' : 'pill-inc'}">
-              ${zs.zoneStatus === 'OVERDUE' ? L.stOver : zs.zoneStatus === 'SAME' ? L.stSame : zs.zoneStatus === 'SOON' ? L.stSoon : zs.zoneStatus === 'OK' ? L.stOk : L.stInc}
-            </span>
-          </div>
-          <div class="snapshot-row"><span class="small">1.</span><div style="text-align:right;"><strong>${zs.k1HolderId ? escapeHtml(getCustodianName(zs.k1HolderId)) + ' (' + zs.k1Days + L.days + ')' : `<span class="muted">${L.noEntry}</span>`}</strong>${zs.k1HolderId ? custodianMetaHtml(zs.k1HolderId, 'cust-meta-inline') : ''}</div></div>
-          <div class="snapshot-row"><span class="small">2.</span><div style="text-align:right;"><strong>${zs.k2HolderId ? escapeHtml(getCustodianName(zs.k2HolderId)) + ' (' + zs.k2Days + L.days + ')' : `<span class="muted">${L.noEntry}</span>`}</strong>${zs.k2HolderId ? custodianMetaHtml(zs.k2HolderId, 'cust-meta-inline') : ''}</div></div>
-        `;
-
-        const otherHolderId = slot === 'Key 1' ? zs.k2HolderId : zs.k1HolderId;
-        const newDays = calcDaysHeld(dtVal);
-        const preview = document.getElementById('entry-preview-box');
-        if (otherHolderId && otherHolderId === newHolderId) {
-          preview.className = 'preview-box preview-warn';
-          preview.innerHTML = `${L.stSame}: <strong>${escapeHtml(zs.zoneName)} — 1. ${escapeHtml(next1)} &nbsp; 2. ${escapeHtml(next2)}</strong>`;
-        } else if (newDays !== null && newDays >= MAX_DAYS) {
-          preview.className = 'preview-box preview-warn';
-          preview.innerHTML = `${L.stOver}: <strong>${escapeHtml(zs.zoneName)} — 1. ${escapeHtml(next1)} &nbsp; 2. ${escapeHtml(next2)}</strong> (${newDays}${L.days})`;
-        } else {
-          preview.className = 'preview-box preview-ok';
-          preview.innerHTML = `<strong>${escapeHtml(zs.zoneName)} — 1. ${escapeHtml(next1)} &nbsp; 2. ${escapeHtml(next2)}</strong>`;
-        }
       }
 
       function renderLogTable() {
@@ -1949,7 +1705,7 @@
         const indexed = keyLogs.map((entry, idx) => ({ entry, rowNum: idx + 1 }));
         const filtered = indexed.filter(({ entry }) => {
           if (fltZ !== 'all' && entry.zoneId !== fltZ) return false;
-          if (fltS !== 'all' && entry.slot !== fltS) return false;
+          if (fltS !== 'all' && kindOf(entry) !== fltS) return false;
           if (fltC !== 'all' && entry.newHolderId !== fltC && entry.prevHolderId !== fltC) return false;
           if (search) {
             const nc = getCustodian(entry.newHolderId), pc = getCustodian(entry.prevHolderId);
@@ -1968,7 +1724,7 @@
               <td class="small tabular">${rowNum}</td>
               <td class="small nowrap tabular">${escapeHtml(formatDisplayDateTime(entry.datetime))}</td>
               <td class="nowrap"><strong>${escapeHtml(getZoneName(entry.zoneId))}</strong></td>
-              <td class="nowrap"><span class="pill ${entry.slot === 'Key 2' ? 'pill-slot2' : 'pill-slot1'}">${entry.slot === 'Key 2' ? '2.' : '1.'}</span></td>
+              <td class="nowrap"><span class="pill ${kindOf(entry) === 'return' ? 'pill-slot2' : 'pill-slot1'}">${y()[{ give: 'give', hand: 'hand', return: 'ret' }[kindOf(entry)]]}</span></td>
               <td class="nowrap"><div>${escapeHtml(getCustodianName(entry.newHolderId))}</div>${custodianMetaHtml(entry.newHolderId, 'cust-meta-inline')}</td>
               <td class="nowrap small">${escapeHtml(getCustodianName(entry.prevHolderId))}</td>
               <td class="small note-cell" style="max-width:240px; word-break:break-word;">${entry.note ? escapeHtml(entry.note) : '—'}</td>
@@ -1979,55 +1735,269 @@
         document.getElementById('log-footer-count').textContent = L.footerCount(ordered.length, keyLogs.length);
       }
 
-      function renderListsEditor() {
-        document.getElementById('edit-zones-grid').innerHTML = state.zones.map((z, i) => `
-          <div class="edit-row"><span class="edit-tag">Zone ${i + 1}</span><input type="text" data-zone-edit="${escapeHtml(z.id)}" value="${escapeHtml(z.name)}" required /></div>
-        `).join('');
+      // ===== v12: unlimited holders per zone =====
+      const NONE = '__none__';
+      const activePeople = () => state.custodians.filter(c => !c.deleted);
+      const kindOf = e => e.newHolderId === NONE ? 'return' : (e.prevHolderId && e.prevHolderId !== NONE) ? 'hand' : 'give';
+      const newId = p => p + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+      // zoneId -> Map(personId -> since). Old "Key 1 / Key 2" entries replace the person in that slot.
+      function holdingsAt(iso) {
+        const at = iso ? new Date(iso).getTime() : Infinity;
+        const zones = new Map(state.zones.map(z => [z.id, new Map()])), slots = {};
+        getKeyLogs().forEach(e => {
+          const h = zones.get(e.zoneId);
+          if (!h || new Date(e.datetime).getTime() > at) return;
+          if (e.slot !== 'Hold') {
+            const s = slots[e.zoneId] || (slots[e.zoneId] = {});
+            const old = s[e.slot];
+            s[e.slot] = e.newHolderId;
+            if (old && old !== e.newHolderId && !Object.values(s).includes(old)) h.delete(old);
+          } else if (e.prevHolderId && e.prevHolderId !== NONE) h.delete(e.prevHolderId);
+          if (e.newHolderId !== NONE) h.set(e.newHolderId, e.datetime);
+        });
+        return zones;
+      }
+
+      function computeZoneStatuses() {
+        const map = holdingsAt();
+        return state.zones.map(z => {
+          const holders = Array.from(map.get(z.id), ([id, since]) => {
+            const days = calcDaysHeld(since);
+            return { id, since, days, status: getSlotStatus(days) };
+          });
+          const zoneStatus = !holders.length ? 'EMPTY' : holders.some(h => h.status === 'OVERDUE') ? 'OVERDUE' : holders.some(h => h.status === 'SOON') ? 'SOON' : 'OK';
+          return { zoneId: z.id, zoneName: z.name, holders, zoneStatus };
+        });
+      }
+
+      function zoneBadge(st) {
         const L = t();
-        document.getElementById('edit-custodians-grid').innerHTML = state.custodians.map((c, i) => `
+        return st === 'OVERDUE' ? `<span class="pill pill-warn">${L.stOver}</span>` : st === 'SOON' ? `<span class="pill pill-inc">${L.stSoon}</span>`
+          : st === 'OK' ? `<span class="pill pill-ok">${L.stOk}</span>` : `<span class="pill pill-none">${L.noEntry}</span>`;
+      }
+
+      function renderDashboard(zoneStatuses) {
+        const L = t(), V = y();
+        const all = zoneStatuses.flatMap(z => z.holders.map(h => ({ ...h, zoneName: z.zoneName })));
+        const count = s => all.filter(h => h.status === s).length;
+        document.getElementById('kpi-total').textContent = all.length;
+        document.getElementById('kpi-ok').textContent = count('OK');
+        document.getElementById('kpi-soon').textContent = count('SOON');
+        document.getElementById('kpi-overdue').textContent = count('OVERDUE');
+
+        const alerts = all.filter(h => h.status === 'OVERDUE').map(h => `${h.zoneName} — ${getCustodianName(h.id)} (${h.days} ${L.days})`);
+        document.getElementById('warning-banner-text').textContent = alerts.join('  •  ');
+        document.getElementById('warning-banner').classList.toggle('hidden', !alerts.length);
+        document.getElementById('empty-state-bar').classList.toggle('hidden', getKeyLogs().length > 0);
+
+        const q = document.getElementById('dash-search').value.trim().toLowerCase();
+        document.getElementById('dash-search').placeholder = V.search;
+        const visible = zoneStatuses.filter(z => {
+          if (zoneFilter === 'ALERT' && z.zoneStatus !== 'OVERDUE') return false;
+          if ((zoneFilter === 'OK' || zoneFilter === 'SOON') && z.zoneStatus !== zoneFilter) return false;
+          return !q || z.zoneName.toLowerCase().includes(q) || z.holders.some(h => {
+            const c = getCustodian(h.id);
+            return [getCustodianName(h.id), c && c.pin, c && c.phone].join(' ').toLowerCase().includes(q);
+          });
+        });
+        document.getElementById('zones-flow-list').innerHTML = visible.map(z => `
+          <article class="zone-box st-${z.zoneStatus}">
+            <header><button type="button" class="flow-zone" data-history="${escapeHtml(z.zoneId)}">${escapeHtml(z.zoneName)}</button>
+              <span class="zone-n">${V.people(z.holders.length)}</span>${z.zoneStatus === 'OK' ? '' : zoneBadge(z.zoneStatus)}</header>
+            <ul>${z.holders.map(h => {
+              const cls = h.status === 'OVERDUE' ? 'overdue' : h.status === 'SOON' ? 'soon' : '';
+              const name = getCustodianName(h.id);
+              return `<li class="${cls}"><span class="avatar">${escapeHtml(Array.from(name)[0] || '?')}</span>
+                <div class="who"><strong>${escapeHtml(name)}</strong>${custodianMetaHtml(h.id, 'holder-meta')}</div>
+                <span class="chip-days tabular">${h.days} ${L.days}</span>
+                <button type="button" class="mini" data-act="hand" data-z="${escapeHtml(z.zoneId)}" data-p="${escapeHtml(h.id)}" title="${V.hand}" aria-label="${V.hand}">⇄</button>
+                <button type="button" class="mini" data-act="return" data-z="${escapeHtml(z.zoneId)}" data-p="${escapeHtml(h.id)}" title="${V.ret}" aria-label="${V.ret}">✕</button></li>`;
+            }).join('') || `<li class="none">${V.nobody}</li>`}</ul>
+            <button type="button" class="add-holder" data-add="${escapeHtml(z.zoneId)}">${V.addHolder}</button>
+          </article>`).join('') || `<div class="center small" style="padding:24px">${L.noMatchLog}</div>`;
+
+        const rows = activePeople().map(c => ({ c, zones: zoneStatuses.flatMap(z => z.holders.filter(h => h.id === c.id).map(h => ({ name: z.zoneName, overdue: h.status === 'OVERDUE' }))) }));
+        document.getElementById('custodians-table-body').innerHTML = rows.map(({ c, zones }) => `
+          <tr><td><strong>${escapeHtml(c.name)}</strong>${custodianMetaHtml(c.id, 'cust-meta-inline')}</td>
+          <td>${zones.length ? `<div class="zone-tags">${zones.map(a => `<span class="zone-tag ${a.overdue ? 'overdue' : ''}">${escapeHtml(a.name)}</span>`).join('')}</div>` : `<span class="muted small">${L.none}</span>`}</td>
+          <td class="center"><span class="count-chip tabular">${zones.length}</span></td></tr>`).join('') || `<tr><td colspan="3" class="small center">${V.noPeople}</td></tr>`;
+        document.getElementById('cust-total-keys').textContent = all.length;
+        document.getElementById('t-cust-count-pill').textContent = V.people(rows.length);
+      }
+
+      function populateDropdowns() {
+        const L = t(), V = y();
+        const fill = (id, html, fallback) => {
+          const el = document.getElementById(id), old = el.value;
+          el.innerHTML = html;
+          el.value = old;
+          if (el.selectedIndex < 0 || !old) el.value = fallback !== undefined ? fallback : (el.options[0] ? el.options[0].value : '');
+        };
+        const opt = (v, label) => `<option value="${escapeHtml(v)}">${escapeHtml(label)}</option>`;
+        const zones = state.zones.map(z => opt(z.id, z.name)).join('');
+        const people = activePeople().map(c => opt(c.id, getCustodianOptionLabel(c))).join('');
+        fill('f-zone', zones);
+        fill('f-type', opt('give', V.give) + opt('hand', V.hand) + opt('return', V.ret));
+        fill('f-new-holder', people);
+        fill('filter-zone', opt('all', L.allZones) + zones, 'all');
+        fill('filter-slot', opt('all', L.allSlots) + opt('give', V.give) + opt('hand', V.hand) + opt('return', V.ret), 'all');
+        fill('filter-custodian', opt('all', L.allCusts) + people, 'all');
+        syncPrevHolderFromCurrent();
+      }
+
+      // refresh the handover form for the chosen zone, time and action
+      function syncPrevHolderFromCurrent() {
+        const zoneId = document.getElementById('f-zone').value;
+        const type = document.getElementById('f-type').value;
+        const at = document.getElementById('f-datetime').value || formatLocalInputDatetime(new Date());
+        const holders = Array.from((holdingsAt(at).get(zoneId) || new Map()).keys());
+        const prev = document.getElementById('f-prev-holder'), old = prev.value;
+        prev.innerHTML = holders.map(id => `<option value="${escapeHtml(id)}">${escapeHtml(getCustodianName(id))}</option>`).join('');
+        if (holders.includes(old)) prev.value = old;
+        document.getElementById('wrap-from').classList.toggle('hidden', type === 'give');
+        document.getElementById('wrap-to').classList.toggle('hidden', type === 'return');
+      }
+
+      function renderEntrySnapshotAndPreview() {
+        const L = t(), V = y();
+        const zs = computeZoneStatuses().find(z => z.zoneId === document.getElementById('f-zone').value);
+        if (!zs) return;
+        document.getElementById('form-zone-snapshot').innerHTML = `<div class="snapshot-row snapshot-head"><span>${escapeHtml(zs.zoneName)}</span>${zoneBadge(zs.zoneStatus)}</div>` +
+          (zs.holders.map(h => `<div class="snapshot-row"><strong>${escapeHtml(getCustodianName(h.id))}</strong><span class="small">${h.days} ${L.days}</span></div>`).join('') || `<div class="small">${V.nobody}</div>`);
+        const type = document.getElementById('f-type').value;
+        const from = getCustodianName(document.getElementById('f-prev-holder').value), to = getCustodianName(document.getElementById('f-new-holder').value);
+        const box = document.getElementById('entry-preview-box');
+        box.className = 'preview-box preview-ok';
+        box.innerHTML = `<strong>${escapeHtml(zs.zoneName)}:</strong> ${type === 'give' ? '+ ' + escapeHtml(to) : type === 'return' ? '− ' + escapeHtml(from) : escapeHtml(from) + ' → ' + escapeHtml(to)}`;
+      }
+
+      function addEntry(zoneId, from, to, datetime, note) {
+        state.logs.push({ id: newId('log'), createdAt: Date.now(), datetime: datetime || formatLocalInputDatetime(new Date()), zoneId, item: 'Hold', newHolderId: to, prevHolderId: from, note: note || '' });
+      }
+      function commit(msg) { saveState(); renderAll(); showToast(msg || y().saved); }
+
+      function findOrCreatePerson(name, pin, phone) {
+        const found = activePeople().find(c => c.name.toLowerCase() === name.toLowerCase());
+        if (found) return found;
+        const c = { id: newId('p'), name, pin: pin || '', phone: phone || '', deleted: false, u: Date.now() };
+        state.custodians.push(c);
+        return c;
+      }
+
+      const personFields = () => { const V = y(), L = t(); return `<input type="text" data-n placeholder="${V.newName}" maxlength="60">
+        <div class="two-col" style="margin-top:0"><input type="text" data-pin placeholder="${L.pinLbl}" inputmode="numeric"><input type="tel" data-ph placeholder="${L.phoneLbl}" style="margin-top:10px"></div>`; };
+      const readPerson = m => ({ name: m.querySelector('[data-n]').value.trim(), pin: m.querySelector('[data-pin]').value.trim(), phone: m.querySelector('[data-ph]').value.trim() });
+
+      function addHolders(zoneId) {
+        requireAuth(async () => {
+          const held = holdingsAt().get(zoneId), V = y();
+          const list = activePeople().filter(c => !held.has(c.id));
+          const res = await askDialog({
+            title: `${getZoneName(zoneId)} — ${V.addHolder}`, ok: V.save,
+            body: (list.length ? `<div class="pick">${list.map(c => `<label><input type="checkbox" value="${escapeHtml(c.id)}"> ${escapeHtml(getCustodianOptionLabel(c))}</label>`).join('')}</div>` : '') + personFields(),
+            collect: m => ({ ids: Array.from(m.querySelectorAll('.pick input:checked'), i => i.value), person: readPerson(m) })
+          });
+          if (!res) return;
+          const ids = new Set(res.ids);
+          if (res.person.name) ids.add(findOrCreatePerson(res.person.name, res.person.pin, res.person.phone).id);
+          const now = holdingsAt().get(zoneId);
+          ids.forEach(id => { if (!now.has(id)) addEntry(zoneId, NONE, id); });
+          if (ids.size) commit();
+        });
+      }
+
+      function holderAction(act, zoneId, personId) {
+        if (act === 'hand') {
+          document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
+          document.getElementById('f-zone').value = zoneId;
+          document.getElementById('f-type').value = 'hand';
+          syncPrevHolderFromCurrent();
+          document.getElementById('f-prev-holder').value = personId;
+          switchTab('entry');
+          return;
+        }
+        requireAuth(async () => {
+          const V = y();
+          if (!(await askDialog({ title: V.retTitle(getCustodianName(personId), getZoneName(zoneId)), ok: V.ret, danger: true }))) return;
+          addEntry(zoneId, personId, NONE); commit();
+        });
+      }
+
+      async function submitHandover() {
+        const V = y(), val = id => document.getElementById(id).value;
+        const type = val('f-type'), zoneId = val('f-zone'), datetime = val('f-datetime') || formatLocalInputDatetime(new Date());
+        const from = type === 'give' ? NONE : val('f-prev-holder'), to = type === 'return' ? NONE : val('f-new-holder');
+        if (!from) return showToast(V.nobody, 'error');
+        if (!to) return showToast(V.needPerson, 'error');
+        if (new Date(datetime).getTime() > Date.now() + 120000) return showToast(x().future, 'error');
+        if (type === 'hand' && from === to) return showToast(V.samePick, 'error');
+        if (to !== NONE && holdingsAt(datetime).get(zoneId).has(to) &&
+            !(await askDialog({ title: V.already, body: `<p>${x().sameBody}</p>`, ok: x().sameOk }))) return;
+        addEntry(zoneId, from, to, datetime, val('f-note').trim());
+        document.getElementById('f-note').value = '';
+        document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
+        commit();
+      }
+
+      function renderListsEditor() {
+        const L = t(), V = y();
+        document.getElementById('edit-zones-grid').innerHTML = state.zones.map((z, i) => `
+          <div class="edit-row"><span class="edit-tag">Zone ${i + 1}</span><input type="text" data-zone-edit="${escapeHtml(z.id)}" value="${escapeHtml(z.name)}" required /></div>`).join('');
+        document.getElementById('btn-add-person').textContent = V.addPerson;
+        document.getElementById('edit-custodians-grid').innerHTML = activePeople().map((c, i) => `
           <div class="cust-edit-card">
-            <div class="edit-row">
-              <span class="edit-tag">Cust. ${i + 1}</span>
-              <input type="text" data-cust-edit="${escapeHtml(c.id)}" value="${escapeHtml(c.name)}" required />
-            </div>
+            <div class="edit-row"><span class="edit-tag">${i + 1}.</span><input type="text" data-cust-edit="${escapeHtml(c.id)}" value="${escapeHtml(c.name)}" required />
+              <button type="button" class="btn btn-danger btn-sm" data-del="${escapeHtml(c.id)}" aria-label="${V.del}">✕</button></div>
             <div class="cust-edit-sub">
-              <div class="cust-edit-field">
-                <label>${L.pinLbl}</label>
-                <input type="text" data-cust-pin="${escapeHtml(c.id)}" value="${escapeHtml(c.pin || '')}" placeholder="${L.pinPh}" inputmode="numeric" />
-              </div>
-              <div class="cust-edit-field">
-                <label>${L.phoneLbl}</label>
-                <input type="tel" data-cust-phone="${escapeHtml(c.id)}" value="${escapeHtml(c.phone || '')}" placeholder="${L.phonePh}" />
-              </div>
+              <div class="cust-edit-field"><label>${L.pinLbl}</label><input type="text" data-cust-pin="${escapeHtml(c.id)}" value="${escapeHtml(c.pin)}" inputmode="numeric" /></div>
+              <div class="cust-edit-field"><label>${L.phoneLbl}</label><input type="tel" data-cust-phone="${escapeHtml(c.id)}" value="${escapeHtml(c.phone)}" /></div>
             </div>
-          </div>
-        `).join('');
+          </div>`).join('') || `<div class="small">${V.noPeople}</div>`;
+      }
+
+      // copy typed values into state, stamping only what changed so devices merge cleanly
+      function applyListInputs() {
+        const get = (a, id) => { const el = document.querySelector(`[${a}="${CSS.escape(id)}"]`); return el ? el.value.trim() : null; };
+        state.zones.forEach(z => { const v = get('data-zone-edit', z.id); if (v && v !== z.name) { z.name = v; state.namesUpdatedAt = Date.now(); } });
+        state.custodians.forEach(c => {
+          const n = get('data-cust-edit', c.id), p = get('data-cust-pin', c.id), ph = get('data-cust-phone', c.id);
+          if (n === null) return;
+          if ((n && n !== c.name) || p !== c.pin || ph !== c.phone) Object.assign(c, { name: n || c.name, pin: p, phone: ph, u: Date.now() });
+        });
+        listsDirty = false;
+      }
+
+      function addPerson() {
+        requireAuth(async () => {
+          const V = y();
+          const p = await askDialog({ title: V.addPerson, body: personFields(), ok: V.save, collect: readPerson });
+          if (!p || !p.name) return;
+          applyListInputs(); findOrCreatePerson(p.name, p.pin, p.phone); commit();
+        });
+      }
+      function deletePerson(id) {
+        requireAuth(async () => {
+          const V = y();
+          if (Array.from(holdingsAt().values()).some(h => h.has(id))) return showToast(V.holding, 'error');
+          if (!(await askDialog({ title: V.delTitle(getCustodianName(id)), ok: V.del, danger: true }))) return;
+          applyListInputs();
+          Object.assign(getCustodian(id), { deleted: true, u: Date.now() });
+          commit();
+        });
       }
 
       function loadSampleData() {
-        const now = Date.now();
-        const tsDaysAgo = d => formatLocalInputDatetime(new Date(now - d * MS_PER_DAY));
-        state.logs = [
-          { id: 's1', datetime: tsDaysAgo(18), zoneId: 'z1', item: 'Key 1', newHolderId: 'c1', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's2', datetime: tsDaysAgo(24), zoneId: 'z1', item: 'Key 2', newHolderId: 'c2', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's3', datetime: tsDaysAgo(42), zoneId: 'z2', item: 'Key 1', newHolderId: 'c3', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's4', datetime: tsDaysAgo(50), zoneId: 'z2', item: 'Key 2', newHolderId: 'c4', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's5', datetime: tsDaysAgo(95), zoneId: 'z3', item: 'Key 1', newHolderId: 'c5', prevHolderId: '__none__', note: '90+ days sample' },
-          { id: 's6', datetime: tsDaysAgo(22), zoneId: 'z3', item: 'Key 2', newHolderId: 'c6', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's7', datetime: tsDaysAgo(82), zoneId: 'z4', item: 'Key 1', newHolderId: 'c7', prevHolderId: '__none__', note: 'Due soon sample' },
-          { id: 's8', datetime: tsDaysAgo(15), zoneId: 'z4', item: 'Key 2', newHolderId: 'c8', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's9', datetime: tsDaysAgo(12), zoneId: 'z5', item: 'Key 1', newHolderId: 'c9', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's10', datetime: tsDaysAgo(19), zoneId: 'z5', item: 'Key 2', newHolderId: 'c10', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's11', datetime: tsDaysAgo(5), zoneId: 'z6', item: 'Key 1', newHolderId: 'c11', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's12', datetime: tsDaysAgo(9), zoneId: 'z6', item: 'Key 2', newHolderId: 'c12', prevHolderId: '__none__', note: 'Initial' }
-        ];
-        state.logs.forEach((l, i) => { l.id = 'log_' + (now + i) + '_s'; });
-        saveState(); renderAll(); syncPrevHolderFromCurrent();
-        showToast(lang === 'bn' ? 'নমুনা ডেটা লোড হয়েছে' : 'Sample data loaded', 'warning');
+        const names = ['Shawn', 'Rana', 'Karim', 'Rahim', 'Sumi', 'Nadia'];
+        const ids = names.map(n => findOrCreatePerson(n).id);
+        const ago = d => formatLocalInputDatetime(new Date(Date.now() - d * MS_PER_DAY));
+        [['z1', 0, 18], ['z1', 1, 24], ['z1', 2, 5], ['z2', 3, 42], ['z3', 4, 95], ['z3', 0, 10], ['z4', 5, 82], ['z5', 1, 12]]
+          .forEach(([z, p, d]) => addEntry(z, NONE, ids[p], ago(d), 'Sample'));
+        commit();
       }
 
       function exportCsv() {
-        const headers = ['Date and Time', 'Zone', 'Slot', 'New Holder', 'Employee PIN', 'Phone Number', 'Previous Holder', 'Note', 'Status'];
+        const headers = ['Date and Time', 'Zone', 'Action', 'New Holder', 'Employee PIN', 'Phone Number', 'Previous Holder', 'Note', 'Status'];
         const esc = v => {
           let s = String(v ?? '');
           if (/^[=@\t\r]|^[+-](?![\d\s-]*$)/.test(s)) s = "'" + s;
@@ -2036,8 +2006,8 @@
         const rows = getAllLogs().map(e => {
           const nc = getCustodian(e.newHolderId);
           return [
-            formatDisplayDateTime(e.datetime), getZoneName(e.zoneId), e.slot === 'Key 2' ? '2' : '1',
-            getCustodianName(e.newHolderId), nc ? (nc.pin || '') : '', nc ? (nc.phone || '') : '',
+            formatDisplayDateTime(e.datetime), getZoneName(e.zoneId), kindOf(e),
+            e.newHolderId === NONE ? '' : getCustodianName(e.newHolderId), nc ? (nc.pin || '') : '', nc ? (nc.phone || '') : '',
             e.prevHolderId === '__none__' ? '' : getCustodianName(e.prevHolderId), e.note || '', e.voided ? 'VOID: ' + (e.voided.reason || '') : 'Active'
           ].map(esc).join(',');
         });
@@ -2055,7 +2025,7 @@
       }
 
       // ===== v11 premium features =====
-      function askDialog({ title, body, ok, danger, input, wide, noCancel }) {
+      function askDialog({ title, body, ok, danger, input, wide, noCancel, collect }) {
         return new Promise(resolve => {
           const m = document.createElement('div');
           m.className = 'modal-backdrop';
@@ -2067,7 +2037,7 @@
           const esc = e => { if (e.key === 'Escape') close(null); };
           m.addEventListener('click', e => {
             if (e.target === m || e.target.closest('[data-no]')) close(null);
-            else if (e.target.closest('[data-yes]')) close(input ? m.querySelector('input').value.trim() : true);
+            else if (e.target.closest('[data-yes]')) close(collect ? collect(m) : input ? m.querySelector('input').value.trim() : true);
           });
           document.addEventListener('keydown', esc);
           document.body.appendChild(m);
@@ -2075,21 +2045,11 @@
         });
       }
 
-      function holderAt(zoneId, slot, iso) {
-        const at = new Date(iso).getTime();
-        let holder = null;
-        getKeyLogs().forEach(e => { if (e.zoneId === zoneId && e.slot === slot && new Date(e.datetime).getTime() <= at) holder = e.newHolderId; });
-        return holder;
-      }
-
       function dueItems() {
-        const items = [];
-        computeZoneStatuses().forEach(z => [[1, z.k1HolderId, z.k1Since], [2, z.k2HolderId, z.k2Since]].forEach(([n, holder, since]) => {
-          if (!holder) return;
-          const due = new Date(new Date(since).getTime() + MAX_DAYS * MS_PER_DAY);
-          items.push({ zoneId: z.zoneId, zoneName: z.zoneName, n, holder, due, left: MAX_DAYS - calcDaysHeld(since) });
-        }));
-        return items.sort((a, b) => a.due - b.due);
+        return computeZoneStatuses().flatMap(z => z.holders.map(h => ({
+          zoneId: z.zoneId, zoneName: z.zoneName, holder: h.id,
+          due: new Date(new Date(h.since).getTime() + MAX_DAYS * MS_PER_DAY), left: MAX_DAYS - h.days
+        }))).sort((a, b) => a.due - b.due);
       }
 
       function waLink(item) {
@@ -2097,18 +2057,12 @@
         let num = c && c.phone ? c.phone.replace(/\D/g, '') : '';
         if (/^01\d{9}$/.test(num)) num = '88' + num;
         if (!num) return '';
-        const msg = x().waMsg(c.name, item.zoneName, item.n, formatDisplayDateTime(formatLocalInputDatetime(item.due)));
+        const msg = x().waMsg(c.name, item.zoneName, formatDisplayDateTime(formatLocalInputDatetime(item.due)));
         return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
       }
 
       function renderPremium() {
         const L = x(), items = dueItems();
-        const inDate = items.filter(i => i.left > 0).length;
-        const pct = Math.round(inDate / 12 * 100);
-        document.getElementById('score-ring').style.setProperty('--p', pct);
-        document.getElementById('score-val').textContent = pct + '%';
-        document.getElementById('score-title').textContent = L.score;
-        document.getElementById('score-sub').textContent = L.scoreSub(inDate, 12 - items.length);
         document.getElementById('btn-print').textContent = L.print;
         document.getElementById('due-title').textContent = L.dueTitle;
         document.getElementById('due-sub').textContent = L.dueSub;
@@ -2118,9 +2072,9 @@
           const cls = i.left <= 0 ? 'over' : i.left <= MAX_DAYS - WARN_DAYS ? 'soon' : '';
           const wa = waLink(i);
           return `<li><div class="due-days ${cls} tabular">${Math.abs(i.left)}<small>${i.left <= 0 ? L.over : L.left}</small></div>
-            <div><strong>${escapeHtml(i.zoneName)} · ${i.n}. ${escapeHtml(getCustodianName(i.holder))}</strong><div class="small">${L.dueOn} ${escapeHtml(formatDisplayDateTime(formatLocalInputDatetime(i.due)))}</div></div>
+            <div><strong>${escapeHtml(i.zoneName)} · ${escapeHtml(getCustodianName(i.holder))}</strong><div class="small">${L.dueOn} ${escapeHtml(formatDisplayDateTime(formatLocalInputDatetime(i.due)))}</div></div>
             <div class="due-act">${wa ? `<a class="btn btn-sm" target="_blank" rel="noopener" href="${escapeHtml(wa)}">WhatsApp</a>` : ''}
-            <button type="button" class="btn btn-sm btn-primary" data-rotate="${escapeHtml(i.zoneId)}" data-rslot="Key ${i.n}">${t().handoverBtn}</button></div></li>`;
+            <button type="button" class="btn btn-sm btn-primary" data-act="hand" data-z="${escapeHtml(i.zoneId)}" data-p="${escapeHtml(i.holder)}">${t().handoverBtn}</button></div></li>`;
         }).join('') || `<li style="display:block" class="small center">${t().emptyLog}</li>`;
         const warn = document.getElementById('default-pass');
         warn.classList.toggle('hidden', hasCustomPassword());
@@ -2142,9 +2096,9 @@
       function exportIcs() {
         const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
         const txt = s => String(s).replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, ' ');
-        const events = dueItems().map(i => ['BEGIN:VEVENT', `UID:${i.zoneId}-${i.n}@key-tracker`, `DTSTAMP:${stamp(new Date())}`,
+        const events = dueItems().map(i => ['BEGIN:VEVENT', `UID:${i.zoneId}-${i.holder}@key-tracker`, `DTSTAMP:${stamp(new Date())}`,
           `DTSTART:${stamp(i.due)}`, `DTEND:${stamp(new Date(i.due.getTime() + 1800000))}`,
-          `SUMMARY:${txt(`Key rotation: ${i.zoneName} #${i.n} (${getCustodianName(i.holder)})`)}`,
+          `SUMMARY:${txt(`Key rotation: ${i.zoneName} (${getCustodianName(i.holder)})`)}`,
           'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:Key rotation due in 7 days', 'END:VALARM', 'END:VEVENT'].join('\r\n'));
         downloadFile('Key_Rotation.ics', 'text/calendar;charset=utf-8', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KeyTracker//v11//EN', ...events, 'END:VCALENDAR', ''].join('\r\n'));
         showToast(x().icsDone);
@@ -2152,7 +2106,7 @@
 
       function showZoneHistory(zoneId) {
         const rows = getKeyLogs().filter(e => e.zoneId === zoneId).reverse().map(e =>
-          `<li><strong>${e.slot === 'Key 2' ? '2.' : '1.'} ${escapeHtml(getCustodianName(e.prevHolderId))} → ${escapeHtml(getCustodianName(e.newHolderId))}</strong>
+          `<li><strong>${escapeHtml(getCustodianName(e.prevHolderId))} → ${escapeHtml(getCustodianName(e.newHolderId))}</strong>
            <div class="small">${escapeHtml(formatDisplayDateTime(e.datetime))}${e.note ? ' · ' + escapeHtml(e.note) : ''}</div></li>`).join('');
         askDialog({ title: `${getZoneName(zoneId)} — ${x().history}`, body: rows ? `<ul class="hist">${rows}</ul>` : `<p>${t().emptyLog}</p>`, ok: x().close, wide: true, noCancel: true });
       }
@@ -2188,12 +2142,11 @@
         document.getElementById('btn-ics').addEventListener('click', exportIcs);
         document.getElementById('default-pass').querySelector('button').addEventListener('click', () => { switchTab('lists'); document.getElementById('cp-current').focus(); });
         document.addEventListener('click', e => {
-          const rot = e.target.closest('[data-rotate]'), zh = e.target.closest('[data-history]'), vd = e.target.closest('[data-void]');
-          if (rot) {
-            document.getElementById('f-zone').value = rot.dataset.rotate;
-            document.getElementById('f-slot').value = rot.dataset.rslot;
-            switchTab('entry'); syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview();
-          }
+          const act = e.target.closest('[data-act]'), add = e.target.closest('[data-add]'), del = e.target.closest('[data-del]'),
+            zh = e.target.closest('[data-history]'), vd = e.target.closest('[data-void]');
+          if (act) holderAction(act.dataset.act, act.dataset.z, act.dataset.p);
+          if (add) addHolders(add.dataset.add);
+          if (del) deletePerson(del.dataset.del);
           if (zh) showZoneHistory(zh.dataset.history);
           if (vd) voidEntry(vd.dataset.void);
         });
@@ -2227,59 +2180,28 @@
           zoneFilter = chip.getAttribute('data-zf');
           document.querySelectorAll('.f-chip').forEach(c => c.classList.toggle('active', c === chip));
           const zs = computeZoneStatuses();
-          renderDashboard(zs, computeCustodianAssignments(zs));
+          renderDashboard(zs);
         });
       });
 
       document.getElementById('btn-load-sample').addEventListener('click', () => requireAuth(loadSampleData));
       document.getElementById('btn-go-entry').addEventListener('click', () => switchTab('entry'));
-      document.getElementById('btn-quick-entry').addEventListener('click', () => switchTab('entry'));
       document.getElementById('btn-set-now').addEventListener('click', () => {
         document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
         renderEntrySnapshotAndPreview();
       });
 
-      document.querySelectorAll('.choice-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById('f-slot').value = btn.getAttribute('data-slot-choice');
-          syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview();
-        });
-      });
-
-      document.getElementById('f-zone').addEventListener('change', () => { syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview(); });
-      document.getElementById('f-new-holder').addEventListener('change', renderEntrySnapshotAndPreview);
-      document.getElementById('f-datetime').addEventListener('change', () => { syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview(); });
+      ['f-zone', 'f-type', 'f-datetime'].forEach(id => document.getElementById(id).addEventListener('change', () => { syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview(); }));
+      ['f-prev-holder', 'f-new-holder'].forEach(id => document.getElementById(id).addEventListener('change', renderEntrySnapshotAndPreview));
+      document.getElementById('dash-search').addEventListener('input', () => renderDashboard(computeZoneStatuses()));
+      document.getElementById('btn-add-person').addEventListener('click', addPerson);
       document.getElementById('btn-reset-form').addEventListener('click', () => {
         document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
         document.getElementById('f-note').value = '';
         syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview();
       });
 
-      document.getElementById('handover-form').addEventListener('submit', e => {
-        e.preventDefault();
-        requireAuth(async () => {
-          const entry = {
-            id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            datetime: document.getElementById('f-datetime').value || formatLocalInputDatetime(new Date()),
-            zoneId: document.getElementById('f-zone').value,
-            item: document.getElementById('f-slot').value,
-            newHolderId: document.getElementById('f-new-holder').value,
-            prevHolderId: document.getElementById('f-prev-holder').value || '__none__',
-            note: document.getElementById('f-note').value.trim()
-          };
-          entry.createdAt = Date.now();
-          if (new Date(entry.datetime).getTime() > Date.now() + 120000) { showToast(x().future, 'error'); return; }
-          if (holderAt(entry.zoneId, entry.item, entry.datetime) === entry.newHolderId &&
-              !(await askDialog({ title: x().sameTitle, body: `<p>${x().sameBody}</p>`, ok: x().sameOk }))) return;
-          state.logs.push(entry); saveState();
-          document.getElementById('f-note').value = '';
-          document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
-          renderAll(); syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview();
-          const zs = computeZoneStatuses().find(z => z.zoneId === entry.zoneId);
-          if (zs && zs.samePerson) showToast(`${zs.zoneName}: ${t().stSame}!`, 'warning');
-          else showToast(lang === 'bn' ? 'হাতবদল সংরক্ষিত হয়েছে' : 'Handover saved');
-        });
-      });
+      document.getElementById('handover-form').addEventListener('submit', e => { e.preventDefault(); requireAuth(submitHandover); });
 
       ['filter-search', 'filter-zone', 'filter-slot', 'filter-custodian'].forEach(id => {
         const el = document.getElementById(id);
@@ -2307,6 +2229,7 @@
             if (!(await askDialog({ title: x().restoreTitle, body: `<p>${x().restoreBody(parsed.logs.length)}</p>`, ok: x().yes, danger: true }))) return;
             const now = Date.now();
             // the current password stays; names and logs come from the backup
+            parsed.custodians.forEach(c => { c.u = now; });
             state = { ...parsed, epoch: now, namesUpdatedAt: now, passHash: state.passHash, passUpdatedAt: state.passUpdatedAt };
             listsDirty = false; saveState(); renderAll(); syncPrevHolderFromCurrent();
             showToast(lang === 'bn' ? 'ব্যাকআপ রিস্টোর হয়েছে' : 'Backup restored');
@@ -2327,17 +2250,7 @@
       document.getElementById('lists-form').addEventListener('submit', e => {
         e.preventDefault();
         requireAuth(() => {
-          state.zones.forEach(z => { const inp = document.querySelector(`[data-zone-edit="${z.id}"]`); if (inp && inp.value.trim()) z.name = inp.value.trim(); });
-          state.custodians.forEach(c => {
-            const inp = document.querySelector(`[data-cust-edit="${c.id}"]`);
-            const pinInp = document.querySelector(`[data-cust-pin="${c.id}"]`);
-            const phoneInp = document.querySelector(`[data-cust-phone="${c.id}"]`);
-            if (inp && inp.value.trim()) c.name = inp.value.trim();
-            c.pin = pinInp ? pinInp.value.trim() : (c.pin || '');
-            c.phone = phoneInp ? phoneInp.value.trim() : (c.phone || '');
-          });
-          state.namesUpdatedAt = Date.now(); listsDirty = false; saveState(); renderAll();
-          showToast(lang === 'bn' ? 'তথ্য সংরক্ষিত হয়েছে' : 'Details saved');
+          applyListInputs(); commit();
         });
       });
       document.getElementById('btn-reset-names').addEventListener('click', () => {
@@ -2345,7 +2258,7 @@
           if (!(await askDialog({ title: x().resetTitle, ok: x().yes, danger: true }))) return;
           state.namesUpdatedAt = Date.now(); listsDirty = false;
           state.zones.forEach((z, i) => { z.name = 'Zone ' + (i + 1); });
-          state.custodians.forEach((c, i) => { c.name = 'Custodian ' + (i + 1); c.pin = ''; c.phone = ''; });
+          
           saveState(); renderAll();
           showToast(lang === 'bn' ? 'ডিফল্ট নামে ফিরিয়ে নেওয়া হয়েছে' : 'Reset to defaults');
         });
