@@ -1291,7 +1291,7 @@
         listsTitle: 'জোন ও ব্যক্তি', listsSub: 'দরকারমতো জোন ও ব্যক্তি যোগ করুন।', rulesQuickTitle: 'নিয়ম',
         rulesQuick: ['প্রতি জোনে সর্বোচ্চ ২ জন চাবি রাখবেন।', '৭৫ দিনে হলুদ, ৯০ দিনে লাল সতর্কতা।'],
         rulesFull: ['ড্যাশবোর্ডে জোনের “+ ব্যক্তি যোগ করুন” দিয়ে চাবি দিন (সর্বোচ্চ ২ জন)।', '⇄ চাপলে হাতবদল, ✕ চাপলে চাবি ফেরত।', 'জোনের নামে চাপলে ইতিহাস দেখা যায়।', 'সেটিংসে জোন ও ব্যক্তি যোগ বা বাদ দিন।', '৭৫ দিনে হলুদ ও ৯০ দিনে লাল সতর্কতা।', 'ভুল এন্ট্রি লগ থেকে “বাতিল” করুন।'],
-        updateCard: '<strong>আপডেট (v14):</strong> সিংক ব্যবহার করলে সব ডিভাইস একসাথে আপডেট করুন।'
+        updateCard: '<strong>আপডেট (v15):</strong> সিংক ব্যবহার করলে সব ডিভাইস একসাথে আপডেট করুন।'
       });
       Object.assign(I18N.en, {
         sub: 'Who holds the keys to each zone', kpiTotalLbl: 'Keys currently held', kpiTotalSub: 'Across all zones',
@@ -1302,7 +1302,7 @@
         listsTitle: 'Zones & People', listsSub: 'Add as many zones and people as you need.', rulesQuickTitle: 'Rules',
         rulesQuick: ['Each zone has at most 2 key holders.', 'Amber at 75 days, red at 90.'],
         rulesFull: ['Use “+ Add person” on a zone to give keys (2 people at most).', '⇄ hands over, ✕ returns the key.', 'Tap a zone name to see history.', 'Add or remove zones and people in Settings.', 'Amber at 75 days, red at 90.', 'Void wrong entries from the log.'],
-        updateCard: '<strong>Update (v14):</strong> If you use sync, update all devices together.'
+        updateCard: '<strong>Update (v15):</strong> If you use sync, update all devices together.'
       });
       const Y = {
         bn: { addZone: '+ নতুন জোন', zoneHeld: 'আগে এই জোনের চাবি ফেরত নিন', lastZone: 'অন্তত একটি জোন থাকতে হবে', full: 'এক জোনে সর্বোচ্চ ২ জন। হাতবদল করুন বা একজনের চাবি ফেরত নিন।', canAdd: n => `আর ${n === 1 ? '১' : '২'} জন যোগ করা যাবে`, over: '২ জনের বেশি', search: 'নাম, PIN, ফোন বা জোন খুঁজুন...', people: n => `${n} জন`, nobody: 'এখন কারও কাছে চাবি নেই', addHolder: '+ ব্যক্তি যোগ করুন', addPerson: '+ নতুন ব্যক্তি', newName: 'নতুন ব্যক্তির নাম', noPeople: 'এখনও কোনো ব্যক্তি যোগ করা হয়নি।', give: 'চাবি দেওয়া', hand: 'হাতবদল', ret: 'ফেরত', save: 'সংরক্ষণ', saved: 'সংরক্ষিত হয়েছে', needPerson: 'আগে একজন ব্যক্তি যোগ করুন', samePick: 'দুইজন আলাদা ব্যক্তি বাছুন', already: 'এই ব্যক্তির কাছে চাবি আগে থেকেই আছে', del: 'মুছুন', delTitle: n => `“${n}” মুছবেন?`, holding: 'আগে এই ব্যক্তির চাবি ফেরত নিন', retTitle: (n, z) => `${n} — ${z}-এর চাবি ফেরত দিলেন?` },
@@ -2115,7 +2115,15 @@
         requireAuth(() => {
           const item = dueItems().find(i => i.zoneId === zoneId && i.holder === holder);
           const url = item && waLink(item);
-          if (url) window.open(url, '_blank', 'noopener');
+          if (!url) return;
+          const bn = lang === 'bn';
+          askDialog({
+            title: bn ? 'মেসেজ প্রস্তুত' : 'Message ready', noCancel: true, ok: x().close,
+            body: `<p>${escapeHtml(new URL(url).searchParams.get('text'))}</p>
+              <a class="btn btn-primary" data-wa-open style="width:100%;margin-top:14px;padding:12px;text-decoration:none" target="_blank" rel="noopener" href="${escapeHtml(url)}">${bn ? 'WhatsApp খুলুন' : 'Open WhatsApp'}</a>`
+          });
+          const link = document.querySelector('[data-wa-open]');
+          link.addEventListener('click', () => setTimeout(() => link.closest('.modal-backdrop').remove(), 300));
         });
       }
 
