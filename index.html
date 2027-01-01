@@ -727,6 +727,68 @@
     }
     .toast.warn, .toast.err { background: #be123c; }
     .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+    /* ===== v11 Premium layer ===== */
+    :root { --radius: 18px; --shadow-md: 0 14px 34px -18px rgba(15,23,42,.22), 0 2px 6px rgba(15,23,42,.04); color-scheme: light; }
+    input[type="tel"] { width:100%; border:1px solid var(--border-strong); border-radius:10px; padding:9px 11px; font-size:13.5px; color:var(--text); background:var(--surface); outline:none; }
+    button:focus-visible, a:focus-visible, .flow-zone:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+    .icon-btn { border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.12); color:#fff; border-radius:999px; width:30px; height:30px; cursor:pointer; font-size:14px; }
+
+    .insight-grid { display:grid; gap:16px; grid-template-columns:1fr; align-items:start; }
+    @media (min-width: 900px) { .insight-grid { grid-template-columns: 1fr 2fr; } }
+    .score-card { background:radial-gradient(420px 200px at 100% 0,rgba(45,212,191,.28),transparent 70%),linear-gradient(140deg,#0b1220,#134e4a); color:#fff; border-radius:var(--radius); padding:20px; display:flex; gap:18px; align-items:center; box-shadow:var(--shadow-md); }
+    .ring { --p:0; width:104px; height:104px; border-radius:50%; flex-shrink:0; display:grid; place-items:center; background:conic-gradient(#2dd4bf calc(var(--p)*1%), rgba(255,255,255,.12) 0); }
+    .ring > div { width:82px; height:82px; border-radius:50%; background:#0d1b2a; display:grid; place-items:center; font-size:22px; font-weight:800; }
+    .score-card h3 { font-size:15px; margin-bottom:4px; } .score-card p { font-size:12px; color:#ccfbf1; }
+    .score-card .btn { margin-top:10px; background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.25); }
+
+    .due-list { list-style:none; padding:4px 16px 10px; }
+    .due-list li { display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); font-size:13px; }
+    .due-list li:last-child { border-bottom:none; }
+    .due-days { text-align:center; border-radius:12px; padding:5px 2px; background:var(--ok-bg); color:var(--ok-text); font-weight:800; font-size:16px; line-height:1.1; }
+    .due-days small { display:block; font-size:9.5px; font-weight:700; }
+    .due-days.soon { background:var(--soon-bg); color:var(--soon-text); } .due-days.over { background:var(--warn-bg); color:var(--warn-text); }
+    .due-act { display:flex; gap:6px; }
+
+    .flow-zone { cursor:pointer; background:none; border:0; color:var(--text); text-align:left; font-family:inherit; }
+    .flow-zone::after { content:" ›"; color:var(--teal); }
+    tr.voided td { opacity:.5; text-decoration:line-through; }
+    tr.voided td:last-child, tr.voided td.note-cell { text-decoration:none; }
+    .modal-box.wide { max-width:560px; max-height:82vh; overflow:auto; }
+    .hist { list-style:none; margin-top:10px; } .hist li { border-left:2px solid var(--teal-border); padding:0 0 14px 14px; font-size:13px; }
+    .modal-box input[type="text"] { margin-top:10px; }
+    .safety { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; background:var(--soon-bg); border:1px solid var(--soon-border); color:var(--soon-text); border-radius:var(--radius); padding:11px 15px; font-size:12.5px; font-weight:700; margin-bottom:16px; }
+
+    /* Dark theme */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-grad: radial-gradient(1100px 420px at 15% -10%, rgba(13,148,136,.18), transparent 60%), #080e1a;
+      --surface:#101a2b; --surface-soft:#0d1626; --border:#223149; --border-strong:#33465f; --text:#e6edf7; --muted:#93a4bd;
+      --teal-soft:#0c2b2c; --teal-dark:#5eead4; --teal-border:#17504d;
+      --ok-bg:#0b2a21; --ok-text:#5ee0ac; --ok-border:#155e45;
+      --soon-bg:#2c220c; --soon-text:#fbbf55; --soon-border:#6b4e12;
+      --warn-bg:#33121c; --warn-text:#ff8fa3; --warn-border:#7a2337;
+    }
+    [data-theme="dark"] :is(.card-head, .zone-flow-card, .zone-flow-card.st-soon, .zone-flow-card.st-warn, .btn, .choice-btn, input, select, .modal-box) { background:var(--surface); color:var(--text); }
+    [data-theme="dark"] :is(.holder-chip, .f-chip, tbody tr:hover, .sync-card, .empty-bar) { background:var(--surface-soft); border-color:var(--border); color:var(--text); }
+    [data-theme="dark"] .holder-chip.soon { background:var(--soon-bg); border-color:var(--soon-border); }
+    [data-theme="dark"] .holder-chip.overdue { background:var(--warn-bg); border-color:var(--warn-border); }
+    [data-theme="dark"] :is(.holder-top, .flow-zone, .field label, .field-label, .rule-list li, .modal-box p, th, .phone-link, .sync-card h3, .sync-card p, .empty-bar p, #sync-status-msg) { color:var(--text) !important; }
+    [data-theme="dark"] :is(.btn-primary) { background:linear-gradient(135deg,#0d9488,#0f766e); color:#fff; }
+    [data-theme="dark"] .btn-danger { background:var(--warn-bg); color:var(--warn-text); }
+    [data-theme="dark"] .btn-danger-solid { background:#e11d48; color:#fff; }
+    [data-theme="dark"] .f-chip.active { background:#5eead4; color:#06201e; }
+    [data-theme="dark"] :is(.chip-days, .pin-badge, .pill-none, .pill-slot2) { background:#22324a; color:#dbe7f7; border-color:#33465f; }
+    [data-theme="dark"] .pill-warn, [data-theme="dark"] .zone-tag.overdue { background:var(--warn-bg); }
+    [data-theme="dark"] .warning-banner { background:var(--warn-bg); color:#ffd0d8; border-color:var(--warn-border); }
+    [data-theme="dark"] .preview-ok { color:#b7f5d8; } [data-theme="dark"] .preview-warn { color:#ffd0d8; }
+    [data-theme="dark"] td, [data-theme="dark"] .flow-head-row { border-color:var(--border); }
+
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+    @media print {
+      .app-header, .mobile-nav, .toast-wrap, .warning-banner, .safety, .chip-filters, .btn, .score-card, .empty-bar { display:none !important; }
+      body { background:#fff; display:block; } main { padding:0; } .card { box-shadow:none; break-inside:avoid; } .dash-grid, .insight-grid { grid-template-columns:1fr; }
+    }
   </style>
 </head>
 <body>
@@ -743,6 +805,7 @@
           </div>
         </div>
         <div class="header-actions">
+          <button type="button" id="btn-theme" class="icon-btn" aria-label="Theme">☾</button>
           <div class="lang-toggle" role="group" aria-label="Language">
             <button type="button" data-lang="bn" class="lang-btn active">বাংলা</button>
             <button type="button" data-lang="en" class="lang-btn">EN</button>
@@ -767,6 +830,8 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
       <div><strong id="t-alert-prefix">সতর্কতা:</strong> <span id="warning-banner-text"></span></div>
     </div>
+
+    <div id="default-pass" class="safety hidden"><span></span><button type="button" class="btn btn-sm"></button></div>
 
     <!-- TAB 1: DASHBOARD -->
     <section id="tab-dashboard" class="stack anim-in">
@@ -802,6 +867,17 @@
           </div>
           <div id="kpi-overdue" class="kpi-val tabular">0</div>
           <div class="kpi-sub" id="t-kpi-over-sub">অবিলম্বে চাবি পরিবর্তন করুন</div>
+        </div>
+      </div>
+
+      <div class="insight-grid">
+        <div class="score-card">
+          <div class="ring" id="score-ring"><div id="score-val" class="tabular">0%</div></div>
+          <div><h3 id="score-title"></h3><p id="score-sub"></p><button type="button" id="btn-print" class="btn btn-sm"></button></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2 id="due-title"></h2><p id="due-sub"></p></div><button type="button" id="btn-ics" class="btn btn-sm"></button></div>
+          <ul id="due-list" class="due-list"></ul>
         </div>
       </div>
 
@@ -975,6 +1051,7 @@
                 <th id="t-log-th-new">নতুন হোল্ডার</th>
                 <th id="t-log-th-prev">আগের হোল্ডার</th>
                 <th id="t-log-th-note">Note</th>
+                <th></th>
               </tr>
             </thead>
             <tbody id="log-table-body"></tbody>
@@ -1021,8 +1098,7 @@
               <div style="display:flex; flex-wrap:wrap; gap:6px;">
                 <button type="submit" class="btn btn-primary btn-sm" id="btn-sync-save">সিংক চালু / সেভ</button>
                 <button type="button" class="btn btn-sm" id="btn-sync-pull">↓ ক্লাউড থেকে নিন</button>
-                <button type="button" class="btn btn-sm" id="btn-sync-push">↑ ক্লাউডে পাঠান</button>
-                <button type="button" class="btn btn-danger btn-sm" id="btn-sync-disconnect">বিচ্ছিন্ন</button>
+                                <button type="button" class="btn btn-danger btn-sm" id="btn-sync-disconnect">বিচ্ছিন্ন</button>
               </div>
               <div id="sync-status-msg" class="small" style="font-weight:700; color:#0c4a6e;"></div>
             </form>
@@ -1156,10 +1232,10 @@
             '৯০ দিন নিয়ম: ৭৫ দিনে হলুদ ও ৯০ দিন পূর্ণ হলে লাল সতর্কতা দেখাবে।',
             'পুরনো এন্ট্রি মুছবেন না; ভুল হলে নতুন এন্ট্রি দিয়ে সংশোধন করুন।'
           ],
-          updateCard: '<strong>GitHub আপডেট (v10):</strong> নতুন <code>index.html</code> ও <code>sw.js</code> আপলোড করে ইন্টারনেটসহ অ্যাপটি একবার বন্ধ করে খুলুন—আগের ডেটা ও পাসওয়ার্ড অক্ষত থাকবে।',
+          updateCard: '<strong>আপডেট (v11):</strong> নতুন <code>index.html</code> ও <code>sw.js</code> আপলোড করে ইন্টারনেটসহ অ্যাপটি একবার বন্ধ করে খুলুন—আগের ডেটা ও পাসওয়ার্ড অক্ষত থাকবে।',
           syncTitle: 'অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)',
           syncSub: 'ফ্রি Firebase Realtime Database URL নিচে বসিয়ে সেভ করলেই সব ডিভাইসে ডেটা ও একক পাসওয়ার্ড অটো-সিংক হবে।',
-          syncSave: 'সিংক চালু / সেভ', syncPull: '↓ ক্লাউড থেকে নিন', syncPush: '↑ ক্লাউডে পাঠান', syncDisc: 'বিচ্ছিন্ন',
+          syncSave: 'সিংক চালু / সেভ', syncPull: '⟳ এখনই সিংক', syncPush: '↑ ক্লাউডে পাঠান', syncDisc: 'বিচ্ছিন্ন',
           pwTitle: 'পাসওয়ার্ড পরিবর্তন (একক শেয়ার্ড পাসওয়ার্ড)', pwSub: 'কোনো পরিবর্তন করতে পাসওয়ার্ড লাগবে। ডিফল্ট: <strong>1234</strong>',
           pwCurPh: 'বর্তমান পাসওয়ার্ড', pwNewPh: 'নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)', pwConfPh: 'নতুন পাসওয়ার্ড আবার লিখুন', pwUpdateBtn: 'পাসওয়ার্ড আপডেট করুন',
           clrTitle: 'সব লগ এন্ট্রি মুছতে চান?', clrDesc: 'এটি করলে সব হাতবদল লগ মুছে যাবে। প্রয়োজনে আগে CSV বা JSON ব্যাকআপ নিয়ে নিন।',
@@ -1220,10 +1296,10 @@
             '90-day rule: amber warning at 75 days, red alert at 90+ days.',
             'Never delete old entries; add a new row to correct mistakes.'
           ],
-          updateCard: '<strong>GitHub Update (v10):</strong> Upload the new <code>index.html</code> and <code>sw.js</code>, then close & reopen online once—data and password stay intact.',
+          updateCard: '<strong>Update (v11):</strong> Upload the new <code>index.html</code> and <code>sw.js</code>, then close & reopen online once—data and password stay intact.',
           syncTitle: 'Online Cloud Sync (Multi-Device)',
           syncSub: 'Paste your free Firebase Realtime Database URL to auto-sync data and your single shared password across all devices.',
-          syncSave: 'Save & Connect', syncPull: '↓ Pull from Cloud', syncPush: '↑ Push to Cloud', syncDisc: 'Disconnect',
+          syncSave: 'Save & Connect', syncPull: '⟳ Sync Now', syncPush: '↑ Push to Cloud', syncDisc: 'Disconnect',
           pwTitle: 'Change Password (Single Shared Password)', pwSub: 'Required to make any change. Default: <strong>1234</strong>',
           pwCurPh: 'Current password', pwNewPh: 'New password (min 4 chars)', pwConfPh: 'Confirm new password', pwUpdateBtn: 'Update Password',
           clrTitle: 'Clear all log entries?', clrDesc: 'This removes all handover logs on this device. Export a CSV/JSON backup first if needed.',
@@ -1241,31 +1317,59 @@
       let zoneFilter = 'all';
       const t = () => I18N[lang];
 
+      const THEME_KEY = 'custodian_key_tracker_theme_v1';
+      const X = {
+        bn: {
+          score: 'রোটেশন কমপ্লায়েন্স', scoreSub: (a, e) => `১২টি দায়িত্বের ${a}টি মেয়াদের ভেতরে` + (e ? ` • ${e}টি খালি` : ''),
+          print: 'রিপোর্ট প্রিন্ট / PDF', dueTitle: 'পরবর্তী রোটেশন', dueSub: 'সবচেয়ে কাছের ৫টি', ics: 'ক্যালেন্ডারে রিমাইন্ডার',
+          icsDone: 'ক্যালেন্ডার ফাইল ডাউনলোড হয়েছে', left: 'দিন বাকি', over: 'দিন বেশি', dueOn: 'শেষ তারিখ:',
+          waMsg: (n, z, s, d) => `${n}, ${z} জোনের ${s} নম্বর চাবির রোটেশনের শেষ তারিখ ${d}।`,
+          history: 'হাতবদলের ইতিহাস', close: 'বন্ধ করুন', voidBtn: 'বাতিল করুন', voidTitle: 'এই এন্ট্রিটি বাতিল করবেন?',
+          voidBody: 'এন্ট্রি মুছবে না; “বাতিল” চিহ্নিত হয়ে লগে থেকে যাবে এবং হিসাবে ধরা হবে না।', voidReason: 'কারণ (ঐচ্ছিক)', voidDone: 'এন্ট্রি বাতিল হয়েছে', voided: 'বাতিল',
+          future: 'ভবিষ্যতের তারিখ দেওয়া যাবে না', sameTitle: 'হোল্ডার বদলায়নি', sameBody: 'একই ব্যক্তিকে আবার দিলে ৯০ দিনের গণনা নতুন করে শুরু হবে।', sameOk: 'তবুও সংরক্ষণ',
+          defaultPass: 'ডিফল্ট পাসওয়ার্ড (1234) এখনও চালু আছে।', changeNow: 'এখনই বদলান', pwSet: 'কোনো পরিবর্তন করতে পাসওয়ার্ড লাগবে।',
+          wait: s => `অনেকবার ভুল হয়েছে। ${s} সেকেন্ড অপেক্ষা করুন।`, autoLocked: 'নিষ্ক্রিয় থাকায় অ্যাপ লক হয়েছে', storageFail: 'ডেটা সংরক্ষণ করা যায়নি! এখনই ব্যাকআপ নিন।',
+          restoreTitle: 'ব্যাকআপ রিস্টোর করবেন?', restoreBody: n => `বর্তমান সব ডেটা বদলে ব্যাকআপের ${n}টি এন্ট্রি বসবে।`, yes: 'হ্যাঁ',
+          resetTitle: 'সব নাম, PIN ও ফোন মুছে ডিফল্ট করবেন?'
+        },
+        en: {
+          score: 'Rotation Compliance', scoreSub: (a, e) => `${a} of 12 key slots in date` + (e ? ` • ${e} empty` : ''),
+          print: 'Print / PDF Report', dueTitle: 'Upcoming Rotations', dueSub: 'Next 5 due', ics: 'Add to Calendar',
+          icsDone: 'Calendar file downloaded', left: 'days left', over: 'days over', dueOn: 'Due',
+          waMsg: (n, z, s, d) => `${n}, key #${s} for ${z} is due for rotation on ${d}.`,
+          history: 'Handover history', close: 'Close', voidBtn: 'Void', voidTitle: 'Void this entry?',
+          voidBody: 'The entry is not deleted. It stays in the log marked void and is ignored in calculations.', voidReason: 'Reason (optional)', voidDone: 'Entry voided', voided: 'VOID',
+          future: 'Date cannot be in the future', sameTitle: 'Holder unchanged', sameBody: 'Re-assigning the same person restarts the 90-day counter.', sameOk: 'Save anyway',
+          defaultPass: 'The default password (1234) is still active.', changeNow: 'Change now', pwSet: 'Required to make any change.',
+          wait: s => `Too many attempts. Wait ${s} seconds.`, autoLocked: 'Locked after inactivity', storageFail: 'Could not save data! Take a backup now.',
+          restoreTitle: 'Restore backup?', restoreBody: n => `All current data will be replaced with the backup (${n} entries).`, yes: 'Yes',
+          resetTitle: 'Reset all names, PINs and phones to default?'
+        }
+      };
+      const x = () => X[lang];
+      let pushTimer = null, syncAgain = false, listsDirty = false, authFails = 0, authBlockedUntil = 0;
+
       function createDefaultState() {
         return {
           zones: Array.from({ length: 6 }, (_, i) => ({ id: 'z' + (i + 1), name: 'Zone ' + (i + 1) })),
           custodians: Array.from({ length: 12 }, (_, i) => ({ id: 'c' + (i + 1), name: 'Custodian ' + (i + 1), pin: '', phone: '' })),
           logs: [],
-          updatedAt: 0
+          updatedAt: 0, namesUpdatedAt: 0, epoch: 0, passHash: '', passUpdatedAt: 0
         };
       }
 
       function loadState() {
+        let raw = null;
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed.zones) || parsed.zones.length !== 6) return createDefaultState();
-          if (!Array.isArray(parsed.custodians) || parsed.custodians.length !== 12) return createDefaultState();
-          parsed.custodians = parsed.custodians.map((c, i) => ({
-            id: c.id || ('c' + (i + 1)),
-            name: c.name || ('Custodian ' + (i + 1)),
-            pin: typeof c.pin === 'string' ? c.pin : '',
-            phone: typeof c.phone === 'string' ? c.phone : ''
-          }));
-          if (!Array.isArray(parsed.logs)) parsed.logs = [];
-          return parsed;
-        } catch (e) { return createDefaultState(); }
+          if (!isValidState(parsed)) throw new Error('invalid');
+          return normalizeState(parsed);
+        } catch (e) {
+          try { if (raw) localStorage.setItem(STORAGE_KEY + '_recovery', raw); } catch (err) {}
+          return createDefaultState();
+        }
       }
 
       let state = loadState();
@@ -1274,10 +1378,62 @@
       let isUnlocked = false;
       let pendingAuthCallback = null;
 
-      function saveState(skipPush) {
+      function normalizeState(s) {
+        const d = createDefaultState();
+        const ts = Number(s.updatedAt || 0);
+        return {
+          zones: d.zones.map((z, i) => ({ id: (s.zones[i] && s.zones[i].id) || z.id, name: String((s.zones[i] && s.zones[i].name) || z.name) })),
+          custodians: d.custodians.map((c, i) => {
+            const x = s.custodians[i] || {};
+            return { id: x.id || c.id, name: String(x.name || c.name), pin: typeof x.pin === 'string' ? x.pin : '', phone: typeof x.phone === 'string' ? x.phone : '' };
+          }),
+          logs: Object.values(s.logs || []).filter(e => e && e.id && e.zoneId && e.datetime && e.newHolderId),
+          updatedAt: ts,
+          namesUpdatedAt: Number(s.namesUpdatedAt ?? ts),
+          epoch: Number(s.epoch || 0),
+          passHash: s.passHash || '',
+          passUpdatedAt: Number(s.passUpdatedAt ?? (s.passHash ? ts : 0))
+        };
+      }
+      function isValidState(s) {
+        return Boolean(s && Array.isArray(s.zones) && s.zones.length === 6 && Array.isArray(s.custodians) && s.custodians.length === 12);
+      }
+      function createdAt(e) { return Number(e.createdAt || (/^log_(\d+)/.exec(e.id) || [])[1] || 0); }
+
+      // Union of both logs, so one device can never erase another's entries.
+      // "Clear all" and "Restore" start a new epoch which supersedes older entries.
+      function mergeStates(a, b) {
+        const names = b.namesUpdatedAt > a.namesUpdatedAt ? b : a;
+        const pass = b.passUpdatedAt > a.passUpdatedAt ? b : a;
+        const epoch = Math.max(a.epoch, b.epoch);
+        const map = new Map();
+        [a, b].forEach(side => side.logs.forEach(e => {
+          if (side.epoch < epoch && createdAt(e) <= epoch) return;
+          const old = map.get(e.id);
+          if (!old || (e.voided && !old.voided)) map.set(e.id, e);
+        }));
+        const logs = Array.from(map.values()).sort((x, y) => createdAt(x) - createdAt(y) || String(x.id).localeCompare(String(y.id), undefined, { numeric: true }));
+        return {
+          zones: names.zones, custodians: names.custodians, namesUpdatedAt: names.namesUpdatedAt,
+          passHash: pass.passHash, passUpdatedAt: pass.passUpdatedAt,
+          logs, epoch, updatedAt: Math.max(a.updatedAt, b.updatedAt)
+        };
+      }
+      function fingerprint(s) {
+        const sorted = v => Array.isArray(v) ? v.map(sorted) : v && typeof v === 'object'
+          ? Object.keys(v).sort().reduce((o, k) => { o[k] = sorted(v[k]); return o; }, {}) : v;
+        const c = { ...s }; delete c.updatedAt;
+        return JSON.stringify(sorted(c));
+      }
+
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+        catch (e) { showToast(x().storageFail, 'error'); return false; }
+      }
+      function saveState() {
         state.updatedAt = Date.now();
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-        if (!skipPush && syncUrl) pushToCloud(false);
+        persist();
+        if (syncUrl) { clearTimeout(pushTimer); pushTimer = setTimeout(() => syncNow(true), 400); }
       }
 
       function normalizeSyncEndpoint(rawUrl) {
@@ -1296,82 +1452,61 @@
           if (msg) msg.textContent = lang === 'bn' ? 'স্ট্যাটাস: লোকাল মোড (সিংক বন্ধ)' : 'Status: Local only (sync off)';
           return;
         }
-        pill.classList.remove('hidden');
         pill.className = 'sync-pill' + (mode === 'live' ? ' live' : mode === 'err' ? ' err' : '');
         txt.textContent = text;
         if (msg) msg.textContent = text;
       }
 
-      async function pushToCloud(showSuccessToast) {
+      async function syncNow(silent) {
         if (!syncUrl) return;
-        const ep = normalizeSyncEndpoint(syncUrl);
-        if (!ep.startsWith('https://')) return;
-        try {
-          setSyncPill('busy', lang === 'bn' ? 'সিংক হচ্ছে...' : 'Syncing...');
-          state.updatedAt = Date.now();
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-          const res = await fetch(ep, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(state)
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          setSyncPill('live', lang === 'bn' ? 'লাইভ সিংকড' : 'Live Synced');
-          if (showSuccessToast) showToast(lang === 'bn' ? 'এই ফোনের ডেটা ক্লাউডে পাঠানো হয়েছে!' : 'Pushed to cloud!');
-        } catch (err) {
-          setSyncPill('err', lang === 'bn' ? 'সিংক ব্যর্থ' : 'Sync failed');
-          if (showSuccessToast) showToast(lang === 'bn' ? 'ক্লাউডে পাঠানো যায়নি' : 'Push failed', 'error');
-        }
-      }
-
-      async function pullFromCloud(forceOverwrite, silent) {
-        if (!syncUrl || isSyncing) return;
-        const ep = normalizeSyncEndpoint(syncUrl);
+        if (isSyncing) { syncAgain = true; return; }
+        const url = syncUrl;
+        const ep = normalizeSyncEndpoint(url);
         if (!ep.startsWith('https://')) return;
         isSyncing = true;
         try {
-          const res = await fetch(ep, { cache: 'no-store' });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const remote = await res.json();
-          if (remote && Array.isArray(remote.zones) && remote.zones.length === 6 && Array.isArray(remote.custodians) && remote.custodians.length === 12) {
-            if (!Array.isArray(remote.logs)) remote.logs = [];
-            const localTs = Number(state.updatedAt || 0);
-            const remoteTs = Number(remote.updatedAt || 0);
-            remote.custodians = remote.custodians.map((c, i) => ({
-              id: c.id || ('c' + (i + 1)),
-              name: c.name || ('Custodian ' + (i + 1)),
-              pin: typeof c.pin === 'string' ? c.pin : '',
-              phone: typeof c.phone === 'string' ? c.phone : ''
-            }));
-            if (forceOverwrite || remoteTs > localTs) {
-              state = remote;
-              try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                if (state.passHash) localStorage.setItem(PASS_STORAGE_KEY, state.passHash);
-              } catch (e) {}
-              renderAll();
-              syncPrevHolderFromCurrent();
-              if (!silent) showToast(lang === 'bn' ? 'ক্লাউড থেকে ডেটা নেওয়া হয়েছে!' : 'Pulled from cloud!');
-            } else if (localTs > remoteTs && state.logs.length > 0 && !forceOverwrite) {
-              await pushToCloud(false);
+          let done = false;
+          for (let attempt = 0; attempt < 4 && !done; attempt++) {
+            const res = await fetch(ep, { cache: 'no-store', headers: { 'X-Firebase-ETag': 'true' } });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const etag = res.headers.get('ETag');
+            const raw = await res.json();
+            if (url !== syncUrl) return;
+            if (raw !== null && !isValidState(raw)) throw new Error('unexpected data');
+            const local = normalizeState(state);
+            const remote = raw ? normalizeState(raw) : null;
+            const merged = remote ? mergeStates(local, remote) : local;
+            if (fingerprint(merged) !== fingerprint(local)) {
+              state = merged; persist();
+              if (state.passHash) { try { localStorage.setItem(PASS_STORAGE_KEY, state.passHash); } catch (e) {} }
+              renderAll(); syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview();
             }
-          } else if (remote === null && state.logs.length > 0 && !forceOverwrite) {
-            await pushToCloud(false);
+            if (remote && fingerprint(merged) === fingerprint(remote)) { done = true; break; }
+            const headers = { 'Content-Type': 'application/json' };
+            if (etag) headers['if-match'] = etag;
+            const put = await fetch(ep, { method: 'PUT', headers, body: JSON.stringify(merged) });
+            if (put.status === 412) continue;
+            if (!put.ok) throw new Error('HTTP ' + put.status);
+            done = true;
           }
+          if (!done) throw new Error('conflict');
           setSyncPill('live', lang === 'bn' ? 'লাইভ সিংকড' : 'Live Synced');
+          if (!silent) showToast(lang === 'bn' ? 'সিংক সম্পন্ন' : 'Synced');
         } catch (err) {
           setSyncPill('err', lang === 'bn' ? 'সিংক ব্যর্থ' : 'Sync failed');
           if (!silent) showToast(lang === 'bn' ? 'ক্লাউডে সংযোগ করা যায়নি' : 'Could not reach cloud', 'error');
         } finally {
           isSyncing = false;
+          if (syncAgain) { syncAgain = false; setTimeout(() => syncNow(true), 0); }
         }
       }
 
       function startSyncLoop() {
         if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
         if (!syncUrl) { setSyncPill('off', ''); return; }
-        pullFromCloud(false, true);
-        syncTimer = setInterval(() => pullFromCloud(false, true), 10000);
+        setSyncPill('busy', lang === 'bn' ? 'সিংক হচ্ছে...' : 'Syncing...');
+        syncNow(true);
+        syncTimer = setInterval(() => { if (!document.hidden) syncNow(true); }, 10000);
       }
 
       async function hashPassword(str) {
@@ -1405,7 +1540,7 @@
         pendingAuthCallback = actionFn;
         document.getElementById('auth-error').classList.add('hidden');
         document.getElementById('auth-password-input').value = '';
-        document.getElementById('auth-modal-desc').innerHTML = t().authDescDef;
+        document.getElementById('auth-modal-desc').innerHTML = hasCustomPassword() ? x().pwSet : t().authDescDef;
         document.getElementById('auth-modal').classList.remove('hidden');
         setTimeout(() => document.getElementById('auth-password-input').focus(), 40);
       }
@@ -1416,11 +1551,13 @@
         return null;
       }
 
-      function getKeyLogs() {
+      function getAllLogs() {
         return state.logs
-          .map(entry => ({ ...entry, slot: normalizeSlot(entry) }))
-          .filter(entry => entry.slot === 'Key 1' || entry.slot === 'Key 2');
+          .map((entry, i) => ({ ...entry, slot: normalizeSlot(entry), i }))
+          .filter(entry => entry.slot)
+          .sort((a, b) => (new Date(a.datetime) - new Date(b.datetime)) || (a.i - b.i));
       }
+      function getKeyLogs() { return getAllLogs().filter(e => !e.voided); }
 
       function getZoneName(id) { const z = state.zones.find(x => x.id === id); return z ? z.name : id; }
       function getCustodian(id) { if (!id || id === '__none__') return null; return state.custodians.find(x => x.id === id) || null; }
@@ -1566,7 +1703,7 @@
         `).join('');
         setHtml('t-update-card', L.updateCard);
         set('t-sync-title', L.syncTitle); set('t-sync-sub', L.syncSub);
-        set('btn-sync-save', L.syncSave); set('btn-sync-pull', L.syncPull); set('btn-sync-push', L.syncPush); set('btn-sync-disconnect', L.syncDisc);
+        set('btn-sync-save', L.syncSave); set('btn-sync-pull', L.syncPull); set('btn-sync-disconnect', L.syncDisc);
         set('t-pw-title', L.pwTitle); setHtml('t-pw-sub', L.pwSub);
         document.getElementById('cp-current').placeholder = L.pwCurPh;
         document.getElementById('cp-new').placeholder = L.pwNewPh;
@@ -1595,7 +1732,8 @@
         populateDropdowns();
         renderEntrySnapshotAndPreview();
         renderLogTable();
-        renderListsEditor();
+        if (!listsDirty) renderListsEditor();
+        renderPremium();
       }
 
       function holderChipHtml(num, holderId, days, status) {
@@ -1676,7 +1814,7 @@
             return `
               <div class="zone-flow-card ${cardCls}">
                 <div class="flow-head-row">
-                  <span class="flow-zone">${escapeHtml(z.zoneName)}</span>
+                  <button type="button" class="flow-zone" data-history="${escapeHtml(z.zoneId)}">${escapeHtml(z.zoneName)}</button>
                   <div class="flow-right">
                     ${badge}
                     <button type="button" class="btn btn-sm quick-handover-btn" data-quick-zone="${escapeHtml(z.zoneId)}">${L.handoverBtn}</button>
@@ -1753,9 +1891,8 @@
       function syncPrevHolderFromCurrent() {
         const zoneId = document.getElementById('f-zone').value;
         const slot = document.getElementById('f-slot').value;
-        const zs = computeZoneStatuses().find(z => z.zoneId === zoneId);
-        if (!zs) return;
-        const cur = slot === 'Key 2' ? zs.k2HolderId : zs.k1HolderId;
+        const at = document.getElementById('f-datetime').value || formatLocalInputDatetime(new Date());
+        const cur = holderAt(zoneId, slot, at);
         document.getElementById('f-prev-holder').value = cur || '__none__';
         document.getElementById('prev-auto-badge').textContent = cur ? t().autoBadge : t().firstBadge;
       }
@@ -1808,7 +1945,7 @@
         const fltZ = document.getElementById('filter-zone').value;
         const fltS = document.getElementById('filter-slot').value;
         const fltC = document.getElementById('filter-custodian').value;
-        const keyLogs = getKeyLogs();
+        const keyLogs = getAllLogs();
         const indexed = keyLogs.map((entry, idx) => ({ entry, rowNum: idx + 1 }));
         const filtered = indexed.filter(({ entry }) => {
           if (fltZ !== 'all' && entry.zoneId !== fltZ) return false;
@@ -1824,17 +1961,18 @@
         const ordered = logOrderNewestFirst ? filtered.slice().reverse() : filtered;
         const tbody = document.getElementById('log-table-body');
         if (ordered.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" class="center small" style="padding:28px 12px;">${keyLogs.length === 0 ? L.emptyLog : L.noMatchLog}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="8" class="center small" style="padding:28px 12px;">${keyLogs.length === 0 ? L.emptyLog : L.noMatchLog}</td></tr>`;
         } else {
           tbody.innerHTML = ordered.map(({ entry, rowNum }) => `
-            <tr>
+            <tr class="${entry.voided ? 'voided' : ''}">
               <td class="small tabular">${rowNum}</td>
               <td class="small nowrap tabular">${escapeHtml(formatDisplayDateTime(entry.datetime))}</td>
               <td class="nowrap"><strong>${escapeHtml(getZoneName(entry.zoneId))}</strong></td>
               <td class="nowrap"><span class="pill ${entry.slot === 'Key 2' ? 'pill-slot2' : 'pill-slot1'}">${entry.slot === 'Key 2' ? '2.' : '1.'}</span></td>
               <td class="nowrap"><div>${escapeHtml(getCustodianName(entry.newHolderId))}</div>${custodianMetaHtml(entry.newHolderId, 'cust-meta-inline')}</td>
               <td class="nowrap small">${escapeHtml(getCustodianName(entry.prevHolderId))}</td>
-              <td class="small" style="max-width:240px; word-break:break-word;">${entry.note ? escapeHtml(entry.note) : '—'}</td>
+              <td class="small note-cell" style="max-width:240px; word-break:break-word;">${entry.note ? escapeHtml(entry.note) : '—'}</td>
+              <td class="nowrap">${entry.voided ? `<span class="pill pill-warn" title="${escapeHtml(entry.voided.reason || '')}">${x().voided}</span>` : `<button type="button" class="btn btn-sm" data-void="${escapeHtml(entry.id)}">${x().voidBtn}</button>`}</td>
             </tr>
           `).join('');
         }
@@ -1883,19 +2021,24 @@
           { id: 's11', datetime: tsDaysAgo(5), zoneId: 'z6', item: 'Key 1', newHolderId: 'c11', prevHolderId: '__none__', note: 'Initial' },
           { id: 's12', datetime: tsDaysAgo(9), zoneId: 'z6', item: 'Key 2', newHolderId: 'c12', prevHolderId: '__none__', note: 'Initial' }
         ];
+        state.logs.forEach((l, i) => { l.id = 'log_' + (now + i) + '_s'; });
         saveState(); renderAll(); syncPrevHolderFromCurrent();
         showToast(lang === 'bn' ? 'নমুনা ডেটা লোড হয়েছে' : 'Sample data loaded', 'warning');
       }
 
       function exportCsv() {
-        const headers = ['Date and Time', 'Zone', 'Slot', 'New Holder', 'Employee PIN', 'Phone Number', 'Previous Holder', 'Note'];
-        const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-        const rows = getKeyLogs().map(e => {
+        const headers = ['Date and Time', 'Zone', 'Slot', 'New Holder', 'Employee PIN', 'Phone Number', 'Previous Holder', 'Note', 'Status'];
+        const esc = v => {
+          let s = String(v ?? '');
+          if (/^[=@\t\r]|^[+-](?![\d\s-]*$)/.test(s)) s = "'" + s;
+          return `"${s.replace(/"/g, '""')}"`;
+        };
+        const rows = getAllLogs().map(e => {
           const nc = getCustodian(e.newHolderId);
           return [
             formatDisplayDateTime(e.datetime), getZoneName(e.zoneId), e.slot === 'Key 2' ? '2' : '1',
             getCustodianName(e.newHolderId), nc ? (nc.pin || '') : '', nc ? (nc.phone || '') : '',
-            e.prevHolderId === '__none__' ? '' : getCustodianName(e.prevHolderId), e.note || ''
+            e.prevHolderId === '__none__' ? '' : getCustodianName(e.prevHolderId), e.note || '', e.voided ? 'VOID: ' + (e.voided.reason || '') : 'Active'
           ].map(esc).join(',');
         });
         const blob = new Blob(['\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
@@ -1909,6 +2052,161 @@
         const url = URL.createObjectURL(blob); const a = document.createElement('a');
         a.href = url; a.download = 'Custodian_Key_Tracker_Backup.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
         showToast(lang === 'bn' ? 'JSON ব্যাকআপ ডাউনলোড হয়েছে' : 'JSON backup saved');
+      }
+
+      // ===== v11 premium features =====
+      function askDialog({ title, body, ok, danger, input, wide, noCancel }) {
+        return new Promise(resolve => {
+          const m = document.createElement('div');
+          m.className = 'modal-backdrop';
+          m.innerHTML = `<div class="modal-box ${wide ? 'wide' : ''}" role="dialog" aria-modal="true"><h3>${escapeHtml(title)}</h3><div>${body || ''}</div>
+            ${input ? `<input type="text" maxlength="120" placeholder="${escapeHtml(input)}">` : ''}
+            <div class="modal-actions">${noCancel ? '' : `<button type="button" class="btn" data-no>${t().cancelBtn}</button>`}
+            <button type="button" class="btn ${danger ? 'btn-danger-solid' : 'btn-primary'}" data-yes>${escapeHtml(ok)}</button></div></div>`;
+          const close = v => { m.remove(); document.removeEventListener('keydown', esc); resolve(v); };
+          const esc = e => { if (e.key === 'Escape') close(null); };
+          m.addEventListener('click', e => {
+            if (e.target === m || e.target.closest('[data-no]')) close(null);
+            else if (e.target.closest('[data-yes]')) close(input ? m.querySelector('input').value.trim() : true);
+          });
+          document.addEventListener('keydown', esc);
+          document.body.appendChild(m);
+          m.querySelector(input ? 'input' : '[data-yes]').focus();
+        });
+      }
+
+      function holderAt(zoneId, slot, iso) {
+        const at = new Date(iso).getTime();
+        let holder = null;
+        getKeyLogs().forEach(e => { if (e.zoneId === zoneId && e.slot === slot && new Date(e.datetime).getTime() <= at) holder = e.newHolderId; });
+        return holder;
+      }
+
+      function dueItems() {
+        const items = [];
+        computeZoneStatuses().forEach(z => [[1, z.k1HolderId, z.k1Since], [2, z.k2HolderId, z.k2Since]].forEach(([n, holder, since]) => {
+          if (!holder) return;
+          const due = new Date(new Date(since).getTime() + MAX_DAYS * MS_PER_DAY);
+          items.push({ zoneId: z.zoneId, zoneName: z.zoneName, n, holder, due, left: MAX_DAYS - calcDaysHeld(since) });
+        }));
+        return items.sort((a, b) => a.due - b.due);
+      }
+
+      function waLink(item) {
+        const c = getCustodian(item.holder);
+        let num = c && c.phone ? c.phone.replace(/\D/g, '') : '';
+        if (/^01\d{9}$/.test(num)) num = '88' + num;
+        if (!num) return '';
+        const msg = x().waMsg(c.name, item.zoneName, item.n, formatDisplayDateTime(formatLocalInputDatetime(item.due)));
+        return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+      }
+
+      function renderPremium() {
+        const L = x(), items = dueItems();
+        const inDate = items.filter(i => i.left > 0).length;
+        const pct = Math.round(inDate / 12 * 100);
+        document.getElementById('score-ring').style.setProperty('--p', pct);
+        document.getElementById('score-val').textContent = pct + '%';
+        document.getElementById('score-title').textContent = L.score;
+        document.getElementById('score-sub').textContent = L.scoreSub(inDate, 12 - items.length);
+        document.getElementById('btn-print').textContent = L.print;
+        document.getElementById('due-title').textContent = L.dueTitle;
+        document.getElementById('due-sub').textContent = L.dueSub;
+        const ics = document.getElementById('btn-ics');
+        ics.textContent = L.ics; ics.disabled = !items.length;
+        document.getElementById('due-list').innerHTML = items.slice(0, 5).map(i => {
+          const cls = i.left <= 0 ? 'over' : i.left <= MAX_DAYS - WARN_DAYS ? 'soon' : '';
+          const wa = waLink(i);
+          return `<li><div class="due-days ${cls} tabular">${Math.abs(i.left)}<small>${i.left <= 0 ? L.over : L.left}</small></div>
+            <div><strong>${escapeHtml(i.zoneName)} · ${i.n}. ${escapeHtml(getCustodianName(i.holder))}</strong><div class="small">${L.dueOn} ${escapeHtml(formatDisplayDateTime(formatLocalInputDatetime(i.due)))}</div></div>
+            <div class="due-act">${wa ? `<a class="btn btn-sm" target="_blank" rel="noopener" href="${escapeHtml(wa)}">WhatsApp</a>` : ''}
+            <button type="button" class="btn btn-sm btn-primary" data-rotate="${escapeHtml(i.zoneId)}" data-rslot="Key ${i.n}">${t().handoverBtn}</button></div></li>`;
+        }).join('') || `<li style="display:block" class="small center">${t().emptyLog}</li>`;
+        const warn = document.getElementById('default-pass');
+        warn.classList.toggle('hidden', hasCustomPassword());
+        warn.querySelector('span').textContent = L.defaultPass;
+        warn.querySelector('button').textContent = L.changeNow;
+        document.getElementById('t-pw-sub').innerHTML = hasCustomPassword() ? L.pwSet : t().pwSub;
+      }
+
+      function hasCustomPassword() {
+        try { return Boolean(state.passHash || localStorage.getItem(PASS_STORAGE_KEY)); } catch (e) { return Boolean(state.passHash); }
+      }
+
+      function downloadFile(name, type, content) {
+        const url = URL.createObjectURL(new Blob([content], { type })), a = document.createElement('a');
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportIcs() {
+        const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+        const txt = s => String(s).replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, ' ');
+        const events = dueItems().map(i => ['BEGIN:VEVENT', `UID:${i.zoneId}-${i.n}@key-tracker`, `DTSTAMP:${stamp(new Date())}`,
+          `DTSTART:${stamp(i.due)}`, `DTEND:${stamp(new Date(i.due.getTime() + 1800000))}`,
+          `SUMMARY:${txt(`Key rotation: ${i.zoneName} #${i.n} (${getCustodianName(i.holder)})`)}`,
+          'BEGIN:VALARM', 'TRIGGER:-P7D', 'ACTION:DISPLAY', 'DESCRIPTION:Key rotation due in 7 days', 'END:VALARM', 'END:VEVENT'].join('\r\n'));
+        downloadFile('Key_Rotation.ics', 'text/calendar;charset=utf-8', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//KeyTracker//v11//EN', ...events, 'END:VCALENDAR', ''].join('\r\n'));
+        showToast(x().icsDone);
+      }
+
+      function showZoneHistory(zoneId) {
+        const rows = getKeyLogs().filter(e => e.zoneId === zoneId).reverse().map(e =>
+          `<li><strong>${e.slot === 'Key 2' ? '2.' : '1.'} ${escapeHtml(getCustodianName(e.prevHolderId))} → ${escapeHtml(getCustodianName(e.newHolderId))}</strong>
+           <div class="small">${escapeHtml(formatDisplayDateTime(e.datetime))}${e.note ? ' · ' + escapeHtml(e.note) : ''}</div></li>`).join('');
+        askDialog({ title: `${getZoneName(zoneId)} — ${x().history}`, body: rows ? `<ul class="hist">${rows}</ul>` : `<p>${t().emptyLog}</p>`, ok: x().close, wide: true, noCancel: true });
+      }
+
+      function voidEntry(id) {
+        requireAuth(async () => {
+          const reason = await askDialog({ title: x().voidTitle, body: `<p>${x().voidBody}</p>`, input: x().voidReason, ok: x().voidBtn, danger: true });
+          if (reason === null) return;
+          const e = state.logs.find(l => l.id === id);
+          if (!e) return;
+          e.voided = { at: new Date().toISOString(), reason };
+          saveState(); renderAll(); syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview();
+          showToast(x().voidDone);
+        });
+      }
+
+      function applyTheme() {
+        let mode = 'auto';
+        try { mode = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) {}
+        const dark = mode === 'dark' || (mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.getElementById('btn-theme').textContent = dark ? '☀' : '☾';
+      }
+
+      function initPremium() {
+        applyTheme();
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+        document.getElementById('btn-theme').addEventListener('click', () => {
+          try { localStorage.setItem(THEME_KEY, document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); } catch (e) {}
+          applyTheme();
+        });
+        document.getElementById('btn-print').addEventListener('click', () => window.print());
+        document.getElementById('btn-ics').addEventListener('click', exportIcs);
+        document.getElementById('default-pass').querySelector('button').addEventListener('click', () => { switchTab('lists'); document.getElementById('cp-current').focus(); });
+        document.addEventListener('click', e => {
+          const rot = e.target.closest('[data-rotate]'), zh = e.target.closest('[data-history]'), vd = e.target.closest('[data-void]');
+          if (rot) {
+            document.getElementById('f-zone').value = rot.dataset.rotate;
+            document.getElementById('f-slot').value = rot.dataset.rslot;
+            switchTab('entry'); syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview();
+          }
+          if (zh) showZoneHistory(zh.dataset.history);
+          if (vd) voidEntry(vd.dataset.void);
+        });
+        document.getElementById('lists-form').addEventListener('input', () => { listsDirty = true; });
+
+        // Auto-lock after 5 idle minutes (also when returning from background)
+        let last = Date.now();
+        const check = () => {
+          if (isUnlocked && Date.now() - last > 5 * 60000) { isUnlocked = false; updateLockButton(); showToast(x().autoLocked, 'warning'); }
+        };
+        ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { check(); last = Date.now(); }, true));
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) { check(); renderAll(); syncPrevHolderFromCurrent(); syncNow(true); } });
+        setInterval(check, 15000);
       }
 
       // Wire events
@@ -1950,7 +2248,7 @@
 
       document.getElementById('f-zone').addEventListener('change', () => { syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview(); });
       document.getElementById('f-new-holder').addEventListener('change', renderEntrySnapshotAndPreview);
-      document.getElementById('f-datetime').addEventListener('change', renderEntrySnapshotAndPreview);
+      document.getElementById('f-datetime').addEventListener('change', () => { syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview(); });
       document.getElementById('btn-reset-form').addEventListener('click', () => {
         document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
         document.getElementById('f-note').value = '';
@@ -1959,7 +2257,7 @@
 
       document.getElementById('handover-form').addEventListener('submit', e => {
         e.preventDefault();
-        requireAuth(() => {
+        requireAuth(async () => {
           const entry = {
             id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             datetime: document.getElementById('f-datetime').value || formatLocalInputDatetime(new Date()),
@@ -1969,6 +2267,10 @@
             prevHolderId: document.getElementById('f-prev-holder').value || '__none__',
             note: document.getElementById('f-note').value.trim()
           };
+          entry.createdAt = Date.now();
+          if (new Date(entry.datetime).getTime() > Date.now() + 120000) { showToast(x().future, 'error'); return; }
+          if (holderAt(entry.zoneId, entry.item, entry.datetime) === entry.newHolderId &&
+              !(await askDialog({ title: x().sameTitle, body: `<p>${x().sameBody}</p>`, ok: x().sameOk }))) return;
           state.logs.push(entry); saveState();
           document.getElementById('f-note').value = '';
           document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
@@ -1995,19 +2297,19 @@
         const file = e.target.files[0]; if (!file) return; e.target.value = '';
         requireAuth(() => {
           const reader = new FileReader();
-          reader.onload = () => {
+          reader.onload = async () => {
+            let parsed;
             try {
-              const parsed = JSON.parse(String(reader.result));
-              if (!Array.isArray(parsed.zones) || !Array.isArray(parsed.custodians) || !Array.isArray(parsed.logs)) throw new Error('bad');
-              parsed.custodians = parsed.custodians.map((c, i) => ({
-                id: c.id || ('c' + (i + 1)),
-                name: c.name || ('Custodian ' + (i + 1)),
-                pin: typeof c.pin === 'string' ? c.pin : '',
-                phone: typeof c.phone === 'string' ? c.phone : ''
-              }));
-              state = parsed; saveState(); renderAll(); syncPrevHolderFromCurrent();
-              showToast(lang === 'bn' ? 'ব্যাকআপ রিস্টোর হয়েছে' : 'Backup restored');
-            } catch (err) { showToast(lang === 'bn' ? 'ভুল JSON ফাইল' : 'Invalid JSON file', 'error'); }
+              parsed = JSON.parse(String(reader.result));
+              if (!isValidState(parsed) || !Array.isArray(parsed.logs)) throw new Error('bad');
+              parsed = normalizeState(parsed);
+            } catch (err) { showToast(lang === 'bn' ? 'ভুল JSON ফাইল' : 'Invalid JSON file', 'error'); return; }
+            if (!(await askDialog({ title: x().restoreTitle, body: `<p>${x().restoreBody(parsed.logs.length)}</p>`, ok: x().yes, danger: true }))) return;
+            const now = Date.now();
+            // the current password stays; names and logs come from the backup
+            state = { ...parsed, epoch: now, namesUpdatedAt: now, passHash: state.passHash, passUpdatedAt: state.passUpdatedAt };
+            listsDirty = false; saveState(); renderAll(); syncPrevHolderFromCurrent();
+            showToast(lang === 'bn' ? 'ব্যাকআপ রিস্টোর হয়েছে' : 'Backup restored');
           };
           reader.readAsText(file);
         });
@@ -2018,7 +2320,7 @@
       document.getElementById('btn-cancel-clear').addEventListener('click', () => clearModal.classList.add('hidden'));
       clearModal.addEventListener('click', e => { if (e.target === clearModal) clearModal.classList.add('hidden'); });
       document.getElementById('btn-confirm-clear').addEventListener('click', () => {
-        state.logs = []; saveState(); clearModal.classList.add('hidden'); renderAll(); syncPrevHolderFromCurrent();
+        state.logs = []; state.epoch = Date.now(); saveState(); clearModal.classList.add('hidden'); renderAll(); syncPrevHolderFromCurrent();
         showToast(lang === 'bn' ? 'সব লগ মুছে ফেলা হয়েছে' : 'All logs cleared');
       });
 
@@ -2034,12 +2336,14 @@
             c.pin = pinInp ? pinInp.value.trim() : (c.pin || '');
             c.phone = phoneInp ? phoneInp.value.trim() : (c.phone || '');
           });
-          saveState(); renderAll();
+          state.namesUpdatedAt = Date.now(); listsDirty = false; saveState(); renderAll();
           showToast(lang === 'bn' ? 'তথ্য সংরক্ষিত হয়েছে' : 'Details saved');
         });
       });
       document.getElementById('btn-reset-names').addEventListener('click', () => {
-        requireAuth(() => {
+        requireAuth(async () => {
+          if (!(await askDialog({ title: x().resetTitle, ok: x().yes, danger: true }))) return;
+          state.namesUpdatedAt = Date.now(); listsDirty = false;
           state.zones.forEach((z, i) => { z.name = 'Zone ' + (i + 1); });
           state.custodians.forEach((c, i) => { c.name = 'Custodian ' + (i + 1); c.pin = ''; c.phone = ''; });
           saveState(); renderAll();
@@ -2056,8 +2360,14 @@
       document.getElementById('auth-modal').addEventListener('click', e => { if (e.target.id === 'auth-modal') { pendingAuthCallback = null; document.getElementById('auth-modal').classList.add('hidden'); } });
       document.getElementById('auth-form').addEventListener('submit', async e => {
         e.preventDefault();
+        const errBox = document.getElementById('auth-error');
+        const waitS = Math.ceil((authBlockedUntil - Date.now()) / 1000);
+        if (waitS > 0) { errBox.textContent = x().wait(waitS); errBox.classList.remove('hidden'); return; }
         const ok = await verifyPassword(document.getElementById('auth-password-input').value);
-        if (!ok) { document.getElementById('auth-error').classList.remove('hidden'); document.getElementById('auth-password-input').select(); return; }
+        errBox.textContent = t().authErr;
+        if (ok) authFails = 0;
+        else if (++authFails >= 5) { authFails = 0; authBlockedUntil = Date.now() + 30000; errBox.textContent = x().wait(30); }
+        if (!ok) { errBox.classList.remove('hidden'); document.getElementById('auth-password-input').select(); return; }
         isUnlocked = true; updateLockButton(); document.getElementById('auth-modal').classList.add('hidden');
         const cb = pendingAuthCallback; pendingAuthCallback = null; if (cb) cb();
       });
@@ -2070,18 +2380,17 @@
         if (nw.length < 4) { showToast(lang === 'bn' ? 'কমপক্ষে ৪ অক্ষর দিন' : 'Minimum 4 characters', 'error'); return; }
         if (nw !== cf) { showToast(lang === 'bn' ? 'নতুন পাসওয়ার্ড দুটি মেলেনি!' : 'Passwords do not match!', 'error'); return; }
         const newHash = await hashPassword(nw);
-        state.passHash = newHash;
+        state.passHash = newHash; state.passUpdatedAt = Date.now();
         try { localStorage.setItem(PASS_STORAGE_KEY, newHash); } catch (err) {}
-        saveState();
+        saveState(); renderPremium();
         document.getElementById('password-change-form').reset();
         isUnlocked = true; updateLockButton();
         showToast(lang === 'bn' ? 'পাসওয়ার্ড পরিবর্তন ও সব ডিভাইসে সিংক হয়েছে!' : 'Password updated & synced!');
       });
 
       document.getElementById('sync-url-input').value = syncUrl;
-      document.getElementById('btn-sync-pill').addEventListener('click', () => pullFromCloud(false, false));
-      document.getElementById('btn-sync-pull').addEventListener('click', () => pullFromCloud(true, false));
-      document.getElementById('btn-sync-push').addEventListener('click', () => requireAuth(() => pushToCloud(true)));
+      document.getElementById('btn-sync-pill').addEventListener('click', () => syncNow(false));
+      document.getElementById('btn-sync-pull').addEventListener('click', () => syncNow(false));
       document.getElementById('sync-config-form').addEventListener('submit', e => {
         e.preventDefault();
         requireAuth(() => {
@@ -2110,6 +2419,7 @@
       window.addEventListener('appinstalled', () => { installBtn.classList.add('hidden'); showToast(lang === 'bn' ? 'ইনস্টল হয়েছে!' : 'Installed!'); });
 
       document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
+      initPremium();
       renderAll();
       syncPrevHolderFromCurrent();
       switchTab('dashboard');

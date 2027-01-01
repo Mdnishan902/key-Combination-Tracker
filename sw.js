@@ -1,4 +1,4 @@
-const CACHE_NAME = 'custodian-key-tracker-v10';
+const CACHE_NAME = 'custodian-key-tracker-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
+  // never cache cloud-sync (cross-origin) responses
+  if (reqUrl.origin !== self.location.origin) return;
   if (event.request.mode === 'navigate' || reqUrl.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(event.request).then(response => {
