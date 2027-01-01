@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b1220" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Key Tracker" />
@@ -13,42 +13,42 @@
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #eef2f6;
+      --bg-grad: radial-gradient(1200px 420px at 15% -10%, rgba(13,148,136,0.14), transparent 60%), radial-gradient(900px 380px at 90% 0%, rgba(15,23,42,0.08), transparent 60%), #eef2f6;
       --surface: #ffffff;
-      --surface-muted: #f8fafc;
+      --surface-soft: #f8fafc;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
+      --obsidian: #0b1220;
       --navy: #0f172a;
-      --navy-2: #1e293b;
-      --accent: #0d9488;
-      --accent-soft: #f0fdfa;
-      --accent-border: #99f6e4;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
       --text: #0f172a;
-      --text-muted: #64748b;
+      --muted: #64748b;
       --ok-bg: #ecfdf5;
       --ok-text: #047857;
       --ok-border: #a7f3d0;
+      --ok-solid: #10b981;
+      --soon-bg: #fffbeb;
+      --soon-text: #b45309;
+      --soon-border: #fcd34d;
+      --soon-solid: #f59e0b;
       --warn-bg: #fff1f2;
       --warn-text: #be123c;
       --warn-border: #fda4af;
-      --inc-bg: #fffbeb;
-      --inc-text: #b45309;
-      --inc-border: #fcd34d;
-      --blue-bg: #eff6ff;
-      --blue-text: #1d4ed8;
-      --blue-border: #bfdbfe;
-      --purple-bg: #faf5ff;
-      --purple-text: #7e22ce;
-      --purple-border: #e9d5ff;
-      --radius: 14px;
-      --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --warn-solid: #e11d48;
+      --radius: 16px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", Roboto, Arial, sans-serif;
-      background: linear-gradient(180deg, #eef2f6 0%, #f8fafc 100%);
+      background: var(--bg-grad);
       color: var(--text);
       line-height: 1.45;
       display: flex;
@@ -60,215 +60,305 @@
     .tabular { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
-    /* Header */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .anim-in { animation: fadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Premium Header */
     .app-header {
-      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      background:
+        radial-gradient(600px 180px at 85% -20%, rgba(45, 212, 191, 0.28), transparent 70%),
+        linear-gradient(135deg, #0b1220 0%, #0f172a 48%, #115e59 100%);
       color: #fff;
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 8px 24px rgba(11, 18, 32, 0.24);
       padding-top: env(safe-area-inset-top);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .container { max-width: 1220px; margin: 0 auto; padding: 0 16px; width: 100%; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 16px; width: 100%; }
     .header-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 0 10px;
+      padding: 13px 0 11px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.28), rgba(13, 148, 136, 0.14));
+      border: 1px solid rgba(94, 234, 212, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #5eead4;
       flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
     }
-    .brand h1 { font-size: 16px; font-weight: 700; line-height: 1.25; }
-    .brand p { font-size: 11.5px; color: #ccfbf1; margin-top: 2px; }
+    .brand h1 { font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+    .brand p { font-size: 11.5px; color: #ccfbf1; opacity: 0.9; margin-top: 2px; }
     .header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
     .lang-toggle {
       display: inline-flex;
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       padding: 2px;
+      backdrop-filter: blur(8px);
     }
     .lang-btn {
       border: none;
       background: transparent;
-      color: #e2e8f0;
+      color: #cbd5e1;
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 140ms;
+      transition: all 150ms;
     }
-    .lang-btn.active { background: #fff; color: #0f172a; }
+    .lang-btn.active { background: #fff; color: #0f172a; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.42);
+      color: #e2e8f0;
+      cursor: pointer;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #94a3b8;
+    }
+    .sync-pill.live { background: rgba(16, 185, 129, 0.24); border-color: rgba(110, 231, 183, 0.5); color: #ecfdf5; }
+    .sync-pill.live .sync-dot { background: #34d399; animation: pulseDot 2s infinite; }
+    .sync-pill.err { background: rgba(225, 29, 72, 0.32); border-color: rgba(253, 164, 175, 0.55); color: #ffe4e6; }
+    .sync-pill.err .sync-dot { background: #fb7185; }
 
     .lock-btn {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       border-radius: 999px;
-      padding: 4px 11px;
+      padding: 5px 12px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
       color: #f8fafc;
       white-space: nowrap;
+      transition: all 150ms;
     }
     .lock-btn.unlocked { background: rgba(16, 185, 129, 0.28); border-color: rgba(110, 231, 183, 0.55); color: #ecfdf5; }
-    .lock-btn:hover { background: rgba(255, 255, 255, 0.24); }
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(15, 23, 42, 0.35);
-      color: #e2e8f0;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .sync-pill.live { background: rgba(16, 185, 129, 0.28); border-color: rgba(110, 231, 183, 0.55); color: #ecfdf5; }
-    .sync-pill.err { background: rgba(225, 29, 72, 0.35); border-color: rgba(253, 164, 175, 0.6); color: #ffe4e6; }
-    .sync-card {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-    }
-    .sync-card h3 { font-size: 14px; font-weight: 700; color: #0c4a6e; margin-bottom: 4px; }
-    .sync-card p { font-size: 12px; color: #0369a1; margin-bottom: 10px; line-height: 1.5; }
+    .lock-btn:hover { background: rgba(255, 255, 255, 0.22); }
 
     .install-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: #f59e0b;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
       color: #0f172a;
       border: none;
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
     }
 
-    .nav-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
-    .nav-tabs::-webkit-scrollbar { display: none; }
+    /* Desktop Top Tabs */
+    .nav-tabs {
+      display: none;
+      gap: 6px;
+      padding-bottom: 11px;
+    }
+    @media (min-width: 720px) { .nav-tabs { display: flex; } }
     .tab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      border: none;
-      border-radius: 9px;
-      padding: 8px 13px;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 8px 14px;
       font-size: 13px;
-      font-weight: 500;
-      color: #e2e8f0;
+      font-weight: 600;
+      color: #cbd5e1;
       background: transparent;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 140ms, color 140ms;
+      transition: all 150ms;
     }
-    .tab-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
-    .tab-btn.active { background: #fff; color: #0f172a; font-weight: 700; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .tab-btn.active {
+      background: #fff;
+      color: #0f172a;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
     .badge-count {
       background: rgba(15, 23, 42, 0.45);
       color: #f8fafc;
       border-radius: 999px;
       font-size: 11px;
       padding: 1px 7px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .tab-btn.active .badge-count { background: #e2e8f0; color: #0f172a; }
 
-    main { flex: 1; padding: 18px 0 36px; }
+    /* Mobile Bottom Floating Nav */
+    .mobile-nav {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      z-index: 40;
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 12px 30px rgba(11, 18, 32, 0.36);
+    }
+    @media (min-width: 720px) { .mobile-nav { display: none; } }
+    .m-tab-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      border-radius: 12px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 140ms;
+    }
+    .m-tab-btn.active {
+      background: rgba(45, 212, 191, 0.18);
+      color: #5eead4;
+    }
+
+    main { flex: 1; padding: 20px 0 96px; }
+    @media (min-width: 720px) { main { padding: 22px 0 42px; } }
     .stack { display: flex; flex-direction: column; gap: 16px; }
 
+    /* Warning Banner */
     .warning-banner {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
+      background: linear-gradient(90deg, #fff1f2 0%, #ffe4e6 100%);
+      border: 1px solid #fda4af;
       color: #881337;
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 13px 15px;
       display: flex;
       align-items: flex-start;
       gap: 10px;
       font-size: 13px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08);
     }
     .warning-banner svg { color: #e11d48; flex-shrink: 0; margin-top: 2px; }
 
+    /* Cards & Layout */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-md);
       overflow: hidden;
     }
-    .card-pad { padding: 16px 18px; }
+    .card-pad { padding: 18px 20px; }
     .card-head {
-      padding: 13px 16px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      background: #fcfdfd;
+      gap: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     }
-    .card-head h2 { font-size: 14.5px; font-weight: 700; }
-    .card-head p { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+    .card-head h2 { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .card-head p { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    /* Premium KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 15px;
-      box-shadow: var(--shadow);
-      border-top: 3px solid #0d9488;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: transform 160ms, box-shadow 160ms;
     }
-    .kpi.ok { border-top-color: #10b981; }
-    .kpi.inc { border-top-color: #f59e0b; }
-    .kpi.warn { border-top-color: #e11d48; }
-    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3.5px;
+      background: linear-gradient(90deg, #0d9488, #2dd4bf);
+    }
+    .kpi.ok::before { background: linear-gradient(90deg, #059669, #34d399); }
+    .kpi.inc::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .kpi.warn::before { background: linear-gradient(90deg, #e11d48, #fb7185); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-ico {
+      width: 30px; height: 30px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--teal-soft); color: var(--teal-dark);
+    }
+    .kpi.ok .kpi-ico { background: var(--ok-bg); color: var(--ok-text); }
+    .kpi.inc .kpi-ico { background: var(--soon-bg); color: var(--soon-text); }
+    .kpi.warn .kpi-ico { background: var(--warn-bg); color: var(--warn-text); }
+    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 8px; line-height: 1.05; letter-spacing: -0.02em; }
     .kpi.ok .kpi-val { color: var(--ok-text); }
-    .kpi.inc .kpi-val { color: var(--inc-text); }
+    .kpi.inc .kpi-val { color: var(--soon-text); }
     .kpi.warn .kpi-val { color: var(--warn-text); }
-    .kpi-val { font-size: 26px; font-weight: 800; margin-top: 5px; line-height: 1.1; }
-    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
     .dash-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-    @media (min-width: 1060px) { .dash-grid { grid-template-columns: 1.75fr 1fr; } }
+    @media (min-width: 1080px) { .dash-grid { grid-template-columns: 1.8fr 1fr; } }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
     @media (min-width: 900px) { .form-grid { grid-template-columns: 7fr 5fr; } }
 
     .empty-bar {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+      border: 1px solid #99f6e4;
       border-radius: var(--radius);
-      padding: 13px 15px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -276,108 +366,133 @@
       gap: 12px;
       font-size: 13px;
       color: #134e4a;
+      box-shadow: var(--shadow-sm);
     }
     .empty-bar p { font-size: 12px; color: #0f766e; margin-top: 2px; }
 
-    /* New compact Zone Flow Cards: Banglabazar -> 1. Shawn 2. Rana */
-    .zone-flow-list { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; }
+    /* Filter Chips inside Zone Card Header */
+    .chip-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 11px 16px 0;
+    }
+    .f-chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 140ms;
+    }
+    .f-chip.active { background: #0f172a; border-color: #0f172a; color: #fff; }
+
+    /* Premium Zone Flow Cards with 90-day Progress Bar */
+    .zone-flow-list { display: flex; flex-direction: column; gap: 11px; padding: 14px 16px 16px; }
     .zone-flow-card {
       background: #fff;
       border: 1px solid var(--border);
-      border-left: 4px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-left: 4.5px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: box-shadow 160ms, transform 160ms, border-color 160ms;
+    }
+    .zone-flow-card:hover { box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); transform: translateY(-1px); }
+    .zone-flow-card.st-ok { border-left-color: var(--ok-solid); }
+    .zone-flow-card.st-soon { border-left-color: var(--soon-solid); background: linear-gradient(135deg, #fffdf4 0%, #ffffff 60%); }
+    .zone-flow-card.st-warn { border-left-color: var(--warn-solid); background: linear-gradient(135deg, #fff5f6 0%, #ffffff 60%); border-color: #fecdd3; }
+
+    .flow-head-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      transition: box-shadow 140ms, transform 140ms;
-    }
-    .zone-flow-card:hover { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
-    .zone-flow-card.st-ok { border-left-color: #10b981; }
-    .zone-flow-card.st-soon { border-left-color: #f59e0b; background: #fffdf5; }
-    .zone-flow-card.st-warn { border-left-color: #e11d48; background: #fff5f6; }
-
-    .flow-main {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 10px;
-      flex: 1;
-      min-width: 240px;
+      gap: 8px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed #e2e8f0;
     }
     .flow-zone {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       color: #0f172a;
-      letter-spacing: -0.01em;
-    }
-    .flow-arrow {
-      font-size: 15px;
-      font-weight: 700;
-      color: #0d9488;
-      user-select: none;
+      letter-spacing: -0.015em;
     }
     .flow-holders {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
+    @media (max-width: 480px) {
+      .flow-holders { grid-template-columns: 1fr; }
+    }
+
     .holder-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 12px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      font-size: 13px;
-      font-weight: 700;
-      color: #0f172a;
+      width: 100%;
     }
-    .holder-chip.empty { color: #94a3b8; font-weight: 500; font-style: italic; }
-    .holder-chip.overdue { background: #ffe4e6; border-color: #fda4af; color: #9f1239; }
-    .holder-chip.soon { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+    .holder-chip.empty { flex-direction: row; align-items: center; color: #94a3b8; font-style: italic; font-size: 12.5px; }
+    .holder-chip.overdue { background: #fff1f2; border-color: #fda4af; }
+    .holder-chip.soon { background: #fffbeb; border-color: #fcd34d; }
+    .holder-top { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: #0f172a; }
+    .holder-chip.overdue .holder-top { color: #9f1239; }
+    .holder-chip.soon .holder-top { color: #92400e; }
     .holder-num {
-      width: 19px;
-      height: 19px;
-      border-radius: 999px;
-      background: #0f172a;
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 20px; height: 20px; border-radius: 999px;
+      background: #0f172a; color: #fff;
+      font-size: 10.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .holder-chip.overdue .holder-num { background: #e11d48; }
     .holder-chip.soon .holder-num { background: #d97706; }
     .chip-days {
+      margin-left: auto;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 1px 6px;
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.07);
       color: #334155;
+      white-space: nowrap;
     }
     .holder-chip.overdue .chip-days { background: #e11d48; color: #fff; }
     .holder-chip.soon .chip-days { background: #d97706; color: #fff; }
 
-    .flow-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+    /* 90-day progress track */
+    .prog-track {
+      height: 5px;
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
     }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #0d9488);
+      transition: width 300ms ease;
+    }
+    .holder-chip.soon .prog-fill { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .holder-chip.overdue .prog-fill { background: linear-gradient(90deg, #e11d48, #f43f5e); }
+
+    .flow-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     /* Tables */
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
     th {
-      background: var(--surface-muted);
+      background: var(--surface-soft);
       color: #475569;
       font-weight: 700;
       font-size: 11.5px;
@@ -389,16 +504,16 @@
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: #f8fafc; }
     tfoot td {
-      background: var(--surface-muted);
+      background: var(--surface-soft);
       border-top: 1px solid var(--border);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 12px;
       padding: 10px 12px;
     }
     .center { text-align: center; }
     .nowrap { white-space: nowrap; }
     .muted { color: #94a3b8; font-style: italic; font-weight: 400; }
-    .small { font-size: 11.5px; color: var(--text-muted); }
+    .small { font-size: 11.5px; color: var(--muted); }
 
     .pill {
       display: inline-flex;
@@ -406,68 +521,56 @@
       gap: 4px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 3px 9px;
       white-space: nowrap;
       border: 1px solid transparent;
     }
     .pill-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
     .pill-warn { background: #ffe4e6; color: var(--warn-text); border-color: var(--warn-border); }
-    .pill-inc { background: var(--inc-bg); color: var(--inc-text); border-color: var(--inc-border); }
+    .pill-inc { background: var(--soon-bg); color: var(--soon-text); border-color: var(--soon-border); }
     .pill-none { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
-    .pill-slot1 { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); border-radius: 7px; }
-    .pill-slot2 { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-border); border-radius: 7px; }
+    .pill-slot1 { background: var(--teal-soft); color: var(--teal-dark); border-color: var(--teal-border); border-radius: 7px; }
+    .pill-slot2 { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; border-radius: 7px; }
     .zone-tags { display: flex; flex-wrap: wrap; gap: 4px; }
     .zone-tag {
       font-size: 10.5px;
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 6px;
-      background: var(--accent-soft);
-      color: #0f766e;
-      border: 1px solid var(--accent-border);
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
       white-space: nowrap;
     }
     .zone-tag.overdue { background: #ffe4e6; color: var(--warn-text); border-color: var(--warn-border); }
     .count-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 24px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--accent-soft);
-      color: #0f766e;
-      border: 1px solid var(--accent-border);
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 22px; padding: 0 6px; border-radius: 6px;
+      font-size: 11.5px; font-weight: 800;
+      background: var(--teal-soft); color: var(--teal-dark); border: 1px solid var(--teal-border);
     }
 
+    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border-radius: 9px;
-      padding: 8px 13px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      color: var(--text);
-      transition: background 140ms, border-color 140ms;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border-radius: 10px; padding: 8px 13px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--border-strong); background: #fff; color: var(--text);
+      transition: all 140ms; white-space: nowrap;
     }
-    .btn:hover { background: #f8fafc; }
-    .btn-primary { background: #0f766e; border-color: #0f766e; color: #fff; }
-    .btn-primary:hover { background: #115e59; }
+    .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      border-color: #0f766e; color: #fff;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
     .btn-danger { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
     .btn-danger:hover { background: #ffe4e6; }
     .btn-danger-solid { background: #e11d48; border-color: #e11d48; color: #fff; }
-    .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 7px; }
+    .btn-sm { padding: 5px 11px; font-size: 11.5px; border-radius: 8px; }
 
+    /* Forms */
     .field { margin-bottom: 14px; }
     .field label, .field-label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
     .input-row { display: flex; gap: 8px; }
@@ -476,50 +579,33 @@
     @media (min-width: 600px) { .two-col { grid-template-columns: 1fr 1fr; } }
 
     input[type="text"], input[type="password"], input[type="datetime-local"], select {
-      width: 100%;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 13.5px;
-      color: var(--text);
-      background: #fff;
-      outline: none;
+      width: 100%; border: 1px solid var(--border-strong); border-radius: 10px;
+      padding: 9px 11px; font-size: 13.5px; color: var(--text); background: #fff; outline: none;
     }
-    input:focus, select:focus { border-color: #0f766e; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14); }
+    input:focus, select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14); }
 
     .slot-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .choice-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      color: #475569;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border-strong); background: #fff; color: #475569; cursor: pointer;
     }
-    .choice-btn.active-s1 { border: 2px solid #0d9488; background: var(--accent-soft); color: #0f766e; font-weight: 700; }
-    .choice-btn.active-s2 { border: 2px solid #0f172a; background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    .choice-btn.active-s1 { border: 2px solid #0d9488; background: var(--teal-soft); color: #0f766e; font-weight: 800; }
+    .choice-btn.active-s2 { border: 2px solid #0f172a; background: #f1f5f9; color: #0f172a; font-weight: 800; }
 
-    .preview-box {
-      border-radius: 10px;
-      padding: 11px 13px;
-      font-size: 12.5px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
+    .preview-box { border-radius: 11px; padding: 12px 14px; font-size: 13px; margin-bottom: 14px; border: 1px solid var(--border); }
     .preview-ok { background: var(--ok-bg); border-color: var(--ok-border); color: #065f46; }
     .preview-warn { background: var(--warn-bg); border-color: var(--warn-border); color: #9f1239; }
 
-    .snapshot-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 13px; gap: 8px; }
-    .snapshot-head { border-bottom: 1px solid var(--border); padding-bottom: 9px; margin-bottom: 4px; font-weight: 700; }
+    .snapshot-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13px; gap: 8px; }
+    .snapshot-head { border-bottom: 1px solid var(--border); padding-bottom: 9px; margin-bottom: 4px; font-weight: 800; }
 
-    .dark-card { background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color: #e2e8f0; border-radius: var(--radius); padding: 16px 18px; }
-    .dark-card h3 { color: #5eead4; font-size: 13.5px; margin-bottom: 8px; }
+    .dark-card {
+      background: linear-gradient(135deg, #0b1220 0%, #115e59 100%);
+      color: #e2e8f0; border-radius: var(--radius); padding: 16px 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .dark-card h3 { color: #5eead4; font-size: 13.5px; margin-bottom: 8px; font-weight: 800; }
     .dark-card ul { padding-left: 18px; font-size: 12.5px; color: #e2e8f0; display: flex; flex-direction: column; gap: 5px; }
 
     .filter-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
@@ -527,82 +613,120 @@
     @media (min-width: 1024px) { .filter-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; } }
 
     .edit-row { display: flex; align-items: center; gap: 8px; }
-    .edit-tag { width: 58px; font-size: 11.5px; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
-    .rule-list { list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 13px; color: #334155; }
-    .rule-list li { display: flex; gap: 10px; align-items: flex-start; }
-    .rule-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: #0f766e;
-      color: #fff;
-      font-size: 11.5px;
+    .edit-tag { width: 58px; font-size: 11.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+    .holder-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .pin-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.06);
+      color: #334155;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 6px;
+      padding: 1px 6px;
       font-weight: 700;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .phone-link {
+      color: var(--teal-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .phone-link:hover { text-decoration: underline; }
+    .cust-meta-inline {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
+      gap: 5px;
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--muted);
     }
-    .rule-num.amber { background: #d97706; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(15, 23, 42, 0.52);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-box {
-      background: #fff;
-      border-radius: 16px;
-      max-width: 390px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
-    }
-    .modal-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-    .modal-box p { font-size: 12.5px; color: #475569; line-height: 1.5; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-    .pass-err { color: #be123c; font-size: 12px; font-weight: 600; margin-top: 6px; }
-
-    .toast-wrap {
-      position: fixed;
-      bottom: 18px;
-      right: 16px;
-      z-index: 70;
+    .cust-edit-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: 320px;
-      pointer-events: none;
     }
-    .toast {
-      pointer-events: auto;
-      background: #0f172a;
-      color: #fff;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 12.5px;
-      font-weight: 600;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    .cust-edit-card .edit-row { gap: 8px; }
+    .cust-edit-sub {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
     }
-    .toast.warn { background: #be123c; }
-    .toast.err { background: #be123c; }
-    .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    @media (max-width: 420px) { .cust-edit-sub { grid-template-columns: 1fr; } }
+    .cust-edit-field { display: flex; flex-direction: column; gap: 3px; }
+    .cust-edit-field label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+    .rule-list { list-style: none; display: flex; flex-direction: column; gap: 11px; font-size: 13px; color: #334155; }
+    .rule-list li { display: flex; gap: 10px; align-items: flex-start; }
+    .rule-num {
+      width: 22px; height: 22px; border-radius: 999px; background: var(--teal-dark); color: #fff;
+      font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .rule-num.amber { background: #d97706; }
+
+    .sync-card {
+      margin-top: 16px; padding: 15px; border-radius: 13px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #f0fdfa 100%);
+      border: 1px solid #bae6fd;
+    }
+    .sync-card h3 { font-size: 14px; font-weight: 800; color: #0c4a6e; margin-bottom: 4px; }
+    .sync-card p { font-size: 12px; color: #0369a1; margin-bottom: 10px; line-height: 1.5; }
+
     .install-card {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: #134e4a;
-      margin-top: 14px;
-      line-height: 1.55;
+      background: var(--teal-soft); border: 1px solid var(--teal-border);
+      border-radius: 12px; padding: 12px 14px; font-size: 12.5px; color: #134e4a;
+      margin-top: 14px; line-height: 1.55;
     }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(11, 18, 32, 0.58); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 18px; max-width: 390px; width: 100%; padding: 22px;
+      box-shadow: 0 24px 48px rgba(11, 18, 32, 0.3);
+      animation: fadeUp 180ms ease-out;
+    }
+    .modal-box h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 6px; }
+    .modal-box p { font-size: 12.5px; color: #475569; line-height: 1.5; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .pass-err { color: #be123c; font-size: 12px; font-weight: 700; margin-top: 6px; }
+
+    .toast-wrap {
+      position: fixed; bottom: 82px; right: 16px; z-index: 70;
+      display: flex; flex-direction: column; gap: 8px; max-width: 320px; pointer-events: none;
+    }
+    @media (min-width: 720px) { .toast-wrap { bottom: 20px; } }
+    .toast {
+      pointer-events: auto; background: #0f172a; color: #fff;
+      border-radius: 12px; padding: 11px 15px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+      animation: fadeUp 180ms ease-out;
+    }
+    .toast.warn, .toast.err { background: #be123c; }
+    .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -611,7 +735,7 @@
       <div class="header-top">
         <div class="brand">
           <div class="brand-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
           </div>
           <div>
             <h1 id="t-app-title">কাস্টোডিয়ান কী ট্র্যাকার</h1>
@@ -623,7 +747,7 @@
             <button type="button" data-lang="bn" class="lang-btn active">বাংলা</button>
             <button type="button" data-lang="en" class="lang-btn">EN</button>
           </div>
-          <button type="button" id="btn-sync-pill" class="sync-pill hidden" title="Sync now">⟳ অফলাইন</button>
+          <button type="button" id="btn-sync-pill" class="sync-pill hidden" title="Sync now"><span class="sync-dot"></span><span id="sync-pill-txt">অফলাইন</span></button>
           <button type="button" id="btn-lock-toggle" class="lock-btn">🔒 লক করা</button>
           <button type="button" id="btn-install-app" class="install-btn hidden">ইনস্টল</button>
         </div>
@@ -639,32 +763,43 @@
   </header>
 
   <main class="container">
-    <!-- Dynamic Warning Banner -->
     <div id="warning-banner" class="warning-banner hidden">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
       <div><strong id="t-alert-prefix">সতর্কতা:</strong> <span id="warning-banner-text"></span></div>
     </div>
 
     <!-- TAB 1: DASHBOARD -->
-    <section id="tab-dashboard" class="stack">
+    <section id="tab-dashboard" class="stack anim-in">
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-label" id="t-kpi-total-lbl">মোট চাবির দায়িত্ব</div>
+          <div class="kpi-top">
+            <div class="kpi-label" id="t-kpi-total-lbl">মোট চাবির দায়িত্ব</div>
+            <div class="kpi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+          </div>
           <div id="kpi-total" class="kpi-val tabular">12</div>
           <div class="kpi-sub" id="t-kpi-total-sub">৬ জোন × ২ জন কাস্টোডিয়ান</div>
         </div>
         <div class="kpi ok">
-          <div class="kpi-label" id="t-kpi-ok-lbl">স্বাভাবিক (&lt; ৭৫ দিন)</div>
+          <div class="kpi-top">
+            <div class="kpi-label" id="t-kpi-ok-lbl">স্বাভাবিক (&lt; ৭৫ দিন)</div>
+            <div class="kpi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          </div>
           <div id="kpi-ok" class="kpi-val tabular">0</div>
           <div class="kpi-sub" id="t-kpi-ok-sub">মেয়াদের ভেতরে রয়েছে</div>
         </div>
         <div class="kpi inc">
-          <div class="kpi-label" id="t-kpi-soon-lbl">শীঘ্রই বদলাতে হবে</div>
+          <div class="kpi-top">
+            <div class="kpi-label" id="t-kpi-soon-lbl">শীঘ্রই বদলাতে হবে</div>
+            <div class="kpi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          </div>
           <div id="kpi-soon" class="kpi-val tabular">0</div>
           <div class="kpi-sub" id="t-kpi-soon-sub">৭৫–৮৯ দিন পার হয়েছে</div>
         </div>
         <div class="kpi warn">
-          <div class="kpi-label" id="t-kpi-over-lbl">মেয়াদ শেষ (৯০+ দিন)</div>
+          <div class="kpi-top">
+            <div class="kpi-label" id="t-kpi-over-lbl">মেয়াদ শেষ (৯০+ দিন)</div>
+            <div class="kpi-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+          </div>
           <div id="kpi-overdue" class="kpi-val tabular">0</div>
           <div class="kpi-sub" id="t-kpi-over-sub">অবিলম্বে চাবি পরিবর্তন করুন</div>
         </div>
@@ -673,7 +808,7 @@
       <div id="empty-state-bar" class="empty-bar hidden">
         <div>
           <strong id="t-empty-title">এখনও কোনো চাবির এন্ট্রি যোগ করা হয়নি।</strong>
-          <p id="t-empty-sub">উদাহরণ: Banglabazar ➡️ 1. Shawn  2. Rana — এন্ট্রি দিন অথবা নমুনা ডেটা লোড করুন।</p>
+          <p id="t-empty-sub">উদাহরণ: Banglabazar — 1. Shawn  2. Rana — এন্ট্রি দিন অথবা নমুনা ডেটা লোড করুন।</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" id="btn-load-sample" class="btn">নমুনা ডেটা লোড করুন</button>
@@ -682,19 +817,23 @@
       </div>
 
       <div class="dash-grid">
-        <!-- Zone Flow Cards -->
         <div class="card">
           <div class="card-head">
             <div>
               <h2 id="t-zone-head">ছয় জোনের লাইভ তালিকা</h2>
-              <p id="t-zone-sub">ফরম্যাট: Zone ➡️ 1. Name  2. Name (৯০ দিন হলে অ্যালার্ট)</p>
+              <p id="t-zone-sub">ফরম্যাট: Zone — 1. Name  2. Name (৯০ দিনের প্রগ্রেস বারসহ)</p>
             </div>
             <button type="button" id="btn-quick-entry" class="btn btn-primary btn-sm">+ নতুন হাতবদল</button>
+          </div>
+          <div class="chip-filters" id="zone-status-filters">
+            <button type="button" class="f-chip active" data-zf="all" id="zf-all">সব</button>
+            <button type="button" class="f-chip" data-zf="OK" id="zf-ok">OK</button>
+            <button type="button" class="f-chip" data-zf="SOON" id="zf-soon">শীঘ্রই বদলান</button>
+            <button type="button" class="f-chip" data-zf="ALERT" id="zf-alert">সতর্কতা (৯০+ / একই ব্যক্তি)</button>
           </div>
           <div id="zones-flow-list" class="zone-flow-list"></div>
         </div>
 
-        <!-- Custodian Summary -->
         <div class="card">
           <div class="card-head">
             <div>
@@ -725,12 +864,12 @@
       </div>
     </section>
 
-    <!-- TAB 2: HANDOVER ENTRY FORM -->
-    <section id="tab-entry" class="hidden">
+    <!-- TAB 2: HANDOVER ENTRY -->
+    <section id="tab-entry" class="hidden anim-in">
       <div class="form-grid">
         <div class="card card-pad">
-          <h2 style="font-size:16px; font-weight:700; margin-bottom:4px;" id="t-form-title">চাবি হাতবদল এন্ট্রি ফর্ম</h2>
-          <p class="small" style="margin-bottom:16px;" id="t-form-sub">জোন এবং কাস্টোডিয়ান ১ বা ২ সিলেক্ট করে নতুন নাম দিন।</p>
+          <h2 style="font-size:16.5px; font-weight:800; margin-bottom:4px;" id="t-form-title">চাবি হাতবদল এন্ট্রি ফর্ম</h2>
+          <p class="small" style="margin-bottom:16px;" id="t-form-sub">জোন এবং ১ বা ২ নম্বর কাস্টোডিয়ান সিলেক্ট করে নতুন নাম দিন।</p>
 
           <form id="handover-form">
             <div class="field">
@@ -758,7 +897,7 @@
 
             <div class="two-col field">
               <div>
-                <label for="f-new-holder" id="t-lbl-new">নতুন হোল্ডার (কাকে চাবি দেওয়া হলো)</label>
+                <label for="f-new-holder" id="t-lbl-new">নতুন হোল্ডার (কাকে দেওয়া হলো)</label>
                 <select id="f-new-holder" required></select>
               </div>
               <div>
@@ -786,7 +925,7 @@
 
         <div class="stack">
           <div class="card card-pad">
-            <h3 style="font-size:14px; font-weight:700; margin-bottom:8px;" id="t-snap-title">নির্বাচিত জোনের বর্তমান অবস্থা</h3>
+            <h3 style="font-size:14.5px; font-weight:800; margin-bottom:8px;" id="t-snap-title">নির্বাচিত জোনের বর্তমান অবস্থা</h3>
             <div id="form-zone-snapshot"></div>
           </div>
 
@@ -799,12 +938,12 @@
     </section>
 
     <!-- TAB 3: FULL LOG -->
-    <section id="tab-log" class="hidden">
+    <section id="tab-log" class="hidden anim-in">
       <div class="card card-pad">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
           <div>
-            <h2 style="font-size:16px; font-weight:700;" id="t-log-title">পুরো চাবি হাতবদল লগ</h2>
-            <p class="small" id="t-log-sub">স্থায়ী এপেন্ড-অনলি রেকর্ড — সব ডেটা আপনার ডিভাইসেই অফলাইনে সংরক্ষিত থাকে</p>
+            <h2 style="font-size:16.5px; font-weight:800;" id="t-log-title">পুরো চাবি হাতবদল লগ</h2>
+            <p class="small" id="t-log-sub">স্থায়ী এপেন্ড-অনলি রেকর্ড — ক্লাউড সিংক চালু থাকলে সব ডিভাইসে এক থাকে</p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
             <button type="button" id="btn-export-csv" class="btn btn-sm">CSV ডাউনলোড</button>
@@ -825,14 +964,14 @@
           <button type="button" id="btn-toggle-order" class="btn"><span id="order-label">নতুন এন্ট্রি আগে</span></button>
         </div>
 
-        <div class="table-wrap" style="border:1px solid var(--border); border-radius:10px;">
+        <div class="table-wrap" style="border:1px solid var(--border); border-radius:12px;">
           <table style="min-width: 700px;">
             <thead>
               <tr>
                 <th style="width:44px;">#</th>
                 <th id="t-log-th-dt">Date &amp; Time</th>
                 <th id="t-log-th-zone">Zone</th>
-                <th id="t-log-th-slot">কাস্টোডিয়ান</th>
+                <th id="t-log-th-slot">স্লট</th>
                 <th id="t-log-th-new">নতুন হোল্ডার</th>
                 <th id="t-log-th-prev">আগের হোল্ডার</th>
                 <th id="t-log-th-note">Note</th>
@@ -845,20 +984,20 @@
       </div>
     </section>
 
-    <!-- TAB 4: LISTS, RULES & PASSWORD -->
-    <section id="tab-lists" class="hidden">
+    <!-- TAB 4: LISTS, SYNC, RULES & PASSWORD -->
+    <section id="tab-lists" class="hidden anim-in">
       <div class="form-grid">
         <div class="card card-pad">
-          <h2 style="font-size:16px; font-weight:700; margin-bottom:4px;" id="t-lists-title">Lists — জোন ও কাস্টোডিয়ানের নাম সম্পাদনা</h2>
+          <h2 style="font-size:16.5px; font-weight:800; margin-bottom:4px;" id="t-lists-title">Lists — জোন ও কাস্টোডিয়ানের নাম সম্পাদনা</h2>
           <p class="small" style="margin-bottom:16px;" id="t-lists-sub">Zone 1-6 (যেমন: Banglabazar) ও Custodian 1-12 (যেমন: Shawn, Rana) এর আসল নাম লিখুন।</p>
 
           <form id="lists-form" class="stack">
             <div>
-              <div class="small" style="font-weight:700; text-transform:uppercase; margin-bottom:8px;" id="t-zones-list-lbl">জোন তালিকা (৬টি)</div>
+              <div class="small" style="font-weight:800; text-transform:uppercase; margin-bottom:8px;" id="t-zones-list-lbl">জোন তালিকা (৬টি)</div>
               <div id="edit-zones-grid" class="two-col"></div>
             </div>
             <div>
-              <div class="small" style="font-weight:700; text-transform:uppercase; margin-bottom:8px;" id="t-custs-list-lbl">কাস্টোডিয়ান তালিকা (১২ জন)</div>
+              <div class="small" style="font-weight:800; text-transform:uppercase; margin-bottom:8px;" id="t-custs-list-lbl">কাস্টোডিয়ান তালিকা (১২ জন)</div>
               <div id="edit-custodians-grid" class="two-col"></div>
             </div>
             <div class="form-actions" style="border-top:1px solid var(--border); padding-top:12px;">
@@ -869,7 +1008,7 @@
         </div>
 
         <div class="card card-pad">
-          <h2 style="font-size:15px; font-weight:700; margin-bottom:12px;" id="t-rules-title">ব্যবহারের নিয়ম</h2>
+          <h2 style="font-size:15.5px; font-weight:800; margin-bottom:12px;" id="t-rules-title">ব্যবহারের নিয়ম</h2>
           <ol class="rule-list" id="t-rules-full-list"></ol>
 
           <div class="install-card" id="t-update-card"></div>
@@ -879,18 +1018,19 @@
             <p id="t-sync-sub">ফ্রি Firebase Realtime Database URL নিচে পেস্ট করে সেভ করলেই এক ডিভাইসে এন্ট্রি দিলে অন্য সব ডিভাইসে অটোমেটিক আপডেট হবে।</p>
             <form id="sync-config-form" class="stack" style="gap:8px;">
               <input type="text" id="sync-url-input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
-              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
                 <button type="submit" class="btn btn-primary btn-sm" id="btn-sync-save">সিংক চালু / সেভ</button>
-                <button type="button" class="btn btn-sm" id="btn-sync-now">এখনই সিংক</button>
+                <button type="button" class="btn btn-sm" id="btn-sync-pull">↓ ক্লাউড থেকে নিন</button>
+                <button type="button" class="btn btn-sm" id="btn-sync-push">↑ ক্লাউডে পাঠান</button>
                 <button type="button" class="btn btn-danger btn-sm" id="btn-sync-disconnect">বিচ্ছিন্ন</button>
               </div>
-              <div id="sync-status-msg" class="small" style="font-weight:600; color:#0c4a6e;"></div>
+              <div id="sync-status-msg" class="small" style="font-weight:700; color:#0c4a6e;"></div>
             </form>
           </div>
 
           <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-            <h3 style="font-size:14px; font-weight:700; margin-bottom:6px;" id="t-pw-title">পাসওয়ার্ড পরিবর্তন (সুরক্ষা)</h3>
-            <p class="small" style="margin-bottom:10px;" id="t-pw-sub">কোনো পরিবর্তন করতে পাসওয়ার্ড লাগবে। ডিফল্ট পাসওয়ার্ড: <strong>1234</strong></p>
+            <h3 style="font-size:14.5px; font-weight:800; margin-bottom:6px;" id="t-pw-title">পাসওয়ার্ড পরিবর্তন (একক শেয়ার্ড পাসওয়ার্ড)</h3>
+            <p class="small" style="margin-bottom:10px;" id="t-pw-sub">কোনো পরিবর্তন করতে পাসওয়ার্ড লাগবে। ডিফল্ট: <strong>1234</strong></p>
             <form id="password-change-form" class="stack" style="gap:8px;">
               <input type="password" id="cp-current" placeholder="বর্তমান পাসওয়ার্ড" autocomplete="current-password" required />
               <input type="password" id="cp-new" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)" autocomplete="new-password" minlength="4" required />
@@ -902,6 +1042,26 @@
       </div>
     </section>
   </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="m-tab-btn active" data-tab="dashboard">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span id="mtab-dash">ড্যাশবোর্ড</span>
+    </button>
+    <button type="button" class="m-tab-btn" data-tab="entry">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+      <span id="mtab-entry">হাতবদল</span>
+    </button>
+    <button type="button" class="m-tab-btn" data-tab="log">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+      <span id="mtab-log">লগ</span>
+    </button>
+    <button type="button" class="m-tab-btn" data-tab="lists">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span id="mtab-lists">সেটিংস</span>
+    </button>
+  </nav>
 
   <!-- Clear Confirmation Modal -->
   <div id="clear-modal" class="modal-backdrop hidden">
@@ -915,7 +1075,7 @@
     </div>
   </div>
 
-  <!-- Password Unlock Modal -->
+  <!-- Password Modal -->
   <div id="auth-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <h3 id="t-auth-title">পাসওয়ার্ড দিন</h3>
@@ -939,9 +1099,6 @@
       const PASS_STORAGE_KEY = 'custodian_key_tracker_pass_v1';
       const LANG_KEY = 'custodian_key_tracker_lang_v1';
       const SYNC_URL_KEY = 'custodian_key_tracker_sync_url_v1';
-      let syncUrl = (() => { try { return localStorage.getItem(SYNC_URL_KEY) || ''; } catch (e) { return ''; } })();
-      let syncTimer = null;
-      let isSyncing = false;
       const MAX_DAYS = 90;
       const WARN_DAYS = 75;
       const MS_PER_DAY = 1000 * 60 * 60 * 24;
@@ -950,257 +1107,146 @@
         bn: {
           title: 'কাস্টোডিয়ান কী ট্র্যাকার',
           sub: 'প্রতিটি জোনে ২ জন কাস্টোডিয়ান • ৯০ দিনের রোটেশন অ্যালার্ট',
-          locked: '🔒 লক করা',
-          unlocked: '🔓 আনলকড',
-          install: 'ইনস্টল',
-          tabDash: 'ড্যাশবোর্ড',
-          tabEntry: 'হাতবদল এন্ট্রি',
-          tabLog: 'পুরো লগ',
-          tabLists: 'তালিকা ও নিয়ম',
+          locked: '🔒 লক করা', unlocked: '🔓 আনলকড', install: 'ইনস্টল',
+          tabDash: 'ড্যাশবোর্ড', tabEntry: 'হাতবদল এন্ট্রি', tabLog: 'পুরো লগ', tabLists: 'তালিকা ও নিয়ম',
+          mtabDash: 'ড্যাশবোর্ড', mtabEntry: 'হাতবদল', mtabLog: 'লগ', mtabLists: 'সেটিংস',
           alertPrefix: 'সতর্কতা:',
-          kpiTotalLbl: 'মোট চাবির দায়িত্ব',
-          kpiTotalSub: '৬ জোন × ২ জন কাস্টোডিয়ান',
-          kpiOkLbl: 'স্বাভাবিক (< ৭৫ দিন)',
-          kpiOkSub: 'মেয়াদের ভেতরে রয়েছে',
-          kpiSoonLbl: 'শীঘ্রই বদলাতে হবে',
-          kpiSoonSub: '৭৫–৮৯ দিন পার হয়েছে',
-          kpiOverLbl: 'মেয়াদ শেষ (৯০+ দিন)',
-          kpiOverSub: 'অবিলম্বে চাবি পরিবর্তন করুন',
+          kpiTotalLbl: 'মোট চাবির দায়িত্ব', kpiTotalSub: '৬ জোন × ২ জন কাস্টোডিয়ান',
+          kpiOkLbl: 'স্বাভাবিক (< ৭৫ দিন)', kpiOkSub: 'মেয়াদের ভেতরে রয়েছে',
+          kpiSoonLbl: 'শীঘ্রই বদলাতে হবে', kpiSoonSub: '৭৫–৮৯ দিন পার হয়েছে',
+          kpiOverLbl: 'মেয়াদ শেষ (৯০+ দিন)', kpiOverSub: 'অবিলম্বে চাবি পরিবর্তন করুন',
           emptyTitle: 'এখনও কোনো চাবির এন্ট্রি যোগ করা হয়নি।',
-          emptySub: 'উদাহরণ: Banglabazar ➡️ 1. Shawn  2. Rana — এন্ট্রি দিন অথবা নমুনা ডেটা লোড করুন।',
-          loadSample: 'নমুনা ডেটা লোড করুন',
-          firstEntry: '+ প্রথম এন্ট্রি',
-          zoneHead: 'ছয় জোনের লাইভ তালিকা',
-          zoneSub: 'ফরম্যাট: Zone ➡️ 1. Name  2. Name (৯০ দিন হলে অ্যালার্ট)',
-          quickEntry: '+ নতুন হাতবদল',
-          handoverBtn: 'হাতবদল',
-          custHead: 'কে কোন জোনের চাবি ক্যারি করছে',
-          custSub: 'কাস্টোডিয়ান অনুযায়ী তালিকা (১২ জন)',
-          custPill: '১২ জন',
-          thCust: 'Custodian',
-          thZoneHeld: 'কোন জোন',
-          thTotal: 'মোট',
-          tfTotal: 'মোট বরাদ্দকৃত চাবি',
-          none: 'নেই',
-          noEntry: 'খালি',
-          days: 'দিন',
-          stOk: 'OK',
-          stSoon: 'শীঘ্রই বদলান',
-          stOver: '⚠ ৯০+ দিন',
-          stSame: '⚠ একই ব্যক্তি',
-          stInc: 'এন্ট্রি বাকি',
-          formTitle: 'চাবি হাতবদল এন্ট্রি ফর্ম',
-          formSub: 'জোন এবং ১ বা ২ নম্বর কাস্টোডিয়ান সিলেক্ট করে নতুন নাম দিন।',
-          lblDt: 'তারিখ ও সময় (Date and Time)',
-          nowBtn: 'এখনকার সময়',
-          lblZone: 'জোন (Zone)',
-          lblSlot: 'কোন কাস্টোডিয়ান',
-          slot1: '1. কাস্টোডিয়ান',
-          slot2: '2. কাস্টোডিয়ান',
-          lblNew: 'নতুন হোল্ডার (কাকে দেওয়া হলো)',
-          lblPrev: 'আগের হোল্ডার',
-          autoBadge: 'স্বয়ংক্রিয়',
-          firstBadge: 'প্রথম এন্ট্রি',
-          prevNone: 'নেই / প্রথম এন্ট্রি',
-          lblNote: 'নোট (ঐচ্ছিক)',
-          notePh: 'যেমন: ৯০ দিন পূর্ণ হওয়ায় পরিবর্তন / প্রাথমিক বরাদ্দ',
-          resetBtn: 'রিসেট',
-          saveEntryBtn: 'লগে সংরক্ষণ করুন',
-          snapTitle: 'নির্বাচিত জোনের বর্তমান অবস্থা',
+          emptySub: 'উদাহরণ: Banglabazar — 1. Shawn  2. Rana — এন্ট্রি দিন অথবা নমুনা ডেটা লোড করুন।',
+          loadSample: 'নমুনা ডেটা লোড করুন', firstEntry: '+ প্রথম এন্ট্রি',
+          zoneHead: 'ছয় জোনের লাইভ তালিকা', zoneSub: 'ফরম্যাট: Zone — 1. Name  2. Name (৯০ দিনের প্রগ্রেস বারসহ)',
+          zfAll: 'সব', zfOk: 'OK', zfSoon: 'শীঘ্রই বদলান', zfAlert: 'সতর্কতা',
+          quickEntry: '+ নতুন হাতবদল', handoverBtn: 'হাতবদল',
+          custHead: 'কে কোন জোনের চাবি ক্যারি করছে', custSub: 'কাস্টোডিয়ান অনুযায়ী তালিকা (১২ জন)', custPill: '১২ জন',
+          thCust: 'Custodian', thZoneHeld: 'কোন জোন', thTotal: 'মোট', tfTotal: 'মোট বরাদ্দকৃত চাবি',
+          none: 'নেই', noEntry: 'খালি', days: 'দিন',
+          stOk: 'OK', stSoon: 'শীঘ্রই বদলান', stOver: '⚠ ৯০+ দিন', stSame: '⚠ একই ব্যক্তি', stInc: 'এন্ট্রি বাকি',
+          formTitle: 'চাবি হাতবদল এন্ট্রি ফর্ম', formSub: 'জোন এবং ১ বা ২ নম্বর কাস্টোডিয়ান সিলেক্ট করে নতুন নাম দিন।',
+          lblDt: 'তারিখ ও সময় (Date and Time)', nowBtn: 'এখনকার সময়',
+          lblZone: 'জোন (Zone)', lblSlot: 'কোন কাস্টোডিয়ান', slot1: '1. কাস্টোডিয়ান', slot2: '2. কাস্টোডিয়ান',
+          lblNew: 'নতুন হোল্ডার (কাকে দেওয়া হলো)', lblPrev: 'আগের হোল্ডার', autoBadge: 'স্বয়ংক্রিয়', firstBadge: 'প্রথম এন্ট্রি', prevNone: 'নেই / প্রথম এন্ট্রি',
+          lblNote: 'নোট (ঐচ্ছিক)', notePh: 'যেমন: ৯০ দিন পূর্ণ হওয়ায় পরিবর্তন / প্রাথমিক বরাদ্দ',
+          resetBtn: 'রিসেট', saveEntryBtn: 'লগে সংরক্ষণ করুন', snapTitle: 'নির্বাচিত জোনের বর্তমান অবস্থা',
           rulesQuickTitle: '৯০ দিন ও ডুয়াল কাস্টোডিয়ান নিয়ম',
           rulesQuick: [
             'প্রতিটি জোনে ২ জন আলাদা কাস্টোডিয়ান পাশাপাশি দেখানো হবে (1 ও 2)।',
             'একই জোনে একই ব্যক্তি দুইবার থাকলে লাল WARNING আসবে।',
-            '৭৫ দিন হলে হলুদ, আর ৯০ দিন পূর্ণ হলে লাল অ্যালার্ট দেখাবে: চাবি পরিবর্তন করুন।',
+            'প্রগ্রেস বার ৭৫ দিনে হলুদ ও ৯০+ দিনে লাল হয়ে চাবি বদলাতে বলবে।',
             'নতুন হাতবদল এন্ট্রি দিলেই দিন গণনা আবার ০ থেকে শুরু হবে।'
           ],
-          logTitle: 'পুরো চাবি হাতবদল লগ',
-          logSub: 'স্থায়ী এপেন্ড-অনলি রেকর্ড — সব ডেটা আপনার ডিভাইসেই অফলাইনে সংরক্ষিত থাকে',
-          csvBtn: 'CSV ডাউনলোড',
-          jsonBtn: 'ব্যাকআপ (JSON)',
-          importBtn: 'রিস্টোর',
-          clearBtn: 'সব মুছুন',
-          searchPh: 'নোট বা নাম খুঁজুন...',
-          allZones: 'সব জোন',
-          allSlots: 'সব এন্ট্রি',
-          allCusts: 'সব কাস্টোডিয়ান',
-          newestFirst: 'নতুন এন্ট্রি আগে',
-          oldestFirst: 'পুরনো এন্ট্রি আগে',
-          thLogDt: 'Date & Time',
-          thLogZone: 'Zone',
-          thLogSlot: 'স্লট',
-          thLogNew: 'নতুন হোল্ডার',
-          thLogPrev: 'আগের হোল্ডার',
-          thLogNote: 'Note',
-          emptyLog: 'এখনও কোনো লগ এন্ট্রি নেই।',
-          noMatchLog: 'ফিল্টারের সাথে মিলে এমন কোনো এন্ট্রি নেই।',
-          listsTitle: 'Lists — জোন ও কাস্টোডিয়ানের নাম সম্পাদনা',
-          listsSub: 'Zone 1-6 (যেমন: Banglabazar) ও Custodian 1-12 (যেমন: Shawn, Rana) এর আসল নাম লিখুন।',
-          zonesListLbl: 'জোন তালিকা (৬টি)',
-          custsListLbl: 'কাস্টোডিয়ান তালিকা (১২ জন)',
-          resetNamesBtn: 'ডিফল্ট নামে ফিরুন',
-          saveNamesBtn: 'নাম সংরক্ষণ করুন',
+          logTitle: 'পুরো চাবি হাতবদল লগ', logSub: 'স্থায়ী এপেন্ড-অনলি রেকর্ড — ক্লাউড সিংক চালু থাকলে সব ডিভাইসে এক থাকে',
+          csvBtn: 'CSV ডাউনলোড', jsonBtn: 'ব্যাকআপ (JSON)', importBtn: 'রিস্টোর', clearBtn: 'সব মুছুন',
+          searchPh: 'নাম, PIN, ফোন বা নোট খুঁজুন...', allZones: 'সব জোন', allSlots: 'সব এন্ট্রি', allCusts: 'সব কাস্টোডিয়ান',
+          newestFirst: 'নতুন এন্ট্রি আগে', oldestFirst: 'পুরনো এন্ট্রি আগে',
+          thLogDt: 'Date & Time', thLogZone: 'Zone', thLogSlot: 'স্লট', thLogNew: 'নতুন হোল্ডার', thLogPrev: 'আগের হোল্ডার', thLogNote: 'Note',
+          emptyLog: 'এখনও কোনো লগ এন্ট্রি নেই।', noMatchLog: 'ফিল্টারের সাথে মিলে এমন কোনো এন্ট্রি নেই।',
+          listsTitle: 'Lists — জোন ও কাস্টোডিয়ান তথ্য সম্পাদনা', listsSub: 'Zone 1-6 এর নাম এবং Custodian 1-12 এর নাম, Employee PIN ও ফোন নাম্বার লিখুন।',
+          pinLbl: 'Employee PIN', phoneLbl: 'ফোন নাম্বার', pinPh: 'যেমন: 1024', phonePh: 'যেমন: 017XXXXXXXX',
+          zonesListLbl: 'জোন তালিকা (৬টি)', custsListLbl: 'কাস্টোডিয়ান তালিকা (১২ জন)', resetNamesBtn: 'ডিফল্ট নামে ফিরুন', saveNamesBtn: 'নাম সংরক্ষণ করুন',
           rulesTitle: 'ব্যবহারের নিয়ম',
           rulesFull: [
             'এই পাতায় Zone 1-6 (যেমন Banglabazar) ও Custodian 1-12 এর আসল নাম লিখুন।',
-            'প্রতিটি জোনে ২ জন কাস্টোডিয়ান থাকবেন: Banglabazar ➡️ 1. Shawn  2. Rana এভাবে দেখাবে।',
+            'প্রতিটি জোনে ২ জন কাস্টোডিয়ান: Banglabazar — 1. Shawn  2. Rana এভাবে দেখাবে।',
             'প্রতিবার হাতবদল হলে ফর্মে জোন ও ১/২ নম্বর স্লট সিলেক্ট করে নতুন নাম দিন।',
-            'ড্যাশবোর্ডের ডানপাশে “কে কোন জোনের চাবি ক্যারি করছে” অংশে প্রতিটি কাস্টোডিয়ানের জোন দেখা যাবে।',
+            'ড্যাশবোর্ডের ডানপাশে “কে কোন জোনের চাবি ক্যারি করছে” দেখা যাবে।',
             '৯০ দিন নিয়ম: ৭৫ দিনে হলুদ ও ৯০ দিন পূর্ণ হলে লাল সতর্কতা দেখাবে।',
             'পুরনো এন্ট্রি মুছবেন না; ভুল হলে নতুন এন্ট্রি দিয়ে সংশোধন করুন।'
           ],
-          updateCard: '<strong>GitHub আপডেট (v7):</strong> নতুন <code>index.html</code> ও <code>sw.js</code> আপলোড করে ইন্টারনেটসহ অ্যাপটি একবার বন্ধ করে খুলুন—আগের ডেটা ও পাসওয়ার্ড অক্ষত থাকবে।',
-          pwTitle: 'পাসওয়ার্ড পরিবর্তন (সুরক্ষা)',
-          pwSub: 'কোনো পরিবর্তন করতে পাসওয়ার্ড লাগবে। ডিফল্ট পাসওয়ার্ড: <strong>1234</strong>',
-          pwCurPh: 'বর্তমান পাসওয়ার্ড',
-          pwNewPh: 'নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)',
-          pwConfPh: 'নতুন পাসওয়ার্ড আবার লিখুন',
-          pwUpdateBtn: 'পাসওয়ার্ড আপডেট করুন',
-          clrTitle: 'সব লগ এন্ট্রি মুছতে চান?',
-          clrDesc: 'এটি করলে সব হাতবদল লগ মুছে যাবে। প্রয়োজনে আগে CSV বা JSON ব্যাকআপ নিয়ে নিন।',
-          cancelBtn: 'বাতিল',
-          confirmClrBtn: 'হ্যাঁ, মুছে ফেলুন',
-          authTitle: 'পাসওয়ার্ড দিন',
-          authDescDef: 'পরিবর্তন করার জন্য অ্যাডমিন পাসওয়ার্ড প্রয়োজন। (ডিফল্ট: <strong>1234</strong>)',
-          authPh: 'পাসওয়ার্ড লিখুন',
-          authErr: 'ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।',
-          authSubmit: 'আনলক করুন',
-          defSuffix: '(ডিফল্ট: <strong>1234</strong>)',
+          updateCard: '<strong>GitHub আপডেট (v10):</strong> নতুন <code>index.html</code> ও <code>sw.js</code> আপলোড করে ইন্টারনেটসহ অ্যাপটি একবার বন্ধ করে খুলুন—আগের ডেটা ও পাসওয়ার্ড অক্ষত থাকবে।',
+          syncTitle: 'অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)',
+          syncSub: 'ফ্রি Firebase Realtime Database URL নিচে বসিয়ে সেভ করলেই সব ডিভাইসে ডেটা ও একক পাসওয়ার্ড অটো-সিংক হবে।',
+          syncSave: 'সিংক চালু / সেভ', syncPull: '↓ ক্লাউড থেকে নিন', syncPush: '↑ ক্লাউডে পাঠান', syncDisc: 'বিচ্ছিন্ন',
+          pwTitle: 'পাসওয়ার্ড পরিবর্তন (একক শেয়ার্ড পাসওয়ার্ড)', pwSub: 'কোনো পরিবর্তন করতে পাসওয়ার্ড লাগবে। ডিফল্ট: <strong>1234</strong>',
+          pwCurPh: 'বর্তমান পাসওয়ার্ড', pwNewPh: 'নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)', pwConfPh: 'নতুন পাসওয়ার্ড আবার লিখুন', pwUpdateBtn: 'পাসওয়ার্ড আপডেট করুন',
+          clrTitle: 'সব লগ এন্ট্রি মুছতে চান?', clrDesc: 'এটি করলে সব হাতবদল লগ মুছে যাবে। প্রয়োজনে আগে CSV বা JSON ব্যাকআপ নিয়ে নিন।',
+          cancelBtn: 'বাতিল', confirmClrBtn: 'হ্যাঁ, মুছে ফেলুন',
+          authTitle: 'পাসওয়ার্ড দিন', authDescDef: 'পরিবর্তন করার জন্য অ্যাডমিন পাসওয়ার্ড প্রয়োজন। (ডিফল্ট: <strong>1234</strong>)',
+          authPh: 'পাসওয়ার্ড লিখুন', authErr: 'ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।', authSubmit: 'আনলক করুন',
           footerCount: (a, b) => `দেখানো হচ্ছে ${a} টি এন্ট্রি (মোট ${b} টি)`
         },
         en: {
           title: 'Custodian Key Tracker',
           sub: '2 Custodians per Zone • 90-Day Rotation Alert',
-          locked: '🔒 Locked',
-          unlocked: '🔓 Unlocked',
-          install: 'Install',
-          tabDash: 'Dashboard',
-          tabEntry: 'Handover',
-          tabLog: 'Full Log',
-          tabLists: 'Lists & Rules',
+          locked: '🔒 Locked', unlocked: '🔓 Unlocked', install: 'Install',
+          tabDash: 'Dashboard', tabEntry: 'Handover', tabLog: 'Full Log', tabLists: 'Lists & Rules',
+          mtabDash: 'Board', mtabEntry: 'Handover', mtabLog: 'Log', mtabLists: 'Settings',
           alertPrefix: 'Alert:',
-          kpiTotalLbl: 'Total Key Slots',
-          kpiTotalSub: '6 zones × 2 custodians',
-          kpiOkLbl: 'Normal (< 75 days)',
-          kpiOkSub: 'Within rotation limit',
-          kpiSoonLbl: 'Due Soon',
-          kpiSoonSub: '75–89 days elapsed',
-          kpiOverLbl: 'Overdue (90+ days)',
-          kpiOverSub: 'Rotate key immediately',
+          kpiTotalLbl: 'Total Key Slots', kpiTotalSub: '6 zones × 2 custodians',
+          kpiOkLbl: 'Normal (< 75 days)', kpiOkSub: 'Within rotation limit',
+          kpiSoonLbl: 'Due Soon', kpiSoonSub: '75–89 days elapsed',
+          kpiOverLbl: 'Overdue (90+ days)', kpiOverSub: 'Rotate key immediately',
           emptyTitle: 'No key handover entries yet.',
-          emptySub: 'Example: Banglabazar ➡️ 1. Shawn  2. Rana — add entries or load sample data.',
-          loadSample: 'Load Sample Data',
-          firstEntry: '+ First Entry',
-          zoneHead: 'Six-Zone Live Board',
-          zoneSub: 'Format: Zone ➡️ 1. Name  2. Name (90-day auto alert)',
-          quickEntry: '+ New Handover',
-          handoverBtn: 'Handover',
-          custHead: 'Who Carries Which Zone',
-          custSub: 'By custodian (12 total)',
-          custPill: '12 people',
-          thCust: 'Custodian',
-          thZoneHeld: 'Zone(s)',
-          thTotal: 'Total',
-          tfTotal: 'Total assigned keys',
-          none: 'None',
-          noEntry: 'Empty',
-          days: 'd',
-          stOk: 'OK',
-          stSoon: 'Due Soon',
-          stOver: '⚠ 90+ days',
-          stSame: '⚠ Same Person',
-          stInc: 'Pending',
-          formTitle: 'Key Handover Entry Form',
-          formSub: 'Pick the zone and custodian slot 1 or 2 to record a handover.',
-          lblDt: 'Date and Time',
-          nowBtn: 'Set Now',
-          lblZone: 'Zone',
-          lblSlot: 'Custodian Slot',
-          slot1: '1. Custodian',
-          slot2: '2. Custodian',
-          lblNew: 'New Holder',
-          lblPrev: 'Previous Holder',
-          autoBadge: 'Auto',
-          firstBadge: 'First entry',
-          prevNone: 'None / First entry',
-          lblNote: 'Note (Optional)',
-          notePh: 'e.g., 90-day rotation / initial assignment',
-          resetBtn: 'Reset',
-          saveEntryBtn: 'Save to Log',
-          snapTitle: 'Selected Zone Snapshot',
+          emptySub: 'Example: Banglabazar — 1. Shawn  2. Rana — add entries or load sample data.',
+          loadSample: 'Load Sample Data', firstEntry: '+ First Entry',
+          zoneHead: 'Six-Zone Live Board', zoneSub: 'Format: Zone — 1. Name  2. Name (with 90-day progress bar)',
+          zfAll: 'All', zfOk: 'OK', zfSoon: 'Due Soon', zfAlert: 'Alerts',
+          quickEntry: '+ New Handover', handoverBtn: 'Handover',
+          custHead: 'Who Carries Which Zone', custSub: 'By custodian (12 total)', custPill: '12 people',
+          thCust: 'Custodian', thZoneHeld: 'Zone(s)', thTotal: 'Total', tfTotal: 'Total assigned keys',
+          none: 'None', noEntry: 'Empty', days: 'd',
+          stOk: 'OK', stSoon: 'Due Soon', stOver: '⚠ 90+ days', stSame: '⚠ Same Person', stInc: 'Pending',
+          formTitle: 'Key Handover Entry Form', formSub: 'Pick the zone and custodian slot 1 or 2 to record a handover.',
+          lblDt: 'Date and Time', nowBtn: 'Set Now',
+          lblZone: 'Zone', lblSlot: 'Custodian Slot', slot1: '1. Custodian', slot2: '2. Custodian',
+          lblNew: 'New Holder', lblPrev: 'Previous Holder', autoBadge: 'Auto', firstBadge: 'First entry', prevNone: 'None / First entry',
+          lblNote: 'Note (Optional)', notePh: 'e.g., 90-day rotation / initial assignment',
+          resetBtn: 'Reset', saveEntryBtn: 'Save to Log', snapTitle: 'Selected Zone Snapshot',
           rulesQuickTitle: '90-Day & Dual Custodian Rules',
           rulesQuick: [
             'Each zone displays 2 custodians side by side (1 & 2).',
-            'A red WARNING appears if the same person holds both slots in one zone.',
-            'Amber alert at 75 days; red alert at 90+ days to rotate the key.',
+            'A red WARNING appears if the same person holds both slots.',
+            'Progress bar turns amber at 75 days and red at 90+ days.',
             'Logging a new handover resets the day counter to 0.'
           ],
-          logTitle: 'Full Key Handover Log',
-          logSub: 'Append-only record — stored offline on this device',
-          csvBtn: 'Export CSV',
-          jsonBtn: 'Backup JSON',
-          importBtn: 'Restore',
-          clearBtn: 'Clear All',
-          searchPh: 'Search note or name...',
-          allZones: 'All Zones',
-          allSlots: 'All Slots',
-          allCusts: 'All Custodians',
-          newestFirst: 'Newest First',
-          oldestFirst: 'Oldest First',
-          thLogDt: 'Date & Time',
-          thLogZone: 'Zone',
-          thLogSlot: 'Slot',
-          thLogNew: 'New Holder',
-          thLogPrev: 'Previous Holder',
-          thLogNote: 'Note',
-          emptyLog: 'No log entries yet.',
-          noMatchLog: 'No entries match your filters.',
-          listsTitle: 'Lists — Rename Zones & Custodians',
-          listsSub: 'Replace Zone 1–6 (e.g., Banglabazar) and Custodian 1–12 (e.g., Shawn, Rana).',
-          zonesListLbl: 'Zones (6)',
-          custsListLbl: 'Custodians (12)',
-          resetNamesBtn: 'Reset Defaults',
-          saveNamesBtn: 'Save Names',
+          logTitle: 'Full Key Handover Log', logSub: 'Append-only record — synced across devices when Cloud Sync is on',
+          csvBtn: 'Export CSV', jsonBtn: 'Backup JSON', importBtn: 'Restore', clearBtn: 'Clear All',
+          searchPh: 'Search name, PIN, phone or note...', allZones: 'All Zones', allSlots: 'All Slots', allCusts: 'All Custodians',
+          newestFirst: 'Newest First', oldestFirst: 'Oldest First',
+          thLogDt: 'Date & Time', thLogZone: 'Zone', thLogSlot: 'Slot', thLogNew: 'New Holder', thLogPrev: 'Previous Holder', thLogNote: 'Note',
+          emptyLog: 'No log entries yet.', noMatchLog: 'No entries match your filters.',
+          listsTitle: 'Lists — Edit Zones & Custodians', listsSub: 'Update Zone 1–6 names and Custodian 1–12 name, Employee PIN, and phone number.',
+          pinLbl: 'Employee PIN', phoneLbl: 'Phone Number', pinPh: 'e.g., 1024', phonePh: 'e.g., 017XXXXXXXX',
+          zonesListLbl: 'Zones (6)', custsListLbl: 'Custodians (12)', resetNamesBtn: 'Reset Defaults', saveNamesBtn: 'Save Names',
           rulesTitle: 'How to Use',
           rulesFull: [
             'Rename Zone 1–6 (e.g., Banglabazar) and Custodian 1–12 on this tab.',
-            'Each zone tracks 2 custodians inline: Banglabazar ➡️ 1. Shawn  2. Rana.',
+            'Each zone displays inline: Banglabazar — 1. Shawn  2. Rana.',
             'On every handover, choose the zone and slot 1 or 2, then save.',
             'The right panel shows who carries which zone at a glance.',
             '90-day rule: amber warning at 75 days, red alert at 90+ days.',
             'Never delete old entries; add a new row to correct mistakes.'
           ],
-          updateCard: '<strong>GitHub Update (v7):</strong> Upload the new <code>index.html</code> and <code>sw.js</code>, then close & reopen the app online once—existing data and password stay intact.',
-          pwTitle: 'Change Password (Security)',
-          pwSub: 'Required to make any change. Default password: <strong>1234</strong>',
-          pwCurPh: 'Current password',
-          pwNewPh: 'New password (min 4 chars)',
-          pwConfPh: 'Confirm new password',
-          pwUpdateBtn: 'Update Password',
-          clrTitle: 'Clear all log entries?',
-          clrDesc: 'This removes all handover logs on this device. Export a CSV/JSON backup first if needed.',
-          cancelBtn: 'Cancel',
-          confirmClrBtn: 'Yes, Clear All',
-          authTitle: 'Enter Password',
-          authDescDef: 'Admin password required to make changes. (Default: <strong>1234</strong>)',
-          authPh: 'Enter password',
-          authErr: 'Incorrect password. Try again.',
-          authSubmit: 'Unlock',
-          defSuffix: '(Default: <strong>1234</strong>)',
+          updateCard: '<strong>GitHub Update (v10):</strong> Upload the new <code>index.html</code> and <code>sw.js</code>, then close & reopen online once—data and password stay intact.',
+          syncTitle: 'Online Cloud Sync (Multi-Device)',
+          syncSub: 'Paste your free Firebase Realtime Database URL to auto-sync data and your single shared password across all devices.',
+          syncSave: 'Save & Connect', syncPull: '↓ Pull from Cloud', syncPush: '↑ Push to Cloud', syncDisc: 'Disconnect',
+          pwTitle: 'Change Password (Single Shared Password)', pwSub: 'Required to make any change. Default: <strong>1234</strong>',
+          pwCurPh: 'Current password', pwNewPh: 'New password (min 4 chars)', pwConfPh: 'Confirm new password', pwUpdateBtn: 'Update Password',
+          clrTitle: 'Clear all log entries?', clrDesc: 'This removes all handover logs on this device. Export a CSV/JSON backup first if needed.',
+          cancelBtn: 'Cancel', confirmClrBtn: 'Yes, Clear All',
+          authTitle: 'Enter Password', authDescDef: 'Admin password required to make changes. (Default: <strong>1234</strong>)',
+          authPh: 'Enter password', authErr: 'Incorrect password. Try again.', authSubmit: 'Unlock',
           footerCount: (a, b) => `Showing ${a} of ${b} entries`
         }
       };
 
-      let lang = (() => {
-        try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'bn'; } catch (e) { return 'bn'; }
-      })();
+      let lang = (() => { try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'bn'; } catch (e) { return 'bn'; } })();
+      let syncUrl = (() => { try { return localStorage.getItem(SYNC_URL_KEY) || ''; } catch (e) { return ''; } })();
+      let syncTimer = null;
+      let isSyncing = false;
+      let zoneFilter = 'all';
       const t = () => I18N[lang];
 
       function createDefaultState() {
         return {
           zones: Array.from({ length: 6 }, (_, i) => ({ id: 'z' + (i + 1), name: 'Zone ' + (i + 1) })),
-          custodians: Array.from({ length: 12 }, (_, i) => ({ id: 'c' + (i + 1), name: 'Custodian ' + (i + 1) })),
-          logs: []
+          custodians: Array.from({ length: 12 }, (_, i) => ({ id: 'c' + (i + 1), name: 'Custodian ' + (i + 1), pin: '', phone: '' })),
+          logs: [],
+          updatedAt: 0
         };
       }
 
@@ -1211,17 +1257,27 @@
           const parsed = JSON.parse(raw);
           if (!Array.isArray(parsed.zones) || parsed.zones.length !== 6) return createDefaultState();
           if (!Array.isArray(parsed.custodians) || parsed.custodians.length !== 12) return createDefaultState();
+          parsed.custodians = parsed.custodians.map((c, i) => ({
+            id: c.id || ('c' + (i + 1)),
+            name: c.name || ('Custodian ' + (i + 1)),
+            pin: typeof c.pin === 'string' ? c.pin : '',
+            phone: typeof c.phone === 'string' ? c.phone : ''
+          }));
           if (!Array.isArray(parsed.logs)) parsed.logs = [];
           return parsed;
         } catch (e) { return createDefaultState(); }
       }
 
+      let state = loadState();
+      let logOrderNewestFirst = true;
+      let deferredInstallPrompt = null;
+      let isUnlocked = false;
+      let pendingAuthCallback = null;
+
       function saveState(skipPush) {
         state.updatedAt = Date.now();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-        if (!skipPush && syncUrl) {
-          pushToCloud();
-        }
+        if (!skipPush && syncUrl) pushToCloud(false);
       }
 
       function normalizeSyncEndpoint(rawUrl) {
@@ -1233,6 +1289,7 @@
 
       function setSyncPill(mode, text) {
         const pill = document.getElementById('btn-sync-pill');
+        const txt = document.getElementById('sync-pill-txt');
         const msg = document.getElementById('sync-status-msg');
         if (!syncUrl) {
           pill.classList.add('hidden');
@@ -1241,29 +1298,33 @@
         }
         pill.classList.remove('hidden');
         pill.className = 'sync-pill' + (mode === 'live' ? ' live' : mode === 'err' ? ' err' : '');
-        pill.textContent = text;
+        txt.textContent = text;
         if (msg) msg.textContent = text;
       }
 
-      async function pushToCloud() {
+      async function pushToCloud(showSuccessToast) {
         if (!syncUrl) return;
         const ep = normalizeSyncEndpoint(syncUrl);
         if (!ep.startsWith('https://')) return;
         try {
-          setSyncPill('busy', lang === 'bn' ? '⟳ সিংক হচ্ছে...' : '⟳ Syncing...');
+          setSyncPill('busy', lang === 'bn' ? 'সিংক হচ্ছে...' : 'Syncing...');
+          state.updatedAt = Date.now();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
           const res = await fetch(ep, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(state)
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          setSyncPill('live', lang === 'bn' ? '● লাইভ সিংকড' : '● Live Synced');
+          setSyncPill('live', lang === 'bn' ? 'লাইভ সিংকড' : 'Live Synced');
+          if (showSuccessToast) showToast(lang === 'bn' ? 'এই ফোনের ডেটা ক্লাউডে পাঠানো হয়েছে!' : 'Pushed to cloud!');
         } catch (err) {
-          setSyncPill('err', lang === 'bn' ? '⚠ সিংক ব্যর্থ' : '⚠ Sync failed');
+          setSyncPill('err', lang === 'bn' ? 'সিংক ব্যর্থ' : 'Sync failed');
+          if (showSuccessToast) showToast(lang === 'bn' ? 'ক্লাউডে পাঠানো যায়নি' : 'Push failed', 'error');
         }
       }
 
-      async function pullFromCloud(silent) {
+      async function pullFromCloud(forceOverwrite, silent) {
         if (!syncUrl || isSyncing) return;
         const ep = normalizeSyncEndpoint(syncUrl);
         if (!ep.startsWith('https://')) return;
@@ -1276,7 +1337,13 @@
             if (!Array.isArray(remote.logs)) remote.logs = [];
             const localTs = Number(state.updatedAt || 0);
             const remoteTs = Number(remote.updatedAt || 0);
-            if (remoteTs > localTs) {
+            remote.custodians = remote.custodians.map((c, i) => ({
+              id: c.id || ('c' + (i + 1)),
+              name: c.name || ('Custodian ' + (i + 1)),
+              pin: typeof c.pin === 'string' ? c.pin : '',
+              phone: typeof c.phone === 'string' ? c.phone : ''
+            }));
+            if (forceOverwrite || remoteTs > localTs) {
               state = remote;
               try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1284,17 +1351,17 @@
               } catch (e) {}
               renderAll();
               syncPrevHolderFromCurrent();
-              if (!silent) showToast(lang === 'bn' ? 'ক্লাউড থেকে নতুন ডেটা আপডেট হয়েছে' : 'Updated from cloud');
-            } else if (localTs > remoteTs && state.logs.length > 0) {
-              await pushToCloud();
+              if (!silent) showToast(lang === 'bn' ? 'ক্লাউড থেকে ডেটা নেওয়া হয়েছে!' : 'Pulled from cloud!');
+            } else if (localTs > remoteTs && state.logs.length > 0 && !forceOverwrite) {
+              await pushToCloud(false);
             }
-          } else if (remote === null && state.logs.length > 0) {
-            await pushToCloud();
+          } else if (remote === null && state.logs.length > 0 && !forceOverwrite) {
+            await pushToCloud(false);
           }
-          setSyncPill('live', lang === 'bn' ? '● লাইভ সিংকড' : '● Live Synced');
+          setSyncPill('live', lang === 'bn' ? 'লাইভ সিংকড' : 'Live Synced');
         } catch (err) {
-          setSyncPill('err', lang === 'bn' ? '⚠ সিংক ব্যর্থ' : '⚠ Sync failed');
-          if (!silent) showToast(lang === 'bn' ? 'ক্লাউডে সংযোগ করা যায়নি' : 'Could not reach cloud DB', 'error');
+          setSyncPill('err', lang === 'bn' ? 'সিংক ব্যর্থ' : 'Sync failed');
+          if (!silent) showToast(lang === 'bn' ? 'ক্লাউডে সংযোগ করা যায়নি' : 'Could not reach cloud', 'error');
         } finally {
           isSyncing = false;
         }
@@ -1303,15 +1370,9 @@
       function startSyncLoop() {
         if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
         if (!syncUrl) { setSyncPill('off', ''); return; }
-        pullFromCloud(true);
-        syncTimer = setInterval(() => pullFromCloud(true), 10000);
+        pullFromCloud(false, true);
+        syncTimer = setInterval(() => pullFromCloud(false, true), 10000);
       }
-
-      let state = loadState();
-      let logOrderNewestFirst = true;
-      let deferredInstallPrompt = null;
-      let isUnlocked = false;
-      let pendingAuthCallback = null;
 
       async function hashPassword(str) {
         const text = 'ckt_salt_' + String(str);
@@ -1361,15 +1422,17 @@
           .filter(entry => entry.slot === 'Key 1' || entry.slot === 'Key 2');
       }
 
-      function getZoneName(id) {
-        const z = state.zones.find(x => x.id === id);
-        return z ? z.name : id;
-      }
-
-      function getCustodianName(id) {
-        if (!id || id === '__none__') return '—';
-        const c = state.custodians.find(x => x.id === id);
-        return c ? c.name : id;
+      function getZoneName(id) { const z = state.zones.find(x => x.id === id); return z ? z.name : id; }
+      function getCustodian(id) { if (!id || id === '__none__') return null; return state.custodians.find(x => x.id === id) || null; }
+      function getCustodianName(id) { const c = getCustodian(id); return c ? c.name : (!id || id === '__none__' ? '—' : id); }
+      function getCustodianOptionLabel(c) { return c.pin ? `${c.name} (PIN: ${c.pin})` : c.name; }
+      function custodianMetaHtml(id, cls) {
+        const c = getCustodian(id);
+        if (!c || (!c.pin && !c.phone)) return '';
+        const pinHtml = c.pin ? `<span class="pin-badge">PIN: ${escapeHtml(c.pin)}</span>` : '';
+        const phoneDigits = c.phone ? c.phone.replace(/[^\d+]/g, '') : '';
+        const phoneHtml = c.phone ? `<a class="phone-link" href="tel:${escapeHtml(phoneDigits || c.phone)}">${escapeHtml(c.phone)}</a>` : '';
+        return `<div class="${cls || 'holder-meta'}">${pinHtml}${phoneHtml}</div>`;
       }
 
       function formatLocalInputDatetime(date) {
@@ -1383,9 +1446,7 @@
         if (Number.isNaN(d.getTime())) return isoStr;
         const pad = n => String(n).padStart(2, '0');
         const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        let h = d.getHours();
-        const ampm = h >= 12 ? 'PM' : 'AM';
-        h = h % 12 || 12;
+        let h = d.getHours(); const ampm = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
         return `${pad(d.getDate())} ${months[d.getMonth()]} ${d.getFullYear()}, ${h}:${pad(d.getMinutes())} ${ampm}`;
       }
 
@@ -1419,9 +1480,7 @@
         });
         const keyLogs = getKeyLogs();
         for (let i = 0; i < keyLogs.length; i++) {
-          const e = keyLogs[i];
-          const r = map[e.zoneId];
-          if (!r) continue;
+          const e = keyLogs[i]; const r = map[e.zoneId]; if (!r) continue;
           if (e.slot === 'Key 1') { r.k1HolderId = e.newHolderId; r.k1Since = e.datetime; }
           else { r.k2HolderId = e.newHolderId; r.k2Since = e.datetime; }
         }
@@ -1443,7 +1502,7 @@
 
       function computeCustodianAssignments(zoneStatuses) {
         const map = {};
-        state.custodians.forEach(c => { map[c.id] = { id: c.id, name: c.name, assigned: [] }; });
+        state.custodians.forEach(c => { map[c.id] = { id: c.id, name: c.name, pin: c.pin || '', phone: c.phone || '', assigned: [] }; });
         zoneStatuses.forEach(zs => {
           if (zs.k1HolderId && map[zs.k1HolderId]) map[zs.k1HolderId].assigned.push({ zoneName: zs.zoneName, overdue: zs.k1Status === 'OVERDUE' });
           if (zs.k2HolderId && map[zs.k2HolderId]) map[zs.k2HolderId].assigned.push({ zoneName: zs.zoneName, overdue: zs.k2Status === 'OVERDUE' });
@@ -1467,109 +1526,64 @@
         const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
 
-        set('t-app-title', L.title);
-        set('t-app-sub', L.sub);
-        set('btn-install-app', L.install);
-        set('tab-btn-dashboard', L.tabDash);
-        set('tab-btn-entry', L.tabEntry);
-        set('tab-btn-log', L.tabLog);
-        set('tab-btn-lists', L.tabLists);
+        set('t-app-title', L.title); set('t-app-sub', L.sub); set('btn-install-app', L.install);
+        set('tab-btn-dashboard', L.tabDash); set('tab-btn-entry', L.tabEntry); set('tab-btn-log', L.tabLog); set('tab-btn-lists', L.tabLists);
+        set('mtab-dash', L.mtabDash); set('mtab-entry', L.mtabEntry); set('mtab-log', L.mtabLog); set('mtab-lists', L.mtabLists);
         set('t-alert-prefix', L.alertPrefix);
-        set('t-kpi-total-lbl', L.kpiTotalLbl);
-        set('t-kpi-total-sub', L.kpiTotalSub);
-        set('t-kpi-ok-lbl', L.kpiOkLbl);
-        set('t-kpi-ok-sub', L.kpiOkSub);
-        set('t-kpi-soon-lbl', L.kpiSoonLbl);
-        set('t-kpi-soon-sub', L.kpiSoonSub);
-        set('t-kpi-over-lbl', L.kpiOverLbl);
-        set('t-kpi-over-sub', L.kpiOverSub);
-        set('t-empty-title', L.emptyTitle);
-        set('t-empty-sub', L.emptySub);
-        set('btn-load-sample', L.loadSample);
-        set('btn-go-entry', L.firstEntry);
-        set('t-zone-head', L.zoneHead);
-        set('t-zone-sub', L.zoneSub);
+        set('t-kpi-total-lbl', L.kpiTotalLbl); set('t-kpi-total-sub', L.kpiTotalSub);
+        set('t-kpi-ok-lbl', L.kpiOkLbl); set('t-kpi-ok-sub', L.kpiOkSub);
+        set('t-kpi-soon-lbl', L.kpiSoonLbl); set('t-kpi-soon-sub', L.kpiSoonSub);
+        set('t-kpi-over-lbl', L.kpiOverLbl); set('t-kpi-over-sub', L.kpiOverSub);
+        set('t-empty-title', L.emptyTitle); set('t-empty-sub', L.emptySub);
+        set('btn-load-sample', L.loadSample); set('btn-go-entry', L.firstEntry);
+        set('t-zone-head', L.zoneHead); set('t-zone-sub', L.zoneSub);
+        set('zf-all', L.zfAll); set('zf-ok', L.zfOk); set('zf-soon', L.zfSoon); set('zf-alert', L.zfAlert);
         set('btn-quick-entry', L.quickEntry);
-        set('t-cust-head', L.custHead);
-        set('t-cust-sub', L.custSub);
-        set('t-cust-count-pill', L.custPill);
-        set('t-th-cust', L.thCust);
-        set('t-th-zone-held', L.thZoneHeld);
-        set('t-th-total', L.thTotal);
-        set('t-tf-total', L.tfTotal);
-        set('t-form-title', L.formTitle);
-        set('t-form-sub', L.formSub);
-        set('t-lbl-dt', L.lblDt);
-        set('btn-set-now', L.nowBtn);
-        set('t-lbl-zone', L.lblZone);
-        set('t-lbl-slot', L.lblSlot);
-        set('btn-slot-1', L.slot1);
-        set('btn-slot-2', L.slot2);
-        set('t-lbl-new', L.lblNew);
-        set('t-lbl-prev', L.lblPrev);
-        set('t-lbl-note', L.lblNote);
+        set('t-cust-head', L.custHead); set('t-cust-sub', L.custSub); set('t-cust-count-pill', L.custPill);
+        set('t-th-cust', L.thCust); set('t-th-zone-held', L.thZoneHeld); set('t-th-total', L.thTotal); set('t-tf-total', L.tfTotal);
+        set('t-form-title', L.formTitle); set('t-form-sub', L.formSub); set('t-lbl-dt', L.lblDt); set('btn-set-now', L.nowBtn);
+        set('t-lbl-zone', L.lblZone); set('t-lbl-slot', L.lblSlot); set('btn-slot-1', L.slot1); set('btn-slot-2', L.slot2);
+        set('t-lbl-new', L.lblNew); set('t-lbl-prev', L.lblPrev); set('t-lbl-note', L.lblNote);
         document.getElementById('f-note').placeholder = L.notePh;
-        set('btn-reset-form', L.resetBtn);
-        set('btn-save-entry', L.saveEntryBtn);
-        set('t-snap-title', L.snapTitle);
-        set('t-rules-quick-title', L.rulesQuickTitle);
+        set('btn-reset-form', L.resetBtn); set('btn-save-entry', L.saveEntryBtn);
+        set('t-snap-title', L.snapTitle); set('t-rules-quick-title', L.rulesQuickTitle);
         document.getElementById('t-rules-quick-list').innerHTML = L.rulesQuick.map(r => `<li>${r}</li>`).join('');
-        set('t-log-title', L.logTitle);
-        set('t-log-sub', L.logSub);
-        set('btn-export-csv', L.csvBtn);
-        set('btn-export-json', L.jsonBtn);
-        const impLbl = document.getElementById('lbl-import-json');
-        impLbl.childNodes[0].textContent = L.importBtn + ' ';
+        set('t-log-title', L.logTitle); set('t-log-sub', L.logSub);
+        set('btn-export-csv', L.csvBtn); set('btn-export-json', L.jsonBtn);
+        document.getElementById('lbl-import-json').childNodes[0].textContent = L.importBtn + ' ';
         set('btn-clear-modal', L.clearBtn);
         document.getElementById('filter-search').placeholder = L.searchPh;
         set('order-label', logOrderNewestFirst ? L.newestFirst : L.oldestFirst);
-        set('t-log-th-dt', L.thLogDt);
-        set('t-log-th-zone', L.thLogZone);
-        set('t-log-th-slot', L.thLogSlot);
-        set('t-log-th-new', L.thLogNew);
-        set('t-log-th-prev', L.thLogPrev);
-        set('t-log-th-note', L.thLogNote);
-        set('t-lists-title', L.listsTitle);
-        set('t-lists-sub', L.listsSub);
-        set('t-zones-list-lbl', L.zonesListLbl);
-        set('t-custs-list-lbl', L.custsListLbl);
-        set('btn-reset-names', L.resetNamesBtn);
-        set('btn-save-names', L.saveNamesBtn);
+        set('t-log-th-dt', L.thLogDt); set('t-log-th-zone', L.thLogZone); set('t-log-th-slot', L.thLogSlot);
+        set('t-log-th-new', L.thLogNew); set('t-log-th-prev', L.thLogPrev); set('t-log-th-note', L.thLogNote);
+        set('t-lists-title', L.listsTitle); set('t-lists-sub', L.listsSub);
+        set('t-zones-list-lbl', L.zonesListLbl); set('t-custs-list-lbl', L.custsListLbl);
+        set('btn-reset-names', L.resetNamesBtn); set('btn-save-names', L.saveNamesBtn);
         set('t-rules-title', L.rulesTitle);
         const bnDigits = ['১', '২', '৩', '৪', '৫', '৬'];
         document.getElementById('t-rules-full-list').innerHTML = L.rulesFull.map((r, i) => `
           <li><span class="rule-num ${i === 4 ? 'amber' : ''}">${lang === 'bn' ? bnDigits[i] : (i + 1)}</span><span>${r}</span></li>
         `).join('');
         setHtml('t-update-card', L.updateCard);
-        set('t-pw-title', L.pwTitle);
-        setHtml('t-pw-sub', L.pwSub);
+        set('t-sync-title', L.syncTitle); set('t-sync-sub', L.syncSub);
+        set('btn-sync-save', L.syncSave); set('btn-sync-pull', L.syncPull); set('btn-sync-push', L.syncPush); set('btn-sync-disconnect', L.syncDisc);
+        set('t-pw-title', L.pwTitle); setHtml('t-pw-sub', L.pwSub);
         document.getElementById('cp-current').placeholder = L.pwCurPh;
         document.getElementById('cp-new').placeholder = L.pwNewPh;
         document.getElementById('cp-confirm').placeholder = L.pwConfPh;
         set('btn-pw-update', L.pwUpdateBtn);
-        set('t-clr-title', L.clrTitle);
-        set('t-clr-desc', L.clrDesc);
-        set('btn-cancel-clear', L.cancelBtn);
-        set('btn-confirm-clear', L.confirmClrBtn);
-        set('t-auth-title', L.authTitle);
-        document.getElementById('auth-password-input').placeholder = L.authPh;
-        set('auth-error', L.authErr);
-        set('btn-auth-cancel', L.cancelBtn);
-        set('btn-auth-submit', L.authSubmit);
+        set('t-clr-title', L.clrTitle); set('t-clr-desc', L.clrDesc);
+        set('btn-cancel-clear', L.cancelBtn); set('btn-confirm-clear', L.confirmClrBtn);
+        set('t-auth-title', L.authTitle); document.getElementById('auth-password-input').placeholder = L.authPh;
+        set('auth-error', L.authErr); set('btn-auth-cancel', L.cancelBtn); set('btn-auth-submit', L.authSubmit);
         updateLockButton();
-        set('t-sync-title', lang === 'bn' ? 'অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)' : 'Online Cloud Sync (Multi-Device)');
-        set('t-sync-sub', lang === 'bn'
-          ? 'ফ্রি Firebase Realtime Database URL নিচে পেস্ট করে সেভ করলেই এক ডিভাইসে এন্ট্রি দিলে অন্য সব ডিভাইসে অটোমেটিক আপডেট হবে।'
-          : 'Paste your free Firebase Realtime Database URL below to auto-sync changes across all devices.');
-        set('btn-sync-save', lang === 'bn' ? 'সিংক চালু / সেভ' : 'Save & Connect');
-        set('btn-sync-now', lang === 'bn' ? 'এখনই সিংক' : 'Sync Now');
-        set('btn-sync-disconnect', lang === 'bn' ? 'বিচ্ছিন্ন' : 'Disconnect');
       }
 
       function switchTab(tabName) {
         ['dashboard', 'entry', 'log', 'lists'].forEach(k => document.getElementById('tab-' + k).classList.toggle('hidden', k !== tabName));
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName));
+        document.querySelectorAll('.tab-btn, .m-tab-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName));
         if (tabName === 'entry') renderEntrySnapshotAndPreview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function renderAll() {
@@ -1586,10 +1600,23 @@
 
       function holderChipHtml(num, holderId, days, status) {
         if (!holderId) {
-          return `<span class="holder-chip empty"><span class="holder-num">${num}</span>${escapeHtml(t().noEntry)}</span>`;
+          return `<div class="holder-chip empty"><span class="holder-num">${num}</span><span>${escapeHtml(t().noEntry)}</span></div>`;
         }
         const cls = status === 'OVERDUE' ? 'overdue' : status === 'SOON' ? 'soon' : '';
-        return `<span class="holder-chip ${cls}"><span class="holder-num">${num}</span>${escapeHtml(getCustodianName(holderId))}<span class="chip-days tabular">${days}${lang === 'bn' ? ' দিন' : 'd'}</span></span>`;
+        const pct = Math.min(100, Math.round((days / MAX_DAYS) * 100));
+        return `
+          <div class="holder-chip ${cls}">
+            <div class="holder-top">
+              <span class="holder-num">${num}</span>
+              <span>${escapeHtml(getCustodianName(holderId))}</span>
+              <span class="chip-days tabular">${days}/${MAX_DAYS}${lang === 'bn' ? ' দিন' : 'd'}</span>
+            </div>
+            <div class="prog-track" title="${days} / ${MAX_DAYS} ${t().days}">
+              <div class="prog-fill" style="width:${pct}%;"></div>
+            </div>
+            ${custodianMetaHtml(holderId, 'holder-meta')}
+          </div>
+        `;
       }
 
       function renderDashboard(zoneStatuses, assignments) {
@@ -1606,12 +1633,10 @@
             else if (s.st === 'SOON') soonSlots++;
             else if (s.st === 'OVERDUE') {
               overdueSlots++;
-              alertItems.push(`${z.zoneName} ➡️ ${s.n}. ${getCustodianName(s.holder)} (${s.days}${L.days})`);
+              alertItems.push(`${z.zoneName} — ${s.n}. ${getCustodianName(s.holder)} (${s.days}${L.days})`);
             }
           });
-          if (z.samePerson) {
-            alertItems.push(`${z.zoneName} (${getCustodianName(z.k1HolderId)} — ${L.stSame})`);
-          }
+          if (z.samePerson) alertItems.push(`${z.zoneName} (${getCustodianName(z.k1HolderId)} — ${L.stSame})`);
         });
 
         document.getElementById('kpi-total').textContent = state.zones.length * 2;
@@ -1629,31 +1654,42 @@
 
         document.getElementById('empty-state-bar').classList.toggle('hidden', getKeyLogs().length > 0);
 
-        const list = document.getElementById('zones-flow-list');
-        list.innerHTML = zoneStatuses.map(z => {
-          let cardCls = '', badge = `<span class="pill pill-none">${L.stInc}</span>`;
-          if (z.zoneStatus === 'OVERDUE') { cardCls = 'st-warn'; badge = `<span class="pill pill-warn">${L.stOver}</span>`; }
-          else if (z.zoneStatus === 'SAME') { cardCls = 'st-warn'; badge = `<span class="pill pill-warn">${L.stSame}</span>`; }
-          else if (z.zoneStatus === 'SOON') { cardCls = 'st-soon'; badge = `<span class="pill pill-inc">${L.stSoon}</span>`; }
-          else if (z.zoneStatus === 'OK') { cardCls = 'st-ok'; badge = `<span class="pill pill-ok">${L.stOk}</span>`; }
+        const visibleZones = zoneStatuses.filter(z => {
+          if (zoneFilter === 'all') return true;
+          if (zoneFilter === 'OK') return z.zoneStatus === 'OK';
+          if (zoneFilter === 'SOON') return z.zoneStatus === 'SOON';
+          if (zoneFilter === 'ALERT') return z.zoneStatus === 'OVERDUE' || z.zoneStatus === 'SAME';
+          return true;
+        });
 
-          return `
-            <div class="zone-flow-card ${cardCls}">
-              <div class="flow-main">
-                <span class="flow-zone">${escapeHtml(z.zoneName)}</span>
-                <span class="flow-arrow" aria-hidden="true">➡️</span>
+        const list = document.getElementById('zones-flow-list');
+        if (visibleZones.length === 0) {
+          list.innerHTML = `<div class="center small" style="padding:24px 12px;">${L.noMatchLog}</div>`;
+        } else {
+          list.innerHTML = visibleZones.map(z => {
+            let cardCls = '', badge = `<span class="pill pill-none">${L.stInc}</span>`;
+            if (z.zoneStatus === 'OVERDUE') { cardCls = 'st-warn'; badge = `<span class="pill pill-warn">${L.stOver}</span>`; }
+            else if (z.zoneStatus === 'SAME') { cardCls = 'st-warn'; badge = `<span class="pill pill-warn">${L.stSame}</span>`; }
+            else if (z.zoneStatus === 'SOON') { cardCls = 'st-soon'; badge = `<span class="pill pill-inc">${L.stSoon}</span>`; }
+            else if (z.zoneStatus === 'OK') { cardCls = 'st-ok'; badge = `<span class="pill pill-ok">${L.stOk}</span>`; }
+
+            return `
+              <div class="zone-flow-card ${cardCls}">
+                <div class="flow-head-row">
+                  <span class="flow-zone">${escapeHtml(z.zoneName)}</span>
+                  <div class="flow-right">
+                    ${badge}
+                    <button type="button" class="btn btn-sm quick-handover-btn" data-quick-zone="${escapeHtml(z.zoneId)}">${L.handoverBtn}</button>
+                  </div>
+                </div>
                 <div class="flow-holders">
                   ${holderChipHtml(1, z.k1HolderId, z.k1Days, z.k1Status)}
                   ${holderChipHtml(2, z.k2HolderId, z.k2Days, z.k2Status)}
                 </div>
               </div>
-              <div class="flow-right">
-                ${badge}
-                <button type="button" class="btn btn-sm quick-handover-btn" data-quick-zone="${escapeHtml(z.zoneId)}">${L.handoverBtn}</button>
-              </div>
-            </div>
-          `;
-        }).join('');
+            `;
+          }).join('');
+        }
 
         list.querySelectorAll('.quick-handover-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1665,14 +1701,13 @@
 
         let totalKeys = 0;
         document.getElementById('custodians-table-body').innerHTML = assignments.map(c => {
-          const n = c.assigned.length;
-          totalKeys += n;
+          const n = c.assigned.length; totalKeys += n;
           const tags = n > 0
             ? `<div class="zone-tags">${c.assigned.map(a => `<span class="zone-tag ${a.overdue ? 'overdue' : ''}">${escapeHtml(a.zoneName)}</span>`).join('')}</div>`
             : `<span class="muted small">${L.none}</span>`;
           return `
             <tr>
-              <td class="nowrap" style="${n ? 'font-weight:700;' : 'color:#64748b;'}">${escapeHtml(c.name)}</td>
+              <td class="nowrap" style="${n ? 'font-weight:800;' : 'color:#64748b;'}"><div>${escapeHtml(c.name)}</div>${custodianMetaHtml(c.id, 'cust-meta-inline')}</td>
               <td>${tags}</td>
               <td class="center">${n > 0 ? `<span class="count-chip tabular">${n}</span>` : `<span class="small tabular">0</span>`}</td>
             </tr>
@@ -1690,13 +1725,13 @@
 
         const fNew = document.getElementById('f-new-holder');
         const oldN = fNew.value || state.custodians[0].id;
-        fNew.innerHTML = state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+        fNew.innerHTML = state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(getCustodianOptionLabel(c))}</option>`).join('');
         fNew.value = state.custodians.some(c => c.id === oldN) ? oldN : state.custodians[0].id;
 
         const fPrev = document.getElementById('f-prev-holder');
         const oldP = fPrev.value;
         fPrev.innerHTML = `<option value="__none__">${L.prevNone}</option>` +
-          state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+          state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(getCustodianOptionLabel(c))}</option>`).join('');
         if (oldP === '__none__' || state.custodians.some(c => c.id === oldP)) fPrev.value = oldP;
 
         const fltZ = document.getElementById('filter-zone');
@@ -1711,7 +1746,7 @@
 
         const fltC = document.getElementById('filter-custodian');
         const oldFltC = fltC.value || 'all';
-        fltC.innerHTML = `<option value="all">${L.allCusts}</option>` + state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+        fltC.innerHTML = `<option value="all">${L.allCusts}</option>` + state.custodians.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(getCustodianOptionLabel(c))}</option>`).join('');
         fltC.value = oldFltC;
       }
 
@@ -1748,8 +1783,8 @@
               ${zs.zoneStatus === 'OVERDUE' ? L.stOver : zs.zoneStatus === 'SAME' ? L.stSame : zs.zoneStatus === 'SOON' ? L.stSoon : zs.zoneStatus === 'OK' ? L.stOk : L.stInc}
             </span>
           </div>
-          <div class="snapshot-row"><span class="small">1.</span><strong>${zs.k1HolderId ? escapeHtml(getCustodianName(zs.k1HolderId)) + ' (' + zs.k1Days + L.days + ')' : `<span class="muted">${L.noEntry}</span>`}</strong></div>
-          <div class="snapshot-row"><span class="small">2.</span><strong>${zs.k2HolderId ? escapeHtml(getCustodianName(zs.k2HolderId)) + ' (' + zs.k2Days + L.days + ')' : `<span class="muted">${L.noEntry}</span>`}</strong></div>
+          <div class="snapshot-row"><span class="small">1.</span><div style="text-align:right;"><strong>${zs.k1HolderId ? escapeHtml(getCustodianName(zs.k1HolderId)) + ' (' + zs.k1Days + L.days + ')' : `<span class="muted">${L.noEntry}</span>`}</strong>${zs.k1HolderId ? custodianMetaHtml(zs.k1HolderId, 'cust-meta-inline') : ''}</div></div>
+          <div class="snapshot-row"><span class="small">2.</span><div style="text-align:right;"><strong>${zs.k2HolderId ? escapeHtml(getCustodianName(zs.k2HolderId)) + ' (' + zs.k2Days + L.days + ')' : `<span class="muted">${L.noEntry}</span>`}</strong>${zs.k2HolderId ? custodianMetaHtml(zs.k2HolderId, 'cust-meta-inline') : ''}</div></div>
         `;
 
         const otherHolderId = slot === 'Key 1' ? zs.k2HolderId : zs.k1HolderId;
@@ -1757,13 +1792,13 @@
         const preview = document.getElementById('entry-preview-box');
         if (otherHolderId && otherHolderId === newHolderId) {
           preview.className = 'preview-box preview-warn';
-          preview.innerHTML = `${L.stSame}: <strong>${escapeHtml(zs.zoneName)} ➡️ 1. ${escapeHtml(next1)} &nbsp; 2. ${escapeHtml(next2)}</strong>`;
+          preview.innerHTML = `${L.stSame}: <strong>${escapeHtml(zs.zoneName)} — 1. ${escapeHtml(next1)} &nbsp; 2. ${escapeHtml(next2)}</strong>`;
         } else if (newDays !== null && newDays >= MAX_DAYS) {
           preview.className = 'preview-box preview-warn';
-          preview.innerHTML = `${L.stOver}: <strong>${escapeHtml(zs.zoneName)} ➡️ 1. ${escapeHtml(next1)} &nbsp; 2. ${escapeHtml(next2)}</strong> (${newDays}${L.days})`;
+          preview.innerHTML = `${L.stOver}: <strong>${escapeHtml(zs.zoneName)} — 1. ${escapeHtml(next1)} &nbsp; 2. ${escapeHtml(next2)}</strong> (${newDays}${L.days})`;
         } else {
           preview.className = 'preview-box preview-ok';
-          preview.innerHTML = `<strong>${escapeHtml(zs.zoneName)} ➡️ 1. ${escapeHtml(next1)} &nbsp; 2. ${escapeHtml(next2)}</strong>`;
+          preview.innerHTML = `<strong>${escapeHtml(zs.zoneName)} — 1. ${escapeHtml(next1)} &nbsp; 2. ${escapeHtml(next2)}</strong>`;
         }
       }
 
@@ -1780,7 +1815,8 @@
           if (fltS !== 'all' && entry.slot !== fltS) return false;
           if (fltC !== 'all' && entry.newHolderId !== fltC && entry.prevHolderId !== fltC) return false;
           if (search) {
-            const text = [getZoneName(entry.zoneId), getCustodianName(entry.newHolderId), getCustodianName(entry.prevHolderId), entry.note || ''].join(' ').toLowerCase();
+            const nc = getCustodian(entry.newHolderId), pc = getCustodian(entry.prevHolderId);
+            const text = [getZoneName(entry.zoneId), getCustodianName(entry.newHolderId), nc ? nc.pin : '', nc ? nc.phone : '', getCustodianName(entry.prevHolderId), pc ? pc.pin : '', pc ? pc.phone : '', entry.note || ''].join(' ').toLowerCase();
             if (!text.includes(search)) return false;
           }
           return true;
@@ -1796,7 +1832,7 @@
               <td class="small nowrap tabular">${escapeHtml(formatDisplayDateTime(entry.datetime))}</td>
               <td class="nowrap"><strong>${escapeHtml(getZoneName(entry.zoneId))}</strong></td>
               <td class="nowrap"><span class="pill ${entry.slot === 'Key 2' ? 'pill-slot2' : 'pill-slot1'}">${entry.slot === 'Key 2' ? '2.' : '1.'}</span></td>
-              <td class="nowrap">${escapeHtml(getCustodianName(entry.newHolderId))}</td>
+              <td class="nowrap"><div>${escapeHtml(getCustodianName(entry.newHolderId))}</div>${custodianMetaHtml(entry.newHolderId, 'cust-meta-inline')}</td>
               <td class="nowrap small">${escapeHtml(getCustodianName(entry.prevHolderId))}</td>
               <td class="small" style="max-width:240px; word-break:break-word;">${entry.note ? escapeHtml(entry.note) : '—'}</td>
             </tr>
@@ -1809,8 +1845,24 @@
         document.getElementById('edit-zones-grid').innerHTML = state.zones.map((z, i) => `
           <div class="edit-row"><span class="edit-tag">Zone ${i + 1}</span><input type="text" data-zone-edit="${escapeHtml(z.id)}" value="${escapeHtml(z.name)}" required /></div>
         `).join('');
+        const L = t();
         document.getElementById('edit-custodians-grid').innerHTML = state.custodians.map((c, i) => `
-          <div class="edit-row"><span class="edit-tag">Cust. ${i + 1}</span><input type="text" data-cust-edit="${escapeHtml(c.id)}" value="${escapeHtml(c.name)}" required /></div>
+          <div class="cust-edit-card">
+            <div class="edit-row">
+              <span class="edit-tag">Cust. ${i + 1}</span>
+              <input type="text" data-cust-edit="${escapeHtml(c.id)}" value="${escapeHtml(c.name)}" required />
+            </div>
+            <div class="cust-edit-sub">
+              <div class="cust-edit-field">
+                <label>${L.pinLbl}</label>
+                <input type="text" data-cust-pin="${escapeHtml(c.id)}" value="${escapeHtml(c.pin || '')}" placeholder="${L.pinPh}" inputmode="numeric" />
+              </div>
+              <div class="cust-edit-field">
+                <label>${L.phoneLbl}</label>
+                <input type="tel" data-cust-phone="${escapeHtml(c.id)}" value="${escapeHtml(c.phone || '')}" placeholder="${L.phonePh}" />
+              </div>
+            </div>
+          </div>
         `).join('');
       }
 
@@ -1819,43 +1871,43 @@
         const tsDaysAgo = d => formatLocalInputDatetime(new Date(now - d * MS_PER_DAY));
         state.logs = [
           { id: 's1', datetime: tsDaysAgo(18), zoneId: 'z1', item: 'Key 1', newHolderId: 'c1', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's2', datetime: tsDaysAgo(20), zoneId: 'z1', item: 'Key 2', newHolderId: 'c2', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's3', datetime: tsDaysAgo(35), zoneId: 'z2', item: 'Key 1', newHolderId: 'c3', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's4', datetime: tsDaysAgo(40), zoneId: 'z2', item: 'Key 2', newHolderId: 'c4', prevHolderId: '__none__', note: 'Initial' },
+          { id: 's2', datetime: tsDaysAgo(24), zoneId: 'z1', item: 'Key 2', newHolderId: 'c2', prevHolderId: '__none__', note: 'Initial' },
+          { id: 's3', datetime: tsDaysAgo(42), zoneId: 'z2', item: 'Key 1', newHolderId: 'c3', prevHolderId: '__none__', note: 'Initial' },
+          { id: 's4', datetime: tsDaysAgo(50), zoneId: 'z2', item: 'Key 2', newHolderId: 'c4', prevHolderId: '__none__', note: 'Initial' },
           { id: 's5', datetime: tsDaysAgo(95), zoneId: 'z3', item: 'Key 1', newHolderId: 'c5', prevHolderId: '__none__', note: '90+ days sample' },
           { id: 's6', datetime: tsDaysAgo(22), zoneId: 'z3', item: 'Key 2', newHolderId: 'c6', prevHolderId: '__none__', note: 'Initial' },
           { id: 's7', datetime: tsDaysAgo(82), zoneId: 'z4', item: 'Key 1', newHolderId: 'c7', prevHolderId: '__none__', note: 'Due soon sample' },
           { id: 's8', datetime: tsDaysAgo(15), zoneId: 'z4', item: 'Key 2', newHolderId: 'c8', prevHolderId: '__none__', note: 'Initial' },
           { id: 's9', datetime: tsDaysAgo(12), zoneId: 'z5', item: 'Key 1', newHolderId: 'c9', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's10', datetime: tsDaysAgo(14), zoneId: 'z5', item: 'Key 2', newHolderId: 'c10', prevHolderId: '__none__', note: 'Initial' },
+          { id: 's10', datetime: tsDaysAgo(19), zoneId: 'z5', item: 'Key 2', newHolderId: 'c10', prevHolderId: '__none__', note: 'Initial' },
           { id: 's11', datetime: tsDaysAgo(5), zoneId: 'z6', item: 'Key 1', newHolderId: 'c11', prevHolderId: '__none__', note: 'Initial' },
-          { id: 's12', datetime: tsDaysAgo(8), zoneId: 'z6', item: 'Key 2', newHolderId: 'c12', prevHolderId: '__none__', note: 'Initial' }
+          { id: 's12', datetime: tsDaysAgo(9), zoneId: 'z6', item: 'Key 2', newHolderId: 'c12', prevHolderId: '__none__', note: 'Initial' }
         ];
-        saveState();
-        renderAll();
-        syncPrevHolderFromCurrent();
+        saveState(); renderAll(); syncPrevHolderFromCurrent();
         showToast(lang === 'bn' ? 'নমুনা ডেটা লোড হয়েছে' : 'Sample data loaded', 'warning');
       }
 
       function exportCsv() {
-        const headers = ['Date and Time', 'Zone', 'Slot', 'New Holder', 'Previous Holder', 'Note'];
+        const headers = ['Date and Time', 'Zone', 'Slot', 'New Holder', 'Employee PIN', 'Phone Number', 'Previous Holder', 'Note'];
         const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-        const rows = getKeyLogs().map(e => [
-          formatDisplayDateTime(e.datetime), getZoneName(e.zoneId), e.slot === 'Key 2' ? '2' : '1',
-          getCustodianName(e.newHolderId), e.prevHolderId === '__none__' ? '' : getCustodianName(e.prevHolderId), e.note || ''
-        ].map(esc).join(','));
+        const rows = getKeyLogs().map(e => {
+          const nc = getCustodian(e.newHolderId);
+          return [
+            formatDisplayDateTime(e.datetime), getZoneName(e.zoneId), e.slot === 'Key 2' ? '2' : '1',
+            getCustodianName(e.newHolderId), nc ? (nc.pin || '') : '', nc ? (nc.phone || '') : '',
+            e.prevHolderId === '__none__' ? '' : getCustodianName(e.prevHolderId), e.note || ''
+          ].map(esc).join(',');
+        });
         const blob = new Blob(['\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = 'Custodian_Key_Log.csv';
-        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = url; a.download = 'Custodian_Key_Log.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
         showToast(lang === 'bn' ? 'CSV ডাউনলোড হয়েছে' : 'CSV exported');
       }
 
       function exportJson() {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = 'Custodian_Key_Tracker_Backup.json';
-        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = url; a.download = 'Custodian_Key_Tracker_Backup.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
         showToast(lang === 'bn' ? 'JSON ব্যাকআপ ডাউনলোড হয়েছে' : 'JSON backup saved');
       }
 
@@ -1868,7 +1920,19 @@
         });
       });
 
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
+      document.querySelectorAll('.tab-btn, .m-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.querySelectorAll('.f-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          zoneFilter = chip.getAttribute('data-zf');
+          document.querySelectorAll('.f-chip').forEach(c => c.classList.toggle('active', c === chip));
+          const zs = computeZoneStatuses();
+          renderDashboard(zs, computeCustodianAssignments(zs));
+        });
+      });
+
       document.getElementById('btn-load-sample').addEventListener('click', () => requireAuth(loadSampleData));
       document.getElementById('btn-go-entry').addEventListener('click', () => switchTab('entry'));
       document.getElementById('btn-quick-entry').addEventListener('click', () => switchTab('entry'));
@@ -1880,8 +1944,7 @@
       document.querySelectorAll('.choice-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.getElementById('f-slot').value = btn.getAttribute('data-slot-choice');
-          syncPrevHolderFromCurrent();
-          renderEntrySnapshotAndPreview();
+          syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview();
         });
       });
 
@@ -1906,8 +1969,7 @@
             prevHolderId: document.getElementById('f-prev-holder').value || '__none__',
             note: document.getElementById('f-note').value.trim()
           };
-          state.logs.push(entry);
-          saveState();
+          state.logs.push(entry); saveState();
           document.getElementById('f-note').value = '';
           document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
           renderAll(); syncPrevHolderFromCurrent(); renderEntrySnapshotAndPreview();
@@ -1937,11 +1999,15 @@
             try {
               const parsed = JSON.parse(String(reader.result));
               if (!Array.isArray(parsed.zones) || !Array.isArray(parsed.custodians) || !Array.isArray(parsed.logs)) throw new Error('bad');
+              parsed.custodians = parsed.custodians.map((c, i) => ({
+                id: c.id || ('c' + (i + 1)),
+                name: c.name || ('Custodian ' + (i + 1)),
+                pin: typeof c.pin === 'string' ? c.pin : '',
+                phone: typeof c.phone === 'string' ? c.phone : ''
+              }));
               state = parsed; saveState(); renderAll(); syncPrevHolderFromCurrent();
               showToast(lang === 'bn' ? 'ব্যাকআপ রিস্টোর হয়েছে' : 'Backup restored');
-            } catch (err) {
-              showToast(lang === 'bn' ? 'ভুল JSON ফাইল' : 'Invalid JSON file', 'error');
-            }
+            } catch (err) { showToast(lang === 'bn' ? 'ভুল JSON ফাইল' : 'Invalid JSON file', 'error'); }
           };
           reader.readAsText(file);
         });
@@ -1960,30 +2026,30 @@
         e.preventDefault();
         requireAuth(() => {
           state.zones.forEach(z => { const inp = document.querySelector(`[data-zone-edit="${z.id}"]`); if (inp && inp.value.trim()) z.name = inp.value.trim(); });
-          state.custodians.forEach(c => { const inp = document.querySelector(`[data-cust-edit="${c.id}"]`); if (inp && inp.value.trim()) c.name = inp.value.trim(); });
+          state.custodians.forEach(c => {
+            const inp = document.querySelector(`[data-cust-edit="${c.id}"]`);
+            const pinInp = document.querySelector(`[data-cust-pin="${c.id}"]`);
+            const phoneInp = document.querySelector(`[data-cust-phone="${c.id}"]`);
+            if (inp && inp.value.trim()) c.name = inp.value.trim();
+            c.pin = pinInp ? pinInp.value.trim() : (c.pin || '');
+            c.phone = phoneInp ? phoneInp.value.trim() : (c.phone || '');
+          });
           saveState(); renderAll();
-          showToast(lang === 'bn' ? 'নাম সংরক্ষিত হয়েছে' : 'Names saved');
+          showToast(lang === 'bn' ? 'তথ্য সংরক্ষিত হয়েছে' : 'Details saved');
         });
       });
       document.getElementById('btn-reset-names').addEventListener('click', () => {
         requireAuth(() => {
           state.zones.forEach((z, i) => { z.name = 'Zone ' + (i + 1); });
-          state.custodians.forEach((c, i) => { c.name = 'Custodian ' + (i + 1); });
+          state.custodians.forEach((c, i) => { c.name = 'Custodian ' + (i + 1); c.pin = ''; c.phone = ''; });
           saveState(); renderAll();
           showToast(lang === 'bn' ? 'ডিফল্ট নামে ফিরিয়ে নেওয়া হয়েছে' : 'Reset to defaults');
         });
       });
 
-      // Auth & Password controls
+      // Auth & Sync controls
       document.getElementById('btn-lock-toggle').addEventListener('click', () => {
-        if (isUnlocked) { isUnlocked = false; updateLockButton();
-        set('t-sync-title', lang === 'bn' ? 'অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)' : 'Online Cloud Sync (Multi-Device)');
-        set('t-sync-sub', lang === 'bn'
-          ? 'ফ্রি Firebase Realtime Database URL নিচে পেস্ট করে সেভ করলেই এক ডিভাইসে এন্ট্রি দিলে অন্য সব ডিভাইসে অটোমেটিক আপডেট হবে।'
-          : 'Paste your free Firebase Realtime Database URL below to auto-sync changes across all devices.');
-        set('btn-sync-save', lang === 'bn' ? 'সিংক চালু / সেভ' : 'Save & Connect');
-        set('btn-sync-now', lang === 'bn' ? 'এখনই সিংক' : 'Sync Now');
-        set('btn-sync-disconnect', lang === 'bn' ? 'বিচ্ছিন্ন' : 'Disconnect'); showToast(lang === 'bn' ? 'অ্যাপ লক করা হয়েছে' : 'App locked'); }
+        if (isUnlocked) { isUnlocked = false; updateLockButton(); showToast(lang === 'bn' ? 'অ্যাপ লক করা হয়েছে' : 'App locked'); }
         else requireAuth(() => showToast(lang === 'bn' ? 'অ্যাপ আনলক করা হয়েছে' : 'App unlocked'));
       });
       document.getElementById('btn-auth-cancel').addEventListener('click', () => { pendingAuthCallback = null; document.getElementById('auth-modal').classList.add('hidden'); });
@@ -1992,14 +2058,7 @@
         e.preventDefault();
         const ok = await verifyPassword(document.getElementById('auth-password-input').value);
         if (!ok) { document.getElementById('auth-error').classList.remove('hidden'); document.getElementById('auth-password-input').select(); return; }
-        isUnlocked = true; updateLockButton();
-        set('t-sync-title', lang === 'bn' ? 'অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)' : 'Online Cloud Sync (Multi-Device)');
-        set('t-sync-sub', lang === 'bn'
-          ? 'ফ্রি Firebase Realtime Database URL নিচে পেস্ট করে সেভ করলেই এক ডিভাইসে এন্ট্রি দিলে অন্য সব ডিভাইসে অটোমেটিক আপডেট হবে।'
-          : 'Paste your free Firebase Realtime Database URL below to auto-sync changes across all devices.');
-        set('btn-sync-save', lang === 'bn' ? 'সিংক চালু / সেভ' : 'Save & Connect');
-        set('btn-sync-now', lang === 'bn' ? 'এখনই সিংক' : 'Sync Now');
-        set('btn-sync-disconnect', lang === 'bn' ? 'বিচ্ছিন্ন' : 'Disconnect'); document.getElementById('auth-modal').classList.add('hidden');
+        isUnlocked = true; updateLockButton(); document.getElementById('auth-modal').classList.add('hidden');
         const cb = pendingAuthCallback; pendingAuthCallback = null; if (cb) cb();
       });
       document.getElementById('password-change-form').addEventListener('submit', async e => {
@@ -2016,14 +2075,29 @@
         saveState();
         document.getElementById('password-change-form').reset();
         isUnlocked = true; updateLockButton();
-        set('t-sync-title', lang === 'bn' ? 'অনলাইন ক্লাউড সিংক (মাল্টি-ডিভাইস)' : 'Online Cloud Sync (Multi-Device)');
-        set('t-sync-sub', lang === 'bn'
-          ? 'ফ্রি Firebase Realtime Database URL নিচে পেস্ট করে সেভ করলেই এক ডিভাইসে এন্ট্রি দিলে অন্য সব ডিভাইসে অটোমেটিক আপডেট হবে।'
-          : 'Paste your free Firebase Realtime Database URL below to auto-sync changes across all devices.');
-        set('btn-sync-save', lang === 'bn' ? 'সিংক চালু / সেভ' : 'Save & Connect');
-        set('btn-sync-now', lang === 'bn' ? 'এখনই সিংক' : 'Sync Now');
-        set('btn-sync-disconnect', lang === 'bn' ? 'বিচ্ছিন্ন' : 'Disconnect');
-        showToast(lang === 'bn' ? 'পাসওয়ার্ড পরিবর্তন হয়েছে!' : 'Password updated!');
+        showToast(lang === 'bn' ? 'পাসওয়ার্ড পরিবর্তন ও সব ডিভাইসে সিংক হয়েছে!' : 'Password updated & synced!');
+      });
+
+      document.getElementById('sync-url-input').value = syncUrl;
+      document.getElementById('btn-sync-pill').addEventListener('click', () => pullFromCloud(false, false));
+      document.getElementById('btn-sync-pull').addEventListener('click', () => pullFromCloud(true, false));
+      document.getElementById('btn-sync-push').addEventListener('click', () => requireAuth(() => pushToCloud(true)));
+      document.getElementById('sync-config-form').addEventListener('submit', e => {
+        e.preventDefault();
+        requireAuth(() => {
+          const val = document.getElementById('sync-url-input').value.trim();
+          if (!val.startsWith('https://')) { showToast(lang === 'bn' ? 'সঠিক https:// Firebase URL দিন' : 'Enter a valid https:// URL', 'error'); return; }
+          syncUrl = val; try { localStorage.setItem(SYNC_URL_KEY, syncUrl); } catch (err) {}
+          showToast(lang === 'bn' ? 'ক্লাউড সিংক চালু হয়েছে' : 'Cloud sync enabled');
+          startSyncLoop();
+        });
+      });
+      document.getElementById('btn-sync-disconnect').addEventListener('click', () => {
+        requireAuth(() => {
+          syncUrl = ''; try { localStorage.removeItem(SYNC_URL_KEY); } catch (err) {}
+          document.getElementById('sync-url-input').value = '';
+          startSyncLoop(); showToast(lang === 'bn' ? 'ক্লাউড সিংক বন্ধ করা হয়েছে' : 'Cloud sync disconnected');
+        });
       });
 
       const installBtn = document.getElementById('btn-install-app');
@@ -2034,34 +2108,6 @@
         deferredInstallPrompt = null; installBtn.classList.add('hidden');
       });
       window.addEventListener('appinstalled', () => { installBtn.classList.add('hidden'); showToast(lang === 'bn' ? 'ইনস্টল হয়েছে!' : 'Installed!'); });
-
-      // Cloud Sync controls
-      document.getElementById('sync-url-input').value = syncUrl;
-      document.getElementById('btn-sync-pill').addEventListener('click', () => pullFromCloud(false));
-      document.getElementById('btn-sync-now').addEventListener('click', () => pullFromCloud(false));
-      document.getElementById('sync-config-form').addEventListener('submit', e => {
-        e.preventDefault();
-        requireAuth(() => {
-          const val = document.getElementById('sync-url-input').value.trim();
-          if (!val.startsWith('https://')) {
-            showToast(lang === 'bn' ? 'সঠিক https:// Firebase URL দিন' : 'Enter a valid https:// Firebase URL', 'error');
-            return;
-          }
-          syncUrl = val;
-          try { localStorage.setItem(SYNC_URL_KEY, syncUrl); } catch (err) {}
-          showToast(lang === 'bn' ? 'ক্লাউড সিংক চালু হয়েছে' : 'Cloud sync enabled');
-          startSyncLoop();
-        });
-      });
-      document.getElementById('btn-sync-disconnect').addEventListener('click', () => {
-        requireAuth(() => {
-          syncUrl = '';
-          try { localStorage.removeItem(SYNC_URL_KEY); } catch (err) {}
-          document.getElementById('sync-url-input').value = '';
-          startSyncLoop();
-          showToast(lang === 'bn' ? 'ক্লাউড সিংক বন্ধ করা হয়েছে' : 'Cloud sync disconnected');
-        });
-      });
 
       document.getElementById('f-datetime').value = formatLocalInputDatetime(new Date());
       renderAll();
